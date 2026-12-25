@@ -47,6 +47,16 @@ namespace LechYTDLP.Services
             Directory.CreateDirectory(ToolsDirectory);
         }
 
+        /// <summary>
+        /// A writable folder to run tools from. A packaged app can start in System32, where tools can't write.
+        /// </summary>
+        public static string EnsureWorkDirectory()
+        {
+            var path = Path.Combine(ApplicationData.Current.TemporaryFolder.Path, "yt-dlp");
+            Directory.CreateDirectory(path);
+            return path;
+        }
+
         public enum Tool
         {
             YtDlp,

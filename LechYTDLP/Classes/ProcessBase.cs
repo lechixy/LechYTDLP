@@ -1,4 +1,5 @@
-﻿using LechYTDLP.Util;
+﻿using LechYTDLP.Services;
+using LechYTDLP.Util;
 using Sentry;
 using System;
 using System.Collections.Generic;
@@ -35,7 +36,6 @@ namespace LechYTDLP.Classes
                     CreateNoWindow = true,
                     StandardOutputEncoding = Encoding.UTF8,
                     StandardErrorEncoding = Encoding.UTF8,
-                    WorkingDirectory = Environment.CurrentDirectory,
                     EnvironmentVariables =
                     {
                         ["PYTHONIOENCODING"] = "utf-8",
@@ -59,6 +59,7 @@ namespace LechYTDLP.Classes
 
             try
             {
+                process.StartInfo.WorkingDirectory = ToolPathService.EnsureWorkDirectory();
                 SentrySdk.AddBreadcrumb($"Process started: {fileName} {arguments}", "process");
                 process.Start();
                 process.BeginOutputReadLine();
