@@ -154,7 +154,7 @@ namespace LechYTDLP.Components
             {
                 Title = App.LocalizationService.Get("DownloadPlaylist");
 
-                ThumbnailImage.Source = new BitmapImage(new Uri(info.Thumbnails?.Last()?.Url ?? "https://placehold.co/320x180.png?text=No+Thumbnail"));
+                ThumbnailImage.Source = new BitmapImage(new Uri(info.Thumbnails?.LastOrDefault()?.Url ?? "https://placehold.co/320x180.png?text=No+Thumbnail"));
 
                 VideoAltInfo.Text = $"{videoData.Entries?.Length ?? 0} videos";
             }

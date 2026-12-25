@@ -127,27 +127,27 @@ namespace LechYTDLP.Classes
                             break;
 
                         case "2160p":
-                            args.Add("-f bestvideo[height<=2160]+bestaudio/best[height<=2160]");
+                            args.Add("-f bestvideo[height<=2160]+bestaudio/best[height<=?2160]");
                             break;
 
                         case "1440p":
-                            args.Add("-f bestvideo[height<=1440]+bestaudio/best[height<=1440]");
+                            args.Add("-f bestvideo[height<=1440]+bestaudio/best[height<=?1440]");
                             break;
 
                         case "1080p":
-                            args.Add("-f bestvideo[height<=1080]+bestaudio/best[height<=1080]");
+                            args.Add("-f bestvideo[height<=1080]+bestaudio/best[height<=?1080]");
                             break;
 
                         case "720p":
-                            args.Add("-f bestvideo[height<=720]+bestaudio/best[height<=720]");
+                            args.Add("-f bestvideo[height<=720]+bestaudio/best[height<=?720]");
                             break;
 
                         case "480p":
-                            args.Add("-f bestvideo[height<=480]+bestaudio/best[height<=480]");
+                            args.Add("-f bestvideo[height<=480]+bestaudio/best[height<=?480]");
                             break;
 
                         case "360p":
-                            args.Add("-f bestvideo[height<=360]+bestaudio/best[height<=360]");
+                            args.Add("-f bestvideo[height<=360]+bestaudio/best[height<=?360]");
                             break;
                     }
                 }
