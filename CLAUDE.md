@@ -1,0 +1,5 @@
+- Create `LechYTDLP/appsettings.Local.json` with `{}` as its contents; the app requires it at startup.
+- Place `yt-dlp.exe` and `ffmpeg.exe` in `LechYTDLP/Tools/` for local runs.
+- Keep resource keys and format placeholders intact when editing `Resources.resw` files.
+- When adding a language, add it to the `Languages` list in `LechYTDLP/Services/SettingsService.cs`.
+- Before opening a pull request, build the solution and try the affected workflow.
