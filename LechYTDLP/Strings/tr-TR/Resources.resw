@@ -192,6 +192,9 @@
   <data name="JsRuntimeSettingCombo.PlaceholderText" xml:space="preserve">
     <value>Çalışma ortamı seçin</value>
   </data>
+  <data name="JsRuntimeBuiltIn" xml:space="preserve">
+    <value>Dahili (Deno)</value>
+  </data>
   <data name="Customization.Text" xml:space="preserve">
     <value>Özelleştirme</value>
   </data>

@@ -179,6 +179,14 @@ namespace LechYTDLP.Services
                    ?? Path.Combine(BasePath, "Tools", "gallery-dl.exe");
             set => Settings.Values[nameof(GalleryDLPath)] = value;
         }
+        public static List<Setting> JavaScriptRuntimes { get; } =
+        [
+            new() { DisplayName = ToolPathService.BundledDenoPath is null ? "None" : App.LocalizationService.Get("JsRuntimeBuiltIn"), Value = "" },
+            new() { DisplayName = "Deno", Value = "deno" },
+            new() { DisplayName = "Node", Value = "node" },
+            new() { DisplayName = "Quickjs", Value = "quickjs" },
+            new() { DisplayName = "Bun", Value = "bun" },
+        ];
         public static string JavaScriptRuntime
         {
             get => (string?)Settings.Values[nameof(JavaScriptRuntime)]
@@ -191,12 +199,8 @@ namespace LechYTDLP.Services
                    ?? true;
             set => Settings.Values[nameof(ShowJavaScriptRuntimeNotice)] = value;
         }
-        public static bool _shownJsDialog
-        {
-            get => (bool?)Settings.Values[nameof(_shownJsDialog)]
-                   ?? false;
-            set => Settings.Values[nameof(_shownJsDialog)] = value;
-        }
+        // Only for this run. A saved value would hide the notice for good if the app closed while it was open.
+        public static bool _shownJsDialog { get; set; }
         // # Customization
         public static List<Setting> Languages = [
             new Setting { DisplayName = App.LocalizationService.Get("System"), Value = "system" },

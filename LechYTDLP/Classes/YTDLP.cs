@@ -1,4 +1,5 @@
 ﻿using LechYTDLP.Components;
+using LechYTDLP.Core;
 using LechYTDLP.Services;
 using LechYTDLP.Util;
 using Microsoft.UI.Dispatching;
@@ -272,7 +273,7 @@ namespace LechYTDLP.Classes
             {
                 Type = DlArgsType.YTDLP,
                 CookiesPath = SettingsService.CookiesfilePath,
-                JavaScriptRuntime = string.IsNullOrEmpty(SettingsService.JavaScriptRuntime) ? "" : SettingsService.JavaScriptRuntime,
+                JavaScriptRuntime = JsRuntimeArg.Build(SettingsService.JavaScriptRuntime, ToolPathService.BundledDenoPath),
                 Verbose = SettingsService.UseVerboseLoggingOnYTDLP,
                 NoColor = true,
                 Newline = true,

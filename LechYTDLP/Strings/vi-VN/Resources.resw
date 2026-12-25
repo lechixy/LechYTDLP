@@ -192,6 +192,9 @@
   <data name="JsRuntimeSettingCombo.PlaceholderText" xml:space="preserve">
     <value>Chọn thời gian chạy</value>
   </data>
+  <data name="JsRuntimeBuiltIn" xml:space="preserve">
+    <value>Tích hợp (Deno)</value>
+  </data>
   <data name="Customization.Text" xml:space="preserve">
     <value>Tùy chỉnh</value>
   </data>

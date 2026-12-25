@@ -163,13 +163,8 @@
                         <controls:SettingsCard x:Uid="JsRuntimeSetting">
                             <ComboBox SelectionChanged="SelectionChanged"
                                       x:Uid="JsRuntimeSettingCombo"
-                                      x:Name="JsRuntimeComboBox">
-                                <x:String>None</x:String>
-                                <x:String>Deno</x:String>
-                                <x:String>Node</x:String>
-                                <x:String>Quickjs</x:String>
-                                <x:String>Bun</x:String>
-                            </ComboBox>
+                                      DisplayMemberPath="DisplayName"
+                                      x:Name="JsRuntimeComboBox" />
                         </controls:SettingsCard>
                         <controls:SettingsCard x:Uid="ShowJavaScriptRuntimeNoticeSetting">
                             <ToggleSwitch x:Name="ShowJavaScriptRuntimeNoticeSwitch"
