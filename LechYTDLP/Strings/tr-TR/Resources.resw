@@ -240,6 +240,9 @@
   <data name="GithubLink.Content" xml:space="preserve">
     <value>Kaynak kodu - GitHub</value>
   </data>
+  <data name="ThirdPartyLicensesLink.Content" xml:space="preserve">
+    <value>Üçüncü taraf lisansları</value>
+  </data>
   <data name="Version" xml:space="preserve">
     <value>Versiyon</value>
   </data>

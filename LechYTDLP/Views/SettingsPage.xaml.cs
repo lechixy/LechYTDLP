@@ -17,6 +17,8 @@ using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
+using Windows.Storage;
+using Windows.System;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -92,6 +94,19 @@ public sealed partial class SettingsPage : Page
 
         var whatsNewText = App.LocalizationService.Get("WhatsNew");
         WhatsNewButtonText.Text = (whatsNewText != "No translation") ? whatsNewText : "What's New";
+    }
+
+    private async void ThirdPartyLicenses_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var file = await StorageFile.GetFileFromPathAsync(Path.Combine(AppContext.BaseDirectory, "THIRD-PARTY-NOTICES.txt"));
+            await Launcher.LaunchFileAsync(file);
+        }
+        catch (Exception ex)
+        {
+            LogService.Add(ex.Message, LogTag.Error);
+        }
     }
 
     private async void WhatsNewButton_Click(object sender, RoutedEventArgs e)

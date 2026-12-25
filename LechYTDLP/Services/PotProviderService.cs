@@ -58,7 +58,11 @@ namespace LechYTDLP.Services
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
                     // The package folder is read-only, so Deno needs another place for its cache.
-                    EnvironmentVariables = { ["DENO_DIR"] = Path.Combine(ToolPathService.EnsureWorkDirectory(), "deno") }
+                    EnvironmentVariables =
+                    {
+                        ["DENO_DIR"] = Path.Combine(ToolPathService.EnsureWorkDirectory(), "deno"),
+                        ["NO_COLOR"] = "1"
+                    }
                 })!;
                 KillOnCloseJob.Add(process);
 
