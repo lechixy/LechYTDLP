@@ -1009,6 +1009,27 @@ Değişiklikler yeniden başlatıldıktan sonra aktif olacaktır. (İsterseniz s
   <data name="ConcurrentFragmentsSetting.Description" xml:space="preserve">
     <value>Aynı anda indirilmesi gereken DASH/HLSnative video parçası sayısı</value>
   </data>
+  <data name="PaceYouTubePlaylistsSetting.Header" xml:space="preserve">
+    <value>Liste videoları arasında bekle</value>
+  </data>
+  <data name="PaceYouTubePlaylistsSetting.Description" xml:space="preserve">
+    <value>Sınıra takılmamak için YouTube listelerinde her görüntü ve ses dosyasından önce 5-10 saniye bekler.</value>
+  </data>
+  <data name="YouTubeRateLimited" xml:space="preserve">
+    <value>YouTube sınırına ulaşıldı</value>
+  </data>
+  <data name="YouTubeRateLimitedMsg" xml:space="preserve">
+    <value>Yeni indirme yapmadan önce bir süre bekle.</value>
+  </data>
+  <data name="YouTubeBotCheck" xml:space="preserve">
+    <value>YouTube doğrulama istiyor</value>
+  </data>
+  <data name="YouTubeBotCheckMsg" xml:space="preserve">
+    <value>Çerezlerini eklemek genellikle işe yarar.</value>
+  </data>
+  <data name="YouTubeBotCheckButton" xml:space="preserve">
+    <value>Seçenekleri aç</value>
+  </data>
   <data name="ConcurrentDownloadsSetting.Description" xml:space="preserve">
     <value>Eş zamanlı olarak işlenmesi gereken video indirme sayısı (maksimum)</value>
   </data>

@@ -243,6 +243,8 @@ namespace LechYTDLP.Services
                 EmbedSubs = SettingsService.EmbedSubs
             };
 
+            args.PacingArgs = YouTubePacing.GetArgs(item.Url, item.Type == InfoType.Playlist, SettingsService.PaceYouTubePlaylists);
+
             if (item.Type == InfoType.Playlist)
             {
                 args.PlaylistItems = string.Join(",", item.SelectedFormats.Select(f => f.Index + 1));

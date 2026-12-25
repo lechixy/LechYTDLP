@@ -104,6 +104,7 @@ public sealed partial class OptionsPage : Page
         // Downloads
         ConcurrentDownloadsSettingSlider.Value = SettingsService.ConcurrentDownloads;
         ConcurrentFragmentsSettingSlider.Value = SettingsService.ConcurrentFragments;
+        PaceYouTubePlaylistsSwitch.IsOn = SettingsService.PaceYouTubePlaylists;
 
         // Account
         CookiesFileTextBox.Text = SettingsService.CookiesfilePath;
@@ -210,6 +211,10 @@ public sealed partial class OptionsPage : Page
             else if (toggle == EmbedSubsSettingSwitch)
             {
                 SettingsService.EmbedSubs = toggle.IsOn;
+            }
+            else if (toggle == PaceYouTubePlaylistsSwitch)
+            {
+                SettingsService.PaceYouTubePlaylists = toggle.IsOn;
             }
         }
     }

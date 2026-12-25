@@ -1009,6 +1009,27 @@ Các thay đổi sẽ được áp dụng sau khi khởi động lại. (Bạn c
   <data name="ConcurrentFragmentsSetting.Description" xml:space="preserve">
     <value>Số lượng đoạn video DASH/HLSnative cần được tải xuống đồng thời</value>
   </data>
+  <data name="PaceYouTubePlaylistsSetting.Header" xml:space="preserve">
+    <value>Tạm dừng giữa các video trong danh sách phát</value>
+  </data>
+  <data name="PaceYouTubePlaylistsSetting.Description" xml:space="preserve">
+    <value>Chờ 5-10 giây trước mỗi tệp video và âm thanh trong danh sách phát YouTube để tránh bị giới hạn.</value>
+  </data>
+  <data name="YouTubeRateLimited" xml:space="preserve">
+    <value>Đã đạt giới hạn của YouTube</value>
+  </data>
+  <data name="YouTubeRateLimitedMsg" xml:space="preserve">
+    <value>Hãy đợi một lúc trước khi tải thêm.</value>
+  </data>
+  <data name="YouTubeBotCheck" xml:space="preserve">
+    <value>YouTube yêu cầu xác minh</value>
+  </data>
+  <data name="YouTubeBotCheckMsg" xml:space="preserve">
+    <value>Thêm cookie của bạn thường sẽ giúp ích.</value>
+  </data>
+  <data name="YouTubeBotCheckButton" xml:space="preserve">
+    <value>Mở tùy chọn</value>
+  </data>
   <data name="ConcurrentDownloadsSetting.Description" xml:space="preserve">
     <value>Số lượng lượt tải xuống video tối đa cần được xử lý đồng thời.</value>
   </data>
