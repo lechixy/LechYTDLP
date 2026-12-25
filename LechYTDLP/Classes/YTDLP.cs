@@ -233,6 +233,8 @@ namespace LechYTDLP.Classes
 
             if (CustomYtDlpParams != null)
             {
+                if (OutputFolderArg.Build(CustomYtDlpParams, SettingsService.DownloadPath) is { } outputFolder)
+                    args.Add(outputFolder);
                 args.Add(SettingsService.CustomYtDlpParams);
             }
 
@@ -276,6 +278,8 @@ namespace LechYTDLP.Classes
             Action<string>? onError = null,
             CancellationToken cancellationToken = default)
         {
+            if (args.DumpSingleJson != null) KnownErrors.ResetYouTubeErrors();
+
             string? potArgs = null;
             if (SettingsService.UsePoToken && PotProviderService.IsAvailable && !args.Update && YouTubePacing.IsYouTube(args.Url))
             {

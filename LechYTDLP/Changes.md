@@ -3,7 +3,7 @@
 This update is about reliability, especially for YouTube.
 
 # Privacy
-- Crash reports no longer contain your links, your Windows user name or folder names. Performance profiles are no longer sent.
+- Crash reports no longer contain your links, your Windows user name, folder names or video file names. Performance profiles are no longer sent.
 - **You can turn crash reports off: Settings > Send crash reports**
 
 # Features
@@ -15,7 +15,7 @@ This update is about reliability, especially for YouTube.
 
 # Fixes
 - The app could crash while closing
-- Playlist downloads ignored the preset you chose and used the best quality
+- Playlist downloads ignored the preset you chose and used the best quality. One preset applies to the whole playlist: the first video's
 - Direct video links and videos without a thumbnail did not start downloading
 - Updating the app now also updates an older yt-dlp
 - The concurrent downloads limit was not always respected
