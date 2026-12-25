@@ -1024,12 +1024,6 @@ Değişiklikler yeniden başlatıldıktan sonra aktif olacaktır. (İsterseniz s
   <data name="YouTubeRateLimitedMsg" xml:space="preserve">
     <value>Yeni indirme yapmadan önce bir süre bekle.</value>
   </data>
-  <data name="PlaylistOnePreset" xml:space="preserve">
-    <value>Tüm liste için tek ön ayar kullanılıyor</value>
-  </data>
-  <data name="PlaylistOnePresetMsg" xml:space="preserve">
-    <value>Farklı ön ayarlar seçtiniz. Tüm videolar ilk videonun ön ayarıyla indirilecek: {0}</value>
-  </data>
   <data name="YouTubeBotCheck" xml:space="preserve">
     <value>YouTube doğrulama istiyor</value>
   </data>

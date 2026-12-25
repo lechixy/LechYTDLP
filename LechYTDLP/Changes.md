@@ -15,7 +15,7 @@ This update is about reliability, especially for YouTube.
 
 # Fixes
 - The app could crash while closing
-- Playlist downloads ignored the preset you chose and used the best quality. One preset applies to the whole playlist: the first video's
+- Playlist downloads ignored the preset you chose and used the best quality
 - Direct video links and videos without a thumbnail did not start downloading
 - Updating the app now also updates an older yt-dlp
 - The concurrent downloads limit was not always respected

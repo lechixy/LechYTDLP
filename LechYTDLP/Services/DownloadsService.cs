@@ -179,18 +179,6 @@ namespace LechYTDLP.Services
 
             KnownErrors.ResetYouTubeErrors();
 
-            if (type == InfoType.Playlist && selectedFormats.Select(f => f.Preset?.Value).Distinct().Count() > 1)
-            {
-                App.InfoBarService.Show(new InfoBarMessage
-                {
-                    Title = App.LocalizationService.Get("PlaylistOnePreset"),
-                    Message = App.LocalizationService.Get("PlaylistOnePresetMsg", selectedFormats[0].Preset?.DisplayName ?? App.LocalizationService.Get("UnknownPreset")),
-                    Severity = InfoBarSeverity.Warning,
-                    DurationMs = 0,
-                    IsCancelable = true
-                });
-            }
-
             _queue.Enqueue(item);
 
             var notification = new AppNotificationBuilder()

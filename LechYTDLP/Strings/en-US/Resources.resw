@@ -1024,12 +1024,6 @@ The changes will be applied after restarting. (You can do it later if you want, 
   <data name="YouTubeRateLimitedMsg" xml:space="preserve">
     <value>Wait a while before downloading more.</value>
   </data>
-  <data name="PlaylistOnePreset" xml:space="preserve">
-    <value>One preset is used for the whole playlist</value>
-  </data>
-  <data name="PlaylistOnePresetMsg" xml:space="preserve">
-    <value>You chose different presets. All videos will be downloaded with the first video's preset: {0}</value>
-  </data>
   <data name="YouTubeBotCheck" xml:space="preserve">
     <value>YouTube wants verification</value>
   </data>
