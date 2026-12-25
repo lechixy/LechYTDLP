@@ -181,8 +181,11 @@ namespace LechYTDLP.Services
 
             var notification = new AppNotificationBuilder()
             .AddText(App.LocalizationService.Get("DownloadQueued"))
-            .AddText(item.Info.Title ?? App.LocalizationService.Get("UnknownTitle"))
-            .SetInlineImage(new Uri(WebUtility.HtmlEncode(item.Info.BestThumbnailUrl)));
+            .AddText(item.Info.Title ?? App.LocalizationService.Get("UnknownTitle"));
+
+            // Direct file links and some sites have no thumbnail.
+            if (Uri.TryCreate(WebUtility.HtmlEncode(item.Info.BestThumbnailUrl), UriKind.Absolute, out var thumbnail))
+                notification.SetInlineImage(thumbnail);
 
             AppNotificationManager.Default.Show(notification.BuildNotification());
 
