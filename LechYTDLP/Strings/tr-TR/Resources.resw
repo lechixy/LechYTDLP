@@ -1030,6 +1030,21 @@ Değişiklikler yeniden başlatıldıktan sonra aktif olacaktır. (İsterseniz s
   <data name="YouTubeBotCheckButton" xml:space="preserve">
     <value>Seçenekleri aç</value>
   </data>
+  <data name="YouTubeBotCheckPoTokenMsg" xml:space="preserve">
+    <value>Ayarlar > YT-DLP'yi özelleştir altındaki "PO token" ayarını açmak veya Seçenekler'den çerezlerini eklemek genellikle işe yarar.</value>
+  </data>
+  <data name="YouTubeBotCheckPoTokenButton" xml:space="preserve">
+    <value>Ayarları aç</value>
+  </data>
+  <data name="UsePoTokenSetting.Header" xml:space="preserve">
+    <value>PO token (deneysel)</value>
+  </data>
+  <data name="UsePoTokenSetting.Description" xml:space="preserve">
+    <value>YouTube'a isteklerin gerçek bir oynatıcıdan geldiğini kanıtlar. YouTube doğrulama istediğinde işe yarayabilir. İlk kullanımda hazırlanması bir dakikayı bulabilir.</value>
+  </data>
+  <data name="PoTokenServerFailedLog" xml:space="preserve">
+    <value>PO token yardımcısı başlatılamadı. Onsuz devam ediliyor.</value>
+  </data>
   <data name="ConcurrentDownloadsSetting.Description" xml:space="preserve">
     <value>Eş zamanlı olarak işlenmesi gereken video indirme sayısı (maksimum)</value>
   </data>

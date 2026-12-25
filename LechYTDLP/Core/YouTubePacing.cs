@@ -10,7 +10,7 @@ namespace LechYTDLP.Core
                 ? "--sleep-interval 5 --max-sleep-interval 10"
                 : null;
 
-        private static bool IsYouTube(string? url)
+        public static bool IsYouTube(string? url)
         {
             if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) return false;
 

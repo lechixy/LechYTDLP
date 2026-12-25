@@ -69,6 +69,7 @@ namespace LechYTDLP.Classes
         public bool Update { get; set; } = false;
         public string? JavaScriptRuntime { get; set; }
         public string? PacingArgs { get; set; }
+        public string? PotArgs { get; set; }
 
         // Debug, logging etc.
         public bool Verbose { get; set; } = false;
@@ -227,6 +228,9 @@ namespace LechYTDLP.Classes
             if (!string.IsNullOrEmpty(PacingArgs))
                 args.Add(PacingArgs);
 
+            if (!string.IsNullOrEmpty(PotArgs))
+                args.Add(PotArgs);
+
             if (CustomYtDlpParams != null)
             {
                 args.Add(SettingsService.CustomYtDlpParams);
@@ -272,6 +276,22 @@ namespace LechYTDLP.Classes
             Action<string>? onError = null,
             CancellationToken cancellationToken = default)
         {
+            string? potArgs = null;
+            if (SettingsService.UsePoToken && PotProviderService.IsAvailable && !args.Update && YouTubePacing.IsYouTube(args.Url))
+            {
+                try
+                {
+                    if (await PotProviderService.EnsureStartedAsync(cancellationToken) is int port)
+                        potArgs = PotArgs.Build(PotProviderService.PluginDirectory, port);
+                    else
+                        LogService.Add(App.LocalizationService.Get("PoTokenServerFailedLog"), LogTag.Warning);
+                }
+                catch (OperationCanceledException)
+                {
+                    return new ProcessResult { Code = ResultCode.Cancelled, Message = "Process cancelled by user." };
+                }
+            }
+
             // These args must be included in every yt-dlp process, so we add them by default. User-provided args will be added on top of these.
             var mustHaveArgs = new DlArgs
             {
@@ -282,6 +302,7 @@ namespace LechYTDLP.Classes
                 NoColor = true,
                 Newline = true,
                 NoMTime = true,
+                PotArgs = potArgs,
                 CustomYtDlpParams = SettingsService.CustomYtDlpParams,
                 ConcurrentFragments = SettingsService.ConcurrentFragments,
                 ForceOverwrites = SettingsService.ForceOverwrites

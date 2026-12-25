@@ -52,16 +52,21 @@ namespace LechYTDLP.Util
             }
 
             var isBotCheck = error == YouTubeError.BotCheck;
+            var offerPoToken = isBotCheck && PotProviderService.IsAvailable && !SettingsService.UsePoToken;
             App.InfoBarService.Show(new InfoBarMessage
             {
                 Title = App.LocalizationService.Get(isBotCheck ? "YouTubeBotCheck" : "YouTubeRateLimited"),
-                Message = App.LocalizationService.Get(isBotCheck ? "YouTubeBotCheckMsg" : "YouTubeRateLimitedMsg"),
+                Message = App.LocalizationService.Get(offerPoToken ? "YouTubeBotCheckPoTokenMsg" : isBotCheck ? "YouTubeBotCheckMsg" : "YouTubeRateLimitedMsg"),
                 Severity = InfoBarSeverity.Warning,
                 ActionButton = isBotCheck
                     ? new InfoBarButton
                     {
-                        Content = App.LocalizationService.Get("YouTubeBotCheckButton"),
-                        ClickAction = () => App.NavigationService.Navigate<OptionsPage>()
+                        Content = App.LocalizationService.Get(offerPoToken ? "YouTubeBotCheckPoTokenButton" : "YouTubeBotCheckButton"),
+                        ClickAction = () =>
+                        {
+                            if (offerPoToken) App.NavigationService.Navigate<SettingsPage>();
+                            else App.NavigationService.Navigate<OptionsPage>();
+                        }
                     }
                     : null,
                 DurationMs = 0,
@@ -228,14 +233,16 @@ namespace LechYTDLP.Util
                     Severity = InfoBarSeverity.Error
                 });
             }
+            // YouTube is forcing SABR streaming for this client.
+            // This is not an error, but yt-dlp throws an exception for some reason. We can just ignore it.
+            else if (YouTubeErrors.IsSabrNotice(ex.Message))
+            {
+                LogService.Add(ex.Message, LogTag.Warning);
+            }
             // Unhandled exception.
             else
             {
                 LogService.Add(ex.Message, LogTag.Error);
-
-                // YouTube is forcing SABR streaming for this client.
-                // This is not an error, but yt-dlp throws an exception for some reason. We can just ignore it.
-                if (ex.Message.Contains("YouTube is forcing SABR streaming for this client.")) return;
 
                 App.InfoBarService.Show(new InfoBarMessage
                 {
