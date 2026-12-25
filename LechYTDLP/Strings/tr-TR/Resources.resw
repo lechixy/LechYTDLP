@@ -625,7 +625,7 @@
     <value>YT-DLP güncellendi</value>
   </data>
   <data name="YTdlpUpdatedSuccessfullyMsg" xml:space="preserve">
-    <value>Updated to {0}</value>
+    <value>{0} versiyonuna güncellendi</value>
   </data>
   <data name="OtherOptions.Text" xml:space="preserve">
     <value>Diğer</value>
