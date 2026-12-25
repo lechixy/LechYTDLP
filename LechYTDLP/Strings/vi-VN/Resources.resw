@@ -1024,6 +1024,12 @@ Các thay đổi sẽ được áp dụng sau khi khởi động lại. (Bạn c
   <data name="YouTubeRateLimitedMsg" xml:space="preserve">
     <value>Hãy đợi một lúc trước khi tải thêm.</value>
   </data>
+  <data name="PlaylistOnePreset" xml:space="preserve">
+    <value>Toàn bộ danh sách phát dùng một thiết lập sẵn</value>
+  </data>
+  <data name="PlaylistOnePresetMsg" xml:space="preserve">
+    <value>Bạn đã chọn các thiết lập sẵn khác nhau. Mọi video sẽ được tải bằng thiết lập của video đầu tiên: {0}</value>
+  </data>
   <data name="YouTubeBotCheck" xml:space="preserve">
     <value>YouTube yêu cầu xác minh</value>
   </data>

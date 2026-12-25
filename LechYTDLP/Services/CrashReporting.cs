@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace LechYTDLP.Services
 {
-    /// <summary>Sends anonymous crash reports, without links or user folder names.</summary>
+    /// <summary>Sends anonymous crash reports, without links, folders, file names or the user name.</summary>
     public static class CrashReporting
     {
         public static void Init(string dsn, Application app)
@@ -26,7 +26,7 @@ namespace LechYTDLP.Services
                     options.EnableLogs = false;
                     options.SendDefaultPii = false;
                     options.TracesSampleRate = 0;
-                    options.SetBeforeSend((sentryEvent, _) => ScrubEvent(sentryEvent));
+                    options.SetBeforeSend((sentryEvent, _) => TryScrubEvent(sentryEvent));
                     options.SetBeforeBreadcrumb((breadcrumb, _) => ScrubBreadcrumb(breadcrumb));
                 });
 
@@ -63,6 +63,13 @@ namespace LechYTDLP.Services
             catch { }
         }
 
+        private static SentryEvent? TryScrubEvent(SentryEvent sentryEvent)
+        {
+            // Sentry sends the event when this callback throws, so drop it instead.
+            try { return ScrubEvent(sentryEvent); }
+            catch { return null; }
+        }
+
         private static SentryEvent? ScrubEvent(SentryEvent sentryEvent)
         {
             // The setting can be turned off while the app is running.
@@ -72,19 +79,19 @@ namespace LechYTDLP.Services
             {
                 sentryEvent.Message = new SentryMessage
                 {
-                    Message = ReportScrubber.Scrub(message.Message),
-                    Formatted = ReportScrubber.Scrub(message.Formatted)
+                    Message = Scrub(message.Message),
+                    Formatted = Scrub(message.Formatted)
                 };
             }
 
             foreach (var exception in sentryEvent.SentryExceptions ?? [])
             {
-                exception.Value = ReportScrubber.Scrub(exception.Value);
+                exception.Value = Scrub(exception.Value);
                 ScrubFrames(exception.Stacktrace);
 
                 if (exception.Mechanism is not { } mechanism) continue;
                 foreach (var (key, value) in mechanism.Data.ToList())
-                    mechanism.Data[key] = ReportScrubber.Scrub(value?.ToString());
+                    mechanism.Data[key] = Scrub(value?.ToString());
             }
 
             foreach (var thread in sentryEvent.SentryThreads ?? [])
@@ -97,7 +104,7 @@ namespace LechYTDLP.Services
             }
 
             foreach (var (key, value) in sentryEvent.Extra.ToList())
-                sentryEvent.SetExtra(key, ReportScrubber.Scrub(value?.ToString()));
+                sentryEvent.SetExtra(key, Scrub(value?.ToString()));
 
             return sentryEvent;
         }
@@ -112,12 +119,14 @@ namespace LechYTDLP.Services
         }
 
         private static string? ScrubPath(string? path) =>
-            path is null ? null : ReportScrubber.Scrub(path);
+            ReportScrubber.ScrubCodePath(path);
+
+        private static string Scrub(string? text) => ReportScrubber.Scrub(text, Environment.UserName);
 
         private static Breadcrumb ScrubBreadcrumb(Breadcrumb breadcrumb) =>
-            new(ReportScrubber.Scrub(breadcrumb.Message),
+            new(Scrub(breadcrumb.Message),
                 breadcrumb.Type ?? string.Empty,
-                breadcrumb.Data?.ToDictionary(x => x.Key, x => ReportScrubber.Scrub(x.Value)),
+                breadcrumb.Data?.ToDictionary(x => x.Key, x => Scrub(x.Value)),
                 breadcrumb.Category,
                 breadcrumb.Level);
     }

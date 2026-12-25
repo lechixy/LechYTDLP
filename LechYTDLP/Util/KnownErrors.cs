@@ -41,6 +41,12 @@ namespace LechYTDLP.Util
 
         private static readonly Dictionary<YouTubeError, DateTime> _lastYouTubeErrors = [];
 
+        /// <summary>Lets an error show again when the user starts something new.</summary>
+        public static void ResetYouTubeErrors()
+        {
+            lock (_lastYouTubeErrors) _lastYouTubeErrors.Clear();
+        }
+
         private static void ShowYouTubeError(YouTubeError error)
         {
             // A playlist can hit the same error on every video, so show each kind at most once a minute.

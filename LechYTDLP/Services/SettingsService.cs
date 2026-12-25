@@ -81,8 +81,9 @@ namespace LechYTDLP.Services
         }
         public static string DownloadPath
         {
-            get => (string?)Settings.Values[nameof(DownloadPath)]
-                   ?? LechKnownFolders.GetPath(LechKnownFolder.Downloads);
+            // A relative folder counts from Downloads. An absolute one replaces it.
+            get => Path.Combine(LechKnownFolders.GetPath(LechKnownFolder.Downloads),
+                                (string?)Settings.Values[nameof(DownloadPath)] ?? string.Empty);
 
             set => Settings.Values[nameof(DownloadPath)] = value;
         }
