@@ -178,8 +178,16 @@ namespace LechYTDLP
             LocalizationService.SetDefaultLanguageBasedOnSystem();
 
             // Ensure tools are available
-            // We don't need to ensure yt-dlp here because will check in MainWindow CheckForUpdatesOnStartupAsync();
-            // ToolPathService.Ensure(ToolPathService.Tool.YtDlp);
+            try
+            {
+                ToolPathService.Ensure(ToolPathService.Tool.YtDlp);
+            }
+            catch (Exception ex)
+            {
+                // The app stays usable, and a path can be chosen in Settings.
+                SentrySdk.CaptureException(ex);
+                LogService.Add($"yt-dlp could not be prepared: {ex.Message}", LogTag.Error);
+            }
             try
             {
                 ToolPathService.Ensure(ToolPathService.Tool.FFmpeg);

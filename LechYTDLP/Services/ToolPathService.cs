@@ -129,6 +129,10 @@ namespace LechYTDLP.Services
                         targetPath,
                         overwrite: true);
 
+                    // Read again from the new file when it is needed.
+                    if (tool == Tool.YtDlp)
+                        SettingsService._LastKnownYTdlpToolVersion = string.Empty;
+
                     return true;
                 }
                 catch (Exception ex) when (alreadyInstalled && (ex is IOException or UnauthorizedAccessException))
