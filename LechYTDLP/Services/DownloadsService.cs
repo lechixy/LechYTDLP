@@ -232,7 +232,8 @@ namespace LechYTDLP.Services
             {
                 Type = DlArgsType.YTDLP,
                 Url = item.Url,
-                SelectedFormat = item.SelectedFormat,
+                // A playlist is one yt-dlp run, so the first video's preset, which the Downloads page shows, applies to all.
+                SelectedFormat = item.Type == InfoType.Playlist ? item.SelectedFormats.FirstOrDefault() : item.SelectedFormat,
                 OutputPath = Path.Combine(SettingsService.DownloadPath, SettingsService.FilenameTemplate),
                 FFmpegLocation = SettingsService.FFmpegPath,
                 PrintToFile = $"\"video:%()j\" \"{printToFilePath}\"",
