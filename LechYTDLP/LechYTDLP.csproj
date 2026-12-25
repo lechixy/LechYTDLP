@@ -36,6 +36,19 @@
 		</Content>
 	</ItemGroup>
 
+	<!-- Deno has no x86 build, so only the x64 and ARM64 packages include it. -->
+	<PropertyGroup Condition="'$(Platform)' == 'x64' or '$(Platform)' == 'ARM64'">
+		<BundledDeno>Tools\$(Platform)\deno.exe</BundledDeno>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(BundledDeno)' != '' and Exists('$(BundledDeno)')">
+		<Content Include="$(BundledDeno)" Link="Tools\deno.exe">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+	<Target Name="CheckBundledDeno" BeforeTargets="BeforeBuild" Condition="'$(BundledDeno)' != '' and !Exists('$(BundledDeno)')">
+		<Warning Condition="'$(Configuration)' == 'Debug'" Text="$(BundledDeno) is missing. YouTube downloads need a JavaScript runtime chosen in Settings." />
+		<Error Condition="'$(Configuration)' != 'Debug'" Text="$(BundledDeno) is missing. See CONTRIBUTING.md." />
+	</Target>
 
 	<ItemGroup>
 		<Content Include="Assets\SplashScreen.scale-200.png" />

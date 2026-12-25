@@ -58,10 +58,8 @@ public sealed partial class SettingsPage : Page
         FFmpegPathSetting.PlaceholderText = SettingsService.FFmpegPath;
         FFmpegPathSetting.Text = SettingsService.FFmpegPath;
 
-        var textInfo = new CultureInfo("en-US", false).TextInfo;
-        JsRuntimeComboBox.SelectedItem = string.IsNullOrEmpty(SettingsService.JavaScriptRuntime)
-            ? "None"
-            : textInfo.ToTitleCase(SettingsService.JavaScriptRuntime);
+        JsRuntimeComboBox.ItemsSource = SettingsService.JavaScriptRuntimes;
+        JsRuntimeComboBox.SelectedIndex = SettingsService.JavaScriptRuntimes.FindIndex(x => x.Value == SettingsService.JavaScriptRuntime);
         ShowJavaScriptRuntimeNoticeSwitch.IsOn = SettingsService.ShowJavaScriptRuntimeNotice;
 
         // # Customization
@@ -346,11 +344,7 @@ public sealed partial class SettingsPage : Page
 
         if (comboBox.Name == "JsRuntimeComboBox")
         {
-            string selected = (string)comboBox.SelectedItem;
-
-            // Use "None" as a display value for an empty string, but store an empty string in settings
-            if (selected == "None") selected = "";
-            SettingsService.JavaScriptRuntime = selected.ToLower();
+            SettingsService.JavaScriptRuntime = ((Setting)comboBox.SelectedItem).Value;
         }
         else if (comboBox.Name == "AppThemeComboBox")
         {

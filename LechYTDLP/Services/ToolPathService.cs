@@ -20,6 +20,16 @@ namespace LechYTDLP.Services
         public static string FFmpegPath => Path.Combine(ToolsDirectory, FfmpegFileName);
         public static string GalleryDLPath => Path.Combine(ToolsDirectory, GalleryDLFileName);
 
+        /// <summary>The Deno that ships with the app, or null when this package has none (x86).</summary>
+        public static string? BundledDenoPath
+        {
+            get
+            {
+                var path = Path.Combine(AppContext.BaseDirectory, "Tools", "deno.exe");
+                return File.Exists(path) ? path : null;
+            }
+        }
+
         public static string GetYtDlpPathFromSettings()
         {
             if (!string.IsNullOrEmpty(SettingsService.YTDLPPath))

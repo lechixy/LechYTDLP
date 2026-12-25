@@ -192,6 +192,9 @@
   <data name="JsRuntimeSettingCombo.PlaceholderText" xml:space="preserve">
     <value>Select runtime</value>
   </data>
+  <data name="JsRuntimeBuiltIn" xml:space="preserve">
+    <value>Built-in (Deno)</value>
+  </data>
   <data name="Customization.Text" xml:space="preserve">
     <value>Customization</value>
   </data>
