@@ -32,7 +32,7 @@
 # Features
 - Download videos from YouTube, Instagram, TikTok, Twitter and <b><a href="https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md"> many more platforms. </a></b>
 - <b>Win UI 3</b> design for a modern look and feel.
-- No ads, no tracking, and no telemetry.
+- No ads and no usage tracking. Anonymous crash reports can be turned off in Settings.
 - Provides a simple and user-friendly interface for downloading videos.
 - Supports downloading videos in 4K, 8K, 1080p, 720p, 480p, 360p and 240p.
 - Presets for downloading videos in different formats (e.g., high quality, low quality, audio only).
@@ -112,7 +112,7 @@ But for now, you can check out following method to get your cookies:
 [See YT-DLP official documentation (recommended)](https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp)
 
 ## Why I am getting "No JavaScript runtime" warning?
-It means that you haven't installed a JavaScript runtime on your machine.
+The x64 and ARM64 versions of the app include Deno, so you only see this on 32-bit (x86) Windows or when the runtime you picked in Settings isn't installed.
 
 To download from YouTube, yt-dlp needs to solve JavaScript challenges presented by YouTube using an external JavaScript runtime.
 
@@ -120,7 +120,7 @@ Sometimes formats can be extracted without a JavaScript runtime, but in some cas
 
 **💖 See this topic on [YT-DLP official documentation](https://github.com/yt-dlp/yt-dlp/wiki/EJS) because they have download links to Deno, Node, Bun or QuickJS.**
 
-After you have installed one of the JavaScript runtimes open Lech YT-DLP and in app go to:
+On x86, or if you prefer your own runtime, install one of them, then open Lech YT-DLP and in app go to:
 
 > _**Settings > Customize YT-DLP > JavaScript Runtime**_
 

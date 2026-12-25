@@ -163,13 +163,14 @@
                         <controls:SettingsCard x:Uid="JsRuntimeSetting">
                             <ComboBox SelectionChanged="SelectionChanged"
                                       x:Uid="JsRuntimeSettingCombo"
-                                      x:Name="JsRuntimeComboBox">
-                                <x:String>None</x:String>
-                                <x:String>Deno</x:String>
-                                <x:String>Node</x:String>
-                                <x:String>Quickjs</x:String>
-                                <x:String>Bun</x:String>
-                            </ComboBox>
+                                      DisplayMemberPath="DisplayName"
+                                      x:Name="JsRuntimeComboBox" />
+                        </controls:SettingsCard>
+                        <!--Hidden when the package has no PO token server-->
+                        <controls:SettingsCard x:Uid="UsePoTokenSetting"
+                                               x:Name="UsePoTokenCard">
+                            <ToggleSwitch x:Name="UsePoTokenSwitch"
+                                          Toggled="Switch_Toggled" />
                         </controls:SettingsCard>
                         <controls:SettingsCard x:Uid="ShowJavaScriptRuntimeNoticeSetting">
                             <ToggleSwitch x:Name="ShowJavaScriptRuntimeNoticeSwitch"
@@ -213,6 +214,11 @@
                 <controls:SettingsCard x:Uid="DownloadAfterPasteSetting"
                                        HeaderIcon="{ui:FontIcon Glyph=&#xE896;}">
                     <ToggleSwitch x:Name="DownloadAfterPasteSwitch"
+                                  Toggled="Switch_Toggled" />
+                </controls:SettingsCard>
+                <controls:SettingsCard x:Uid="SendCrashReportsSetting"
+                                       HeaderIcon="{ui:FontIcon Glyph=&#xEBE8;}">
+                    <ToggleSwitch x:Name="SendCrashReportsSwitch"
                                   Toggled="Switch_Toggled" />
                 </controls:SettingsCard>
 
@@ -301,6 +307,8 @@
                                                  x:Uid="GithubLink"
                                                  x:Name="GithubLink"
                                                  NavigateUri="" />
+                                <HyperlinkButton x:Uid="ThirdPartyLicensesLink"
+                                                 Click="ThirdPartyLicenses_Click" />
                             </StackPanel>
                         </controls:SettingsCard>
                         <controls:SettingsCard HorizontalContentAlignment="Left"

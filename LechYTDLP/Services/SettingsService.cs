@@ -81,8 +81,9 @@ namespace LechYTDLP.Services
         }
         public static string DownloadPath
         {
-            get => (string?)Settings.Values[nameof(DownloadPath)]
-                   ?? LechKnownFolders.GetPath(LechKnownFolder.Downloads);
+            // A relative folder counts from Downloads. An absolute one replaces it.
+            get => Path.Combine(LechKnownFolders.GetPath(LechKnownFolder.Downloads),
+                                (string?)Settings.Values[nameof(DownloadPath)] ?? string.Empty);
 
             set => Settings.Values[nameof(DownloadPath)] = value;
         }
@@ -123,6 +124,18 @@ namespace LechYTDLP.Services
                    ?? 5;
             set => Settings.Values[nameof(ConcurrentFragments)] = value;
         }
+        public static bool PaceYouTubePlaylists
+        {
+            get => (bool?)Settings.Values[nameof(PaceYouTubePlaylists)]
+                   ?? true;
+            set => Settings.Values[nameof(PaceYouTubePlaylists)] = value;
+        }
+        public static bool UsePoToken
+        {
+            get => (bool?)Settings.Values[nameof(UsePoToken)]
+                   ?? false;
+            set => Settings.Values[nameof(UsePoToken)] = value;
+        }
         // Account
         public static string CookiesfilePath
         {
@@ -145,6 +158,12 @@ namespace LechYTDLP.Services
             get => (bool?)Settings.Values[nameof(DownloadAfterPaste)]
                    ?? false;
             set => Settings.Values[nameof(DownloadAfterPaste)] = value;
+        }
+        public static bool SendCrashReports
+        {
+            get => (bool?)Settings.Values[nameof(SendCrashReports)]
+                   ?? true;
+            set => Settings.Values[nameof(SendCrashReports)] = value;
         }
         public static bool OpenFilesInExternalPlayer
         {
@@ -173,6 +192,14 @@ namespace LechYTDLP.Services
                    ?? Path.Combine(BasePath, "Tools", "gallery-dl.exe");
             set => Settings.Values[nameof(GalleryDLPath)] = value;
         }
+        public static List<Setting> JavaScriptRuntimes { get; } =
+        [
+            new() { DisplayName = ToolPathService.BundledDenoPath is null ? "None" : App.LocalizationService.Get("JsRuntimeBuiltIn"), Value = "" },
+            new() { DisplayName = "Deno", Value = "deno" },
+            new() { DisplayName = "Node", Value = "node" },
+            new() { DisplayName = "Quickjs", Value = "quickjs" },
+            new() { DisplayName = "Bun", Value = "bun" },
+        ];
         public static string JavaScriptRuntime
         {
             get => (string?)Settings.Values[nameof(JavaScriptRuntime)]
@@ -185,12 +212,8 @@ namespace LechYTDLP.Services
                    ?? true;
             set => Settings.Values[nameof(ShowJavaScriptRuntimeNotice)] = value;
         }
-        public static bool _shownJsDialog
-        {
-            get => (bool?)Settings.Values[nameof(_shownJsDialog)]
-                   ?? false;
-            set => Settings.Values[nameof(_shownJsDialog)] = value;
-        }
+        // Only for this run. A saved value would hide the notice for good if the app closed while it was open.
+        public static bool _shownJsDialog { get; set; }
         // # Customization
         public static List<Setting> Languages = [
             new Setting { DisplayName = App.LocalizationService.Get("System"), Value = "system" },

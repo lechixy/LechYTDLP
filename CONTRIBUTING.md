@@ -12,7 +12,7 @@ Use the [Security Policy](SECURITY.md) to report a suspected vulnerability.
 
 1. On Windows, install Visual Studio with WinUI development tools and the .NET 8 SDK. Use a Visual Studio version that can open `.slnx` solutions.
 2. Fork and clone the repository, then open [LechYTDLP.slnx](LechYTDLP.slnx) in Visual Studio.
-3. Place `yt-dlp.exe` and `ffmpeg.exe` in `LechYTDLP/Tools/`. Use the [yt-dlp releases](https://github.com/yt-dlp/yt-dlp/releases) and a Windows build linked from the [FFmpeg download page](https://ffmpeg.org/download.html).
+3. Place `yt-dlp.exe` and `ffmpeg.exe` in `LechYTDLP/Tools/`. Use the [yt-dlp releases](https://github.com/yt-dlp/yt-dlp/releases) and a Windows build linked from the [FFmpeg download page](https://ffmpeg.org/download.html). For YouTube, also put `deno.exe` from the [Deno releases](https://github.com/denoland/deno/releases) in `LechYTDLP/Tools/x64/` or `LechYTDLP/Tools/ARM64/`. Release builds for these platforms need it. Release builds for x64 also need the files for the PO token option: run `scripts/prepare-pot-provider.ps1` once after adding Deno.
 4. Create `LechYTDLP/appsettings.Local.json` with `{}` as its contents. The app requires this file at startup. Git ignores it and the `Tools` directory.
 5. Select the platform that matches your machine, choose the **LechYTDLP (Unpackaged)** launch profile, and run the app with **F5**.
 

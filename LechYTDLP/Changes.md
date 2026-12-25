@@ -1,4 +1,29 @@
 ﻿---------------
+# v3.2.0
+This update is about reliability, especially for YouTube.
+
+# Privacy
+- Crash reports no longer contain your links, your Windows user name, folder names or video file names. Performance profiles are no longer sent.
+- **You can turn crash reports off: Settings > Send crash reports**
+
+# Features
+- YouTube works without installing anything extra: Deno is now included (x64 and ARM64)
+- Pauses between videos of YouTube playlists, so YouTube is less likely to block you. You can turn it off in Options.
+- Clear messages when YouTube asks for verification or limits you
+- Experimental PO token option for YouTube (x64, off by default): Settings > Customize YT-DLP
+- Third-party licenses are listed in Settings > About
+
+# Fixes
+- The app could crash while closing
+- Playlist downloads ignored the preset you chose and used the best quality
+- Direct video links and videos without a thumbnail did not start downloading
+- Updating the app now also updates an older yt-dlp
+- The concurrent downloads limit was not always respected
+- The app no longer closes if FFmpeg can't be prepared, it shows a message
+- yt-dlp now runs from a folder it can write to, which fixes some "Permission denied" errors
+- Updated yt-dlp to stable@2026.12.12
+
+---------------
 # v3.0.0
 This one is a tuff update because i need to change the way how we progress tools like: yt-dlp and ffmpeg. 
 > 🎉 emoji ones are proud changes of mine (hard to make) <3

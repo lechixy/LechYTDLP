@@ -1,5 +1,7 @@
-﻿using System;
+﻿using LechYTDLP.Core;
+using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -19,6 +21,16 @@ namespace LechYTDLP.Services
         public static string YtDlpPath => Path.Combine(ToolsDirectory, YtDlpFileName);
         public static string FFmpegPath => Path.Combine(ToolsDirectory, FfmpegFileName);
         public static string GalleryDLPath => Path.Combine(ToolsDirectory, GalleryDLFileName);
+
+        /// <summary>The Deno that ships with the app, or null when this package has none (x86).</summary>
+        public static string? BundledDenoPath
+        {
+            get
+            {
+                var path = Path.Combine(AppContext.BaseDirectory, "Tools", "deno.exe");
+                return File.Exists(path) ? path : null;
+            }
+        }
 
         public static string GetYtDlpPathFromSettings()
         {
@@ -47,6 +59,16 @@ namespace LechYTDLP.Services
             Directory.CreateDirectory(ToolsDirectory);
         }
 
+        /// <summary>
+        /// A writable folder to run tools from. A packaged app can start in System32, where tools can't write.
+        /// </summary>
+        public static string EnsureWorkDirectory()
+        {
+            var path = Path.Combine(ApplicationData.Current.TemporaryFolder.Path, "yt-dlp");
+            Directory.CreateDirectory(path);
+            return path;
+        }
+
         public enum Tool
         {
             YtDlp,
@@ -55,6 +77,9 @@ namespace LechYTDLP.Services
         }
 
         private static readonly object _ensureLock = new();
+
+        private static string? GetFileVersion(string path) =>
+            File.Exists(path) ? FileVersionInfo.GetVersionInfo(path).FileVersion : null;
 
         public static bool Ensure(Tool tool)
         {
@@ -70,13 +95,15 @@ namespace LechYTDLP.Services
                     _ => throw new ArgumentException("Unsupported tool.")
                 };
 
-                if (File.Exists(targetPath))
-                    return true;
-
                 var packagedPath = Path.Combine(
                     AppContext.BaseDirectory,
                     "Tools",
                     fileName);
+
+                // An app update can bring a newer yt-dlp than the copy made by an earlier version.
+                var alreadyInstalled = File.Exists(targetPath);
+                if (alreadyInstalled && !(tool == Tool.YtDlp && ToolVersion.IsNewer(GetFileVersion(packagedPath), GetFileVersion(targetPath))))
+                    return true;
 
                 if (!File.Exists(packagedPath))
                 {
@@ -102,6 +129,16 @@ namespace LechYTDLP.Services
                         targetPath,
                         overwrite: true);
 
+                    // Read again from the new file when it is needed.
+                    if (tool == Tool.YtDlp)
+                        SettingsService._LastKnownYTdlpToolVersion = string.Empty;
+
+                    return true;
+                }
+                catch (Exception ex) when (alreadyInstalled && (ex is IOException or UnauthorizedAccessException))
+                {
+                    // The old copy still works, for example while it is running. The next start tries again.
+                    LogService.Add($"{fileName} could not be replaced: {ex.Message}", LogTag.Warning);
                     return true;
                 }
                 finally

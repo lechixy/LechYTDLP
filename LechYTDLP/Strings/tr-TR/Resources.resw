@@ -192,6 +192,9 @@
   <data name="JsRuntimeSettingCombo.PlaceholderText" xml:space="preserve">
     <value>Çalışma ortamı seçin</value>
   </data>
+  <data name="JsRuntimeBuiltIn" xml:space="preserve">
+    <value>Dahili (Deno)</value>
+  </data>
   <data name="Customization.Text" xml:space="preserve">
     <value>Özelleştirme</value>
   </data>
@@ -236,6 +239,9 @@
   </data>
   <data name="GithubLink.Content" xml:space="preserve">
     <value>Kaynak kodu - GitHub</value>
+  </data>
+  <data name="ThirdPartyLicensesLink.Content" xml:space="preserve">
+    <value>Üçüncü taraf lisansları</value>
   </data>
   <data name="Version" xml:space="preserve">
     <value>Versiyon</value>
@@ -625,7 +631,7 @@
     <value>YT-DLP güncellendi</value>
   </data>
   <data name="YTdlpUpdatedSuccessfullyMsg" xml:space="preserve">
-    <value>Updated to {0}</value>
+    <value>{0} versiyonuna güncellendi</value>
   </data>
   <data name="OtherOptions.Text" xml:space="preserve">
     <value>Diğer</value>
@@ -934,6 +940,12 @@ Değişiklikler yeniden başlatıldıktan sonra aktif olacaktır. (İsterseniz s
   <data name="DownloadAfterPasteSetting.Description" xml:space="preserve">
     <value>Bir URL uygulamaya yapıştırıldığında otomatik olarak indirmeye başla</value>
   </data>
+  <data name="SendCrashReportsSetting.Header" xml:space="preserve">
+    <value>Hata raporlarını gönder</value>
+  </data>
+  <data name="SendCrashReportsSetting.Description" xml:space="preserve">
+    <value>Yalnızca anonim hata ayrıntıları. Bağlantılar ve kullanıcı klasörü adları çıkarılır.</value>
+  </data>
   <data name="VideoOrPlaylistDialog" xml:space="preserve">
     <value>Video mu yoksa Oynatma Listesi mi indirilsin?</value>
   </data>
@@ -999,6 +1011,42 @@ Değişiklikler yeniden başlatıldıktan sonra aktif olacaktır. (İsterseniz s
   </data>
   <data name="ConcurrentFragmentsSetting.Description" xml:space="preserve">
     <value>Aynı anda indirilmesi gereken DASH/HLSnative video parçası sayısı</value>
+  </data>
+  <data name="PaceYouTubePlaylistsSetting.Header" xml:space="preserve">
+    <value>Liste videoları arasında bekle</value>
+  </data>
+  <data name="PaceYouTubePlaylistsSetting.Description" xml:space="preserve">
+    <value>Sınıra takılmamak için YouTube listelerinde her görüntü ve ses dosyasından önce 5-10 saniye bekler.</value>
+  </data>
+  <data name="YouTubeRateLimited" xml:space="preserve">
+    <value>YouTube sınırına ulaşıldı</value>
+  </data>
+  <data name="YouTubeRateLimitedMsg" xml:space="preserve">
+    <value>Yeni indirme yapmadan önce bir süre bekle.</value>
+  </data>
+  <data name="YouTubeBotCheck" xml:space="preserve">
+    <value>YouTube doğrulama istiyor</value>
+  </data>
+  <data name="YouTubeBotCheckMsg" xml:space="preserve">
+    <value>Çerezlerini eklemek genellikle işe yarar.</value>
+  </data>
+  <data name="YouTubeBotCheckButton" xml:space="preserve">
+    <value>Seçenekleri aç</value>
+  </data>
+  <data name="YouTubeBotCheckPoTokenMsg" xml:space="preserve">
+    <value>Ayarlar > YT-DLP'yi özelleştir altındaki "PO token" ayarını açmak veya Seçenekler'den çerezlerini eklemek genellikle işe yarar.</value>
+  </data>
+  <data name="YouTubeBotCheckPoTokenButton" xml:space="preserve">
+    <value>Ayarları aç</value>
+  </data>
+  <data name="UsePoTokenSetting.Header" xml:space="preserve">
+    <value>PO token (deneysel)</value>
+  </data>
+  <data name="UsePoTokenSetting.Description" xml:space="preserve">
+    <value>YouTube'a isteklerin gerçek bir oynatıcıdan geldiğini kanıtlar. YouTube doğrulama istediğinde işe yarayabilir. İlk kullanımda hazırlanması bir dakikayı bulabilir.</value>
+  </data>
+  <data name="PoTokenServerFailedLog" xml:space="preserve">
+    <value>PO token yardımcısı başlatılamadı. Onsuz devam ediliyor.</value>
   </data>
   <data name="ConcurrentDownloadsSetting.Description" xml:space="preserve">
     <value>Eş zamanlı olarak işlenmesi gereken video indirme sayısı (maksimum)</value>

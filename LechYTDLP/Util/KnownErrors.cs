@@ -1,5 +1,7 @@
 ﻿using LechYTDLP.Components;
+using LechYTDLP.Core;
 using LechYTDLP.Services;
+using LechYTDLP.Views;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -36,6 +38,48 @@ namespace LechYTDLP.Util
                 });
             }
         }
+
+        private static readonly Dictionary<YouTubeError, DateTime> _lastYouTubeErrors = [];
+
+        /// <summary>Lets an error show again when the user starts something new.</summary>
+        public static void ResetYouTubeErrors()
+        {
+            lock (_lastYouTubeErrors) _lastYouTubeErrors.Clear();
+        }
+
+        private static void ShowYouTubeError(YouTubeError error)
+        {
+            // A playlist can hit the same error on every video, so show each kind at most once a minute.
+            lock (_lastYouTubeErrors)
+            {
+                var now = DateTime.UtcNow;
+                if (_lastYouTubeErrors.TryGetValue(error, out var last) && now - last < TimeSpan.FromMinutes(1)) return;
+                _lastYouTubeErrors[error] = now;
+            }
+
+            var isBotCheck = error == YouTubeError.BotCheck;
+            var offerPoToken = isBotCheck && PotProviderService.IsAvailable && !SettingsService.UsePoToken;
+            App.InfoBarService.Show(new InfoBarMessage
+            {
+                Title = App.LocalizationService.Get(isBotCheck ? "YouTubeBotCheck" : "YouTubeRateLimited"),
+                Message = App.LocalizationService.Get(offerPoToken ? "YouTubeBotCheckPoTokenMsg" : isBotCheck ? "YouTubeBotCheckMsg" : "YouTubeRateLimitedMsg"),
+                Severity = InfoBarSeverity.Warning,
+                ActionButton = isBotCheck
+                    ? new InfoBarButton
+                    {
+                        Content = App.LocalizationService.Get(offerPoToken ? "YouTubeBotCheckPoTokenButton" : "YouTubeBotCheckButton"),
+                        ClickAction = () =>
+                        {
+                            if (offerPoToken) App.NavigationService.Navigate<SettingsPage>();
+                            else App.NavigationService.Navigate<OptionsPage>();
+                        }
+                    }
+                    : null,
+                DurationMs = 0,
+                IsCancelable = true
+            });
+        }
+
         public static async Task Check(Exception ex)
         {
             if (ex == null || ex.Message == null) return;
@@ -152,6 +196,12 @@ namespace LechYTDLP.Util
                     });
                 }
             }
+            // YouTube is limiting or blocking requests from this connection.
+            else if (YouTubeErrors.Classify(ex.Message) is var youTubeError && youTubeError != YouTubeError.None)
+            {
+                LogService.Add(ex.Message, LogTag.Error);
+                ShowYouTubeError(youTubeError);
+            }
             // yt-dlp might be outdated.
             // but can also be caused by other issues as well
             else if (ex.Message.Contains("Confirm you are on the latest version using", StringComparison.OrdinalIgnoreCase))
@@ -189,14 +239,16 @@ namespace LechYTDLP.Util
                     Severity = InfoBarSeverity.Error
                 });
             }
+            // YouTube is forcing SABR streaming for this client.
+            // This is not an error, but yt-dlp throws an exception for some reason. We can just ignore it.
+            else if (YouTubeErrors.IsSabrNotice(ex.Message))
+            {
+                LogService.Add(ex.Message, LogTag.Warning);
+            }
             // Unhandled exception.
             else
             {
                 LogService.Add(ex.Message, LogTag.Error);
-
-                // YouTube is forcing SABR streaming for this client.
-                // This is not an error, but yt-dlp throws an exception for some reason. We can just ignore it.
-                if (ex.Message.Contains("YouTube is forcing SABR streaming for this client.")) return;
 
                 App.InfoBarService.Show(new InfoBarMessage
                 {

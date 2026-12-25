@@ -1,5 +1,6 @@
 ﻿using LechYTDLP.Classes;
 using LechYTDLP.Components;
+using LechYTDLP.Core;
 using LechYTDLP.Util;
 using Microsoft.Data.Sqlite;
 using Microsoft.UI.Dispatching;
@@ -176,12 +177,17 @@ namespace LechYTDLP.Services
                 return;
             }
 
+            KnownErrors.ResetYouTubeErrors();
+
             _queue.Enqueue(item);
 
             var notification = new AppNotificationBuilder()
             .AddText(App.LocalizationService.Get("DownloadQueued"))
-            .AddText(item.Info.Title ?? App.LocalizationService.Get("UnknownTitle"))
-            .SetInlineImage(new Uri(WebUtility.HtmlEncode(item.Info.BestThumbnailUrl)));
+            .AddText(item.Info.Title ?? App.LocalizationService.Get("UnknownTitle"));
+
+            // Direct file links and some sites have no thumbnail.
+            if (Uri.TryCreate(WebUtility.HtmlEncode(item.Info.BestThumbnailUrl), UriKind.Absolute, out var thumbnail))
+                notification.SetInlineImage(thumbnail);
 
             AppNotificationManager.Default.Show(notification.BuildNotification());
 
@@ -194,7 +200,7 @@ namespace LechYTDLP.Services
 
         private async void TryStartNext()
         {
-            if (_currentDownloads > SettingsService.ConcurrentDownloads)
+            if (DownloadSlots.IsFull(_currentDownloads, SettingsService.ConcurrentDownloads))
                 return;
 
             if (_queue.Count == 0)
@@ -231,7 +237,8 @@ namespace LechYTDLP.Services
             {
                 Type = DlArgsType.YTDLP,
                 Url = item.Url,
-                SelectedFormat = item.SelectedFormat,
+                // A playlist is one yt-dlp run, so the first video's preset, which the Downloads page shows, applies to all.
+                SelectedFormat = item.Type == InfoType.Playlist ? item.SelectedFormats.FirstOrDefault() : item.SelectedFormat,
                 OutputPath = Path.Combine(SettingsService.DownloadPath, SettingsService.FilenameTemplate),
                 FFmpegLocation = SettingsService.FFmpegPath,
                 PrintToFile = $"\"video:%()j\" \"{printToFilePath}\"",
@@ -241,6 +248,8 @@ namespace LechYTDLP.Services
                 EmbedThumbnail = SettingsService.EmbedThumbnail,
                 EmbedSubs = SettingsService.EmbedSubs
             };
+
+            args.PacingArgs = YouTubePacing.GetArgs(item.Url, item.Type == InfoType.Playlist, SettingsService.PaceYouTubePlaylists);
 
             if (item.Type == InfoType.Playlist)
             {
@@ -344,7 +353,7 @@ namespace LechYTDLP.Services
             // Item zaten _currentQueue'da duruyor (pause sırasında hiç çıkarılmamıştı).
             // Eşzamanlı indirme limiti doluysa gerçek bir kuyruğa gönderiyoruz,
             // değilse doğrudan pipeline'a sokuyoruz.
-            if (_currentDownloads > SettingsService.ConcurrentDownloads)
+            if (DownloadSlots.IsFull(_currentDownloads, SettingsService.ConcurrentDownloads))
             {
                 _currentQueue.Remove(item);
                 _queue.Enqueue(item);

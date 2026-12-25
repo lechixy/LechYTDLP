@@ -14,4 +14,5 @@
     <Platform Solution="*|x86" Project="x86" />
     <Deploy />
   </Project>
+  <Project Path="LechYTDLP.Tests/LechYTDLP.Tests.csproj" />
 </Solution>

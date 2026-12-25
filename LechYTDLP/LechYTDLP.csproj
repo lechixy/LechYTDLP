@@ -12,6 +12,10 @@
 		<WinUISDKReferences>false</WinUISDKReferences>
 		<EnableMsixTooling>true</EnableMsixTooling>
 		<Nullable>enable</Nullable>
+		<!-- Files in Tools are added one by one below. -->
+		<DefaultItemExcludes>$(DefaultItemExcludes);Tools\**</DefaultItemExcludes>
+		<!-- Program.cs is the entry point. -->
+		<DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
 	</PropertyGroup>
 	<ItemGroup>
 	  <None Remove="appsettings.json" />
@@ -36,6 +40,37 @@
 		</Content>
 	</ItemGroup>
 
+	<ItemGroup>
+		<!-- .txt, so Windows can always open it. -->
+		<Content Include="..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.txt">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<!-- Deno has no x86 build, so only the x64 and ARM64 packages include it. -->
+	<PropertyGroup Condition="'$(Platform)' == 'x64' or '$(Platform)' == 'ARM64'">
+		<BundledDeno>Tools\$(Platform)\deno.exe</BundledDeno>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(BundledDeno)' != '' and Exists('$(BundledDeno)')">
+		<Content Include="$(BundledDeno)" Link="Tools\deno.exe">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<!-- Server for the PO token option. Made by scripts/prepare-pot-provider.ps1. x64 only, because its canvas library has no ARM64 build. -->
+	<ItemGroup Condition="'$(Platform)' == 'x64'">
+		<PotProviderFile Include="Tools\x64\pot\**" />
+		<Content Include="@(PotProviderFile)" Link="Tools\pot\%(RecursiveDir)%(Filename)%(Extension)">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+	<Target Name="CheckPotProvider" BeforeTargets="BeforeBuild" Condition="'$(Platform)' == 'x64' and '$(Configuration)' != 'Debug' and !Exists('Tools\x64\pot\server')">
+		<Error Text="Tools\x64\pot is missing. Run scripts/prepare-pot-provider.ps1." />
+	</Target>
+	<Target Name="CheckBundledDeno" BeforeTargets="BeforeBuild" Condition="'$(BundledDeno)' != '' and !Exists('$(BundledDeno)')">
+		<Warning Condition="'$(Configuration)' == 'Debug'" Text="$(BundledDeno) is missing. YouTube downloads need a JavaScript runtime chosen in Settings." />
+		<Error Condition="'$(Configuration)' != 'Debug'" Text="$(BundledDeno) is missing. See CONTRIBUTING.md." />
+	</Target>
 
 	<ItemGroup>
 		<Content Include="Assets\SplashScreen.scale-200.png" />
@@ -76,7 +111,6 @@
 		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2705" />
 		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.4.0" />
 		<PackageReference Include="Sentry" Version="6.9.0" />
-		<PackageReference Include="Sentry.Profiling" Version="6.9.0" />
 	</ItemGroup>
 	<ItemGroup>
 	  <Content Update="Assets\filename_dumpdata.json">

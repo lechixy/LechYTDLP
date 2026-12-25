@@ -17,6 +17,8 @@ using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
+using Windows.Storage;
+using Windows.System;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -48,6 +50,7 @@ public sealed partial class SettingsPage : Page
         // # Behavior
         OpenFilesInExternalPlayerSwitch.IsOn = SettingsService.OpenFilesInExternalPlayer;
         DownloadAfterPasteSwitch.IsOn = SettingsService.DownloadAfterPaste;
+        SendCrashReportsSwitch.IsOn = SettingsService.SendCrashReports;
 
         // # Customize YT-DLP
         YTDLPPathSetting.PlaceholderText = SettingsService.YTDLPPath;
@@ -57,10 +60,10 @@ public sealed partial class SettingsPage : Page
         FFmpegPathSetting.PlaceholderText = SettingsService.FFmpegPath;
         FFmpegPathSetting.Text = SettingsService.FFmpegPath;
 
-        var textInfo = new CultureInfo("en-US", false).TextInfo;
-        JsRuntimeComboBox.SelectedItem = string.IsNullOrEmpty(SettingsService.JavaScriptRuntime)
-            ? "None"
-            : textInfo.ToTitleCase(SettingsService.JavaScriptRuntime);
+        JsRuntimeComboBox.ItemsSource = SettingsService.JavaScriptRuntimes;
+        JsRuntimeComboBox.SelectedIndex = SettingsService.JavaScriptRuntimes.FindIndex(x => x.Value == SettingsService.JavaScriptRuntime);
+        UsePoTokenCard.Visibility = PotProviderService.IsAvailable ? Visibility.Visible : Visibility.Collapsed;
+        UsePoTokenSwitch.IsOn = SettingsService.UsePoToken;
         ShowJavaScriptRuntimeNoticeSwitch.IsOn = SettingsService.ShowJavaScriptRuntimeNotice;
 
         // # Customization
@@ -91,6 +94,19 @@ public sealed partial class SettingsPage : Page
 
         var whatsNewText = App.LocalizationService.Get("WhatsNew");
         WhatsNewButtonText.Text = (whatsNewText != "No translation") ? whatsNewText : "What's New";
+    }
+
+    private async void ThirdPartyLicenses_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var file = await StorageFile.GetFileFromPathAsync(Path.Combine(AppContext.BaseDirectory, "THIRD-PARTY-NOTICES.txt"));
+            await Launcher.LaunchFileAsync(file);
+        }
+        catch (Exception ex)
+        {
+            LogService.Add(ex.Message, LogTag.Error);
+        }
     }
 
     private async void WhatsNewButton_Click(object sender, RoutedEventArgs e)
@@ -232,9 +248,19 @@ public sealed partial class SettingsPage : Page
         {
             SettingsService.ShowJavaScriptRuntimeNotice = toggleSwitch.IsOn;
         }
+        else if (toggleSwitch.Name == "UsePoTokenSwitch")
+        {
+            // The first start is slow, so do it now instead of during the next download.
+            if (toggleSwitch.IsOn && !SettingsService.UsePoToken) _ = PotProviderService.EnsureStartedAsync();
+            SettingsService.UsePoToken = toggleSwitch.IsOn;
+        }
         else if (toggleSwitch.Name == "DownloadAfterPasteSwitch")
         {
             SettingsService.DownloadAfterPaste = toggleSwitch.IsOn;
+        }
+        else if (toggleSwitch.Name == "SendCrashReportsSwitch")
+        {
+            SettingsService.SendCrashReports = toggleSwitch.IsOn;
         }
     }
 
@@ -341,11 +367,7 @@ public sealed partial class SettingsPage : Page
 
         if (comboBox.Name == "JsRuntimeComboBox")
         {
-            string selected = (string)comboBox.SelectedItem;
-
-            // Use "None" as a display value for an empty string, but store an empty string in settings
-            if (selected == "None") selected = "";
-            SettingsService.JavaScriptRuntime = selected.ToLower();
+            SettingsService.JavaScriptRuntime = ((Setting)comboBox.SelectedItem).Value;
         }
         else if (comboBox.Name == "AppThemeComboBox")
         {

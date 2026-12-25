@@ -1,7 +1,7 @@
 ﻿using LechYTDLP.Components;
+using LechYTDLP.Core;
 using LechYTDLP.Services;
 using LechYTDLP.Util;
-using Microsoft.Diagnostics.Tracing.AutomatedAnalysis;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml.Controls;
 using Sentry;
@@ -68,6 +68,8 @@ namespace LechYTDLP.Classes
         // YT-DLP
         public bool Update { get; set; } = false;
         public string? JavaScriptRuntime { get; set; }
+        public string? PacingArgs { get; set; }
+        public string? PotArgs { get; set; }
 
         // Debug, logging etc.
         public bool Verbose { get; set; } = false;
@@ -125,27 +127,27 @@ namespace LechYTDLP.Classes
                             break;
 
                         case "2160p":
-                            args.Add("-f bestvideo[height<=2160]+bestaudio/best[height<=2160]");
+                            args.Add("-f bestvideo[height<=2160]+bestaudio/best[height<=?2160]");
                             break;
 
                         case "1440p":
-                            args.Add("-f bestvideo[height<=1440]+bestaudio/best[height<=1440]");
+                            args.Add("-f bestvideo[height<=1440]+bestaudio/best[height<=?1440]");
                             break;
 
                         case "1080p":
-                            args.Add("-f bestvideo[height<=1080]+bestaudio/best[height<=1080]");
+                            args.Add("-f bestvideo[height<=1080]+bestaudio/best[height<=?1080]");
                             break;
 
                         case "720p":
-                            args.Add("-f bestvideo[height<=720]+bestaudio/best[height<=720]");
+                            args.Add("-f bestvideo[height<=720]+bestaudio/best[height<=?720]");
                             break;
 
                         case "480p":
-                            args.Add("-f bestvideo[height<=480]+bestaudio/best[height<=480]");
+                            args.Add("-f bestvideo[height<=480]+bestaudio/best[height<=?480]");
                             break;
 
                         case "360p":
-                            args.Add("-f bestvideo[height<=360]+bestaudio/best[height<=360]");
+                            args.Add("-f bestvideo[height<=360]+bestaudio/best[height<=?360]");
                             break;
                     }
                 }
@@ -223,8 +225,16 @@ namespace LechYTDLP.Classes
             if (NoMTime != null)
                 args.Add("--no-mtime");
 
+            if (!string.IsNullOrEmpty(PacingArgs))
+                args.Add(PacingArgs);
+
+            if (!string.IsNullOrEmpty(PotArgs))
+                args.Add(PotArgs);
+
             if (CustomYtDlpParams != null)
             {
+                if (OutputFolderArg.Build(CustomYtDlpParams, SettingsService.DownloadPath) is { } outputFolder)
+                    args.Add(outputFolder);
                 args.Add(SettingsService.CustomYtDlpParams);
             }
 
@@ -268,16 +278,35 @@ namespace LechYTDLP.Classes
             Action<string>? onError = null,
             CancellationToken cancellationToken = default)
         {
+            if (args.DumpSingleJson != null) KnownErrors.ResetYouTubeErrors();
+
+            string? potArgs = null;
+            if (SettingsService.UsePoToken && PotProviderService.IsAvailable && !args.Update && YouTubePacing.IsYouTube(args.Url))
+            {
+                try
+                {
+                    if (await PotProviderService.EnsureStartedAsync(cancellationToken) is int port)
+                        potArgs = PotArgs.Build(PotProviderService.PluginDirectory, port);
+                    else
+                        LogService.Add(App.LocalizationService.Get("PoTokenServerFailedLog"), LogTag.Warning);
+                }
+                catch (OperationCanceledException)
+                {
+                    return new ProcessResult { Code = ResultCode.Cancelled, Message = "Process cancelled by user." };
+                }
+            }
+
             // These args must be included in every yt-dlp process, so we add them by default. User-provided args will be added on top of these.
             var mustHaveArgs = new DlArgs
             {
                 Type = DlArgsType.YTDLP,
                 CookiesPath = SettingsService.CookiesfilePath,
-                JavaScriptRuntime = string.IsNullOrEmpty(SettingsService.JavaScriptRuntime) ? "" : SettingsService.JavaScriptRuntime,
+                JavaScriptRuntime = JsRuntimeArg.Build(SettingsService.JavaScriptRuntime, ToolPathService.BundledDenoPath),
                 Verbose = SettingsService.UseVerboseLoggingOnYTDLP,
                 NoColor = true,
                 Newline = true,
                 NoMTime = true,
+                PotArgs = potArgs,
                 CustomYtDlpParams = SettingsService.CustomYtDlpParams,
                 ConcurrentFragments = SettingsService.ConcurrentFragments,
                 ForceOverwrites = SettingsService.ForceOverwrites

@@ -186,6 +186,12 @@
                     </Grid>
                 </controls:SettingsCard>
 
+                <controls:SettingsCard x:Uid="PaceYouTubePlaylistsSetting"
+                                       HeaderIcon="{ui:FontIcon Glyph=&#xE916;}">
+                    <ToggleSwitch x:Name="PaceYouTubePlaylistsSwitch"
+                                  Toggled="SwitchToggled" />
+                </controls:SettingsCard>
+
                 <!--Account-->
                 <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}"
                            x:Uid="Account" />

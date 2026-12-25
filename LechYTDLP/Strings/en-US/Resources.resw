@@ -192,6 +192,9 @@
   <data name="JsRuntimeSettingCombo.PlaceholderText" xml:space="preserve">
     <value>Select runtime</value>
   </data>
+  <data name="JsRuntimeBuiltIn" xml:space="preserve">
+    <value>Built-in (Deno)</value>
+  </data>
   <data name="Customization.Text" xml:space="preserve">
     <value>Customization</value>
   </data>
@@ -236,6 +239,9 @@
   </data>
   <data name="GithubLink.Content" xml:space="preserve">
     <value>Source code - GitHub</value>
+  </data>
+  <data name="ThirdPartyLicensesLink.Content" xml:space="preserve">
+    <value>Third-party licenses</value>
   </data>
   <data name="Version" xml:space="preserve">
     <value>Version</value>
@@ -934,6 +940,12 @@ The changes will be applied after restarting. (You can do it later if you want, 
   <data name="DownloadAfterPasteSetting.Description" xml:space="preserve">
     <value>Automatically start downloading when a URL is pasted into the app</value>
   </data>
+  <data name="SendCrashReportsSetting.Header" xml:space="preserve">
+    <value>Send crash reports</value>
+  </data>
+  <data name="SendCrashReportsSetting.Description" xml:space="preserve">
+    <value>Anonymous error details only. Links and user folder names are removed.</value>
+  </data>
   <data name="VideoOrPlaylistDialog" xml:space="preserve">
     <value>Download video or playlist?</value>
   </data>
@@ -999,6 +1011,42 @@ The changes will be applied after restarting. (You can do it later if you want, 
   </data>
   <data name="ConcurrentFragmentsSetting.Description" xml:space="preserve">
     <value>Number of fragments of a DASH/HLSnative video that should be downloaded concurrently</value>
+  </data>
+  <data name="PaceYouTubePlaylistsSetting.Header" xml:space="preserve">
+    <value>Pause between playlist videos</value>
+  </data>
+  <data name="PaceYouTubePlaylistsSetting.Description" xml:space="preserve">
+    <value>Waits 5-10 seconds before each video and audio file on YouTube playlists to avoid limits.</value>
+  </data>
+  <data name="YouTubeRateLimited" xml:space="preserve">
+    <value>YouTube limit reached</value>
+  </data>
+  <data name="YouTubeRateLimitedMsg" xml:space="preserve">
+    <value>Wait a while before downloading more.</value>
+  </data>
+  <data name="YouTubeBotCheck" xml:space="preserve">
+    <value>YouTube wants verification</value>
+  </data>
+  <data name="YouTubeBotCheckMsg" xml:space="preserve">
+    <value>Adding your cookies usually helps.</value>
+  </data>
+  <data name="YouTubeBotCheckButton" xml:space="preserve">
+    <value>Open options</value>
+  </data>
+  <data name="YouTubeBotCheckPoTokenMsg" xml:space="preserve">
+    <value>Turning on "PO token" under Settings > Customize YT-DLP, or adding your cookies in Options, usually helps.</value>
+  </data>
+  <data name="YouTubeBotCheckPoTokenButton" xml:space="preserve">
+    <value>Open settings</value>
+  </data>
+  <data name="UsePoTokenSetting.Header" xml:space="preserve">
+    <value>PO token (experimental)</value>
+  </data>
+  <data name="UsePoTokenSetting.Description" xml:space="preserve">
+    <value>Proves to YouTube that requests come from a real player. Can help when YouTube asks for verification. The first use can take up to a minute to get ready.</value>
+  </data>
+  <data name="PoTokenServerFailedLog" xml:space="preserve">
+    <value>The PO token helper could not start. Continuing without it.</value>
   </data>
   <data name="ConcurrentDownloadsSetting.Description" xml:space="preserve">
     <value>Number of downloads of a video that should be processed concurrently (max)</value>
