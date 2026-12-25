@@ -1,7 +1,6 @@
 ﻿using LechYTDLP.Components;
 using LechYTDLP.Services;
 using LechYTDLP.Util;
-using Microsoft.Diagnostics.Tracing.AutomatedAnalysis;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml.Controls;
 using Sentry;

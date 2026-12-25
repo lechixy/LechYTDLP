@@ -215,6 +215,11 @@
                     <ToggleSwitch x:Name="DownloadAfterPasteSwitch"
                                   Toggled="Switch_Toggled" />
                 </controls:SettingsCard>
+                <controls:SettingsCard x:Uid="SendCrashReportsSetting"
+                                       HeaderIcon="{ui:FontIcon Glyph=&#xEBE8;}">
+                    <ToggleSwitch x:Name="SendCrashReportsSwitch"
+                                  Toggled="Switch_Toggled" />
+                </controls:SettingsCard>
 
                 <!--Other-->
                 <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}"

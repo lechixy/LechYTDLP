@@ -146,6 +146,12 @@ namespace LechYTDLP.Services
                    ?? false;
             set => Settings.Values[nameof(DownloadAfterPaste)] = value;
         }
+        public static bool SendCrashReports
+        {
+            get => (bool?)Settings.Values[nameof(SendCrashReports)]
+                   ?? true;
+            set => Settings.Values[nameof(SendCrashReports)] = value;
+        }
         public static bool OpenFilesInExternalPlayer
         {
             get => (bool?)Settings.Values[nameof(OpenFilesInExternalPlayer)]

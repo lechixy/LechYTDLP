@@ -934,6 +934,12 @@ The changes will be applied after restarting. (You can do it later if you want, 
   <data name="DownloadAfterPasteSetting.Description" xml:space="preserve">
     <value>Automatically start downloading when a URL is pasted into the app</value>
   </data>
+  <data name="SendCrashReportsSetting.Header" xml:space="preserve">
+    <value>Send crash reports</value>
+  </data>
+  <data name="SendCrashReportsSetting.Description" xml:space="preserve">
+    <value>Anonymous error details only. Links and user folder names are removed.</value>
+  </data>
   <data name="VideoOrPlaylistDialog" xml:space="preserve">
     <value>Download video or playlist?</value>
   </data>

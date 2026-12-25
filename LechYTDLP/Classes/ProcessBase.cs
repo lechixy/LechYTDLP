@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -60,7 +61,7 @@ namespace LechYTDLP.Classes
             try
             {
                 process.StartInfo.WorkingDirectory = ToolPathService.EnsureWorkDirectory();
-                SentrySdk.AddBreadcrumb($"Process started: {fileName} {arguments}", "process");
+                SentrySdk.AddBreadcrumb($"Process started: {Path.GetFileName(fileName)}", "process");
                 process.Start();
                 process.BeginOutputReadLine();
                 process.BeginErrorReadLine();

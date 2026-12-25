@@ -934,6 +934,12 @@ Các thay đổi sẽ được áp dụng sau khi khởi động lại. (Bạn c
   <data name="DownloadAfterPasteSetting.Description" xml:space="preserve">
     <value>Tự động bắt đầu tải xuống khi dán URL vào ứng dụng.</value>
   </data>
+  <data name="SendCrashReportsSetting.Header" xml:space="preserve">
+    <value>Gửi báo cáo lỗi</value>
+  </data>
+  <data name="SendCrashReportsSetting.Description" xml:space="preserve">
+    <value>Chỉ gồm chi tiết lỗi ẩn danh. Liên kết và tên thư mục người dùng sẽ bị xóa.</value>
+  </data>
   <data name="VideoOrPlaylistDialog" xml:space="preserve">
     <value>Tải video hay danh sách phát?</value>
   </data>
