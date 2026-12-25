@@ -25,5 +25,10 @@ namespace LechYTDLP.Core
 
             return YouTubeError.None;
         }
+
+        /// <summary>yt-dlp skipped some formats of one YouTube client. Downloads still work with the others.</summary>
+        public static bool IsSabrNotice(string message) =>
+            message.Contains("YouTube is forcing SABR streaming for this client", StringComparison.Ordinal) ||
+            message.Contains("enabled the SABR-only streaming experiment", StringComparison.Ordinal);
     }
 }

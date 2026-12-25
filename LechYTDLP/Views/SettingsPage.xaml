@@ -166,6 +166,12 @@
                                       DisplayMemberPath="DisplayName"
                                       x:Name="JsRuntimeComboBox" />
                         </controls:SettingsCard>
+                        <!--Hidden when the package has no PO token server-->
+                        <controls:SettingsCard x:Uid="UsePoTokenSetting"
+                                               x:Name="UsePoTokenCard">
+                            <ToggleSwitch x:Name="UsePoTokenSwitch"
+                                          Toggled="Switch_Toggled" />
+                        </controls:SettingsCard>
                         <controls:SettingsCard x:Uid="ShowJavaScriptRuntimeNoticeSetting">
                             <ToggleSwitch x:Name="ShowJavaScriptRuntimeNoticeSwitch"
                                           Toggled="Switch_Toggled" />

@@ -12,6 +12,8 @@
 		<WinUISDKReferences>false</WinUISDKReferences>
 		<EnableMsixTooling>true</EnableMsixTooling>
 		<Nullable>enable</Nullable>
+		<!-- Files in Tools are added one by one below. -->
+		<DefaultItemExcludes>$(DefaultItemExcludes);Tools\**</DefaultItemExcludes>
 		<!-- Program.cs is the entry point. -->
 		<DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
 	</PropertyGroup>
@@ -47,6 +49,17 @@
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</Content>
 	</ItemGroup>
+
+	<!-- Server for the PO token option. Made by scripts/prepare-pot-provider.ps1. x64 only, because its canvas library has no ARM64 build. -->
+	<ItemGroup Condition="'$(Platform)' == 'x64'">
+		<PotProviderFile Include="Tools\x64\pot\**" />
+		<Content Include="@(PotProviderFile)" Link="Tools\pot\%(RecursiveDir)%(Filename)%(Extension)">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+	<Target Name="CheckPotProvider" BeforeTargets="BeforeBuild" Condition="'$(Platform)' == 'x64' and '$(Configuration)' != 'Debug' and !Exists('Tools\x64\pot\server')">
+		<Error Text="Tools\x64\pot is missing. Run scripts/prepare-pot-provider.ps1." />
+	</Target>
 	<Target Name="CheckBundledDeno" BeforeTargets="BeforeBuild" Condition="'$(BundledDeno)' != '' and !Exists('$(BundledDeno)')">
 		<Warning Condition="'$(Configuration)' == 'Debug'" Text="$(BundledDeno) is missing. YouTube downloads need a JavaScript runtime chosen in Settings." />
 		<Error Condition="'$(Configuration)' != 'Debug'" Text="$(BundledDeno) is missing. See CONTRIBUTING.md." />

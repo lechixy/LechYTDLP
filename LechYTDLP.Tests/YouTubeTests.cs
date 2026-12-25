@@ -28,4 +28,11 @@ public class YouTubeTests
     [InlineData(null, YouTubeError.None)]
     public void Classify(string? message, YouTubeError expected) =>
         Assert.Equal(expected, YouTubeErrors.Classify(message));
+
+    [Theory]
+    [InlineData("WARNING: [youtube] x: Some mweb client https formats have been skipped as they are missing a URL. YouTube may have enabled the SABR-only streaming experiment for the current session.", true)]
+    [InlineData("WARNING: [youtube] x: Some web client https formats have been skipped as they are missing a url. YouTube is forcing SABR streaming for this client.", true)]
+    [InlineData("ERROR: [youtube] x: Video unavailable", false)]
+    public void RecognizesSabrNotices(string message, bool expected) =>
+        Assert.Equal(expected, YouTubeErrors.IsSabrNotice(message));
 }

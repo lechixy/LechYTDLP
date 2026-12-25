@@ -1030,6 +1030,21 @@ Các thay đổi sẽ được áp dụng sau khi khởi động lại. (Bạn c
   <data name="YouTubeBotCheckButton" xml:space="preserve">
     <value>Mở tùy chọn</value>
   </data>
+  <data name="YouTubeBotCheckPoTokenMsg" xml:space="preserve">
+    <value>Bật "PO token" trong Cài đặt > Tùy chỉnh YT-DLP hoặc thêm cookie trong Tùy chọn thường sẽ giúp ích.</value>
+  </data>
+  <data name="YouTubeBotCheckPoTokenButton" xml:space="preserve">
+    <value>Mở cài đặt</value>
+  </data>
+  <data name="UsePoTokenSetting.Header" xml:space="preserve">
+    <value>PO token (thử nghiệm)</value>
+  </data>
+  <data name="UsePoTokenSetting.Description" xml:space="preserve">
+    <value>Chứng minh với YouTube rằng yêu cầu đến từ một trình phát thật. Có thể giúp ích khi YouTube yêu cầu xác minh. Lần dùng đầu tiên có thể mất đến một phút để chuẩn bị.</value>
+  </data>
+  <data name="PoTokenServerFailedLog" xml:space="preserve">
+    <value>Không thể khởi động trình hỗ trợ PO token. Đang tiếp tục mà không dùng nó.</value>
+  </data>
   <data name="ConcurrentDownloadsSetting.Description" xml:space="preserve">
     <value>Số lượng lượt tải xuống video tối đa cần được xử lý đồng thời.</value>
   </data>

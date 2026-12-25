@@ -129,6 +129,12 @@ namespace LechYTDLP.Services
                    ?? true;
             set => Settings.Values[nameof(PaceYouTubePlaylists)] = value;
         }
+        public static bool UsePoToken
+        {
+            get => (bool?)Settings.Values[nameof(UsePoToken)]
+                   ?? false;
+            set => Settings.Values[nameof(UsePoToken)] = value;
+        }
         // Account
         public static string CookiesfilePath
         {

@@ -60,6 +60,8 @@ public sealed partial class SettingsPage : Page
 
         JsRuntimeComboBox.ItemsSource = SettingsService.JavaScriptRuntimes;
         JsRuntimeComboBox.SelectedIndex = SettingsService.JavaScriptRuntimes.FindIndex(x => x.Value == SettingsService.JavaScriptRuntime);
+        UsePoTokenCard.Visibility = PotProviderService.IsAvailable ? Visibility.Visible : Visibility.Collapsed;
+        UsePoTokenSwitch.IsOn = SettingsService.UsePoToken;
         ShowJavaScriptRuntimeNoticeSwitch.IsOn = SettingsService.ShowJavaScriptRuntimeNotice;
 
         // # Customization
@@ -230,6 +232,12 @@ public sealed partial class SettingsPage : Page
         else if (toggleSwitch.Name == "ShowJavaScriptRuntimeNoticeSwitch")
         {
             SettingsService.ShowJavaScriptRuntimeNotice = toggleSwitch.IsOn;
+        }
+        else if (toggleSwitch.Name == "UsePoTokenSwitch")
+        {
+            // The first start is slow, so do it now instead of during the next download.
+            if (toggleSwitch.IsOn && !SettingsService.UsePoToken) _ = PotProviderService.EnsureStartedAsync();
+            SettingsService.UsePoToken = toggleSwitch.IsOn;
         }
         else if (toggleSwitch.Name == "DownloadAfterPasteSwitch")
         {
