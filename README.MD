@@ -32,7 +32,7 @@
 # Features
 - Download videos from YouTube, Instagram, TikTok, Twitter and <b><a href="https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md"> many more platforms. </a></b>
 - <b>Win UI 3</b> design for a modern look and feel.
-- No ads, no tracking, and no telemetry.
+- No ads and no usage tracking. Anonymous crash reports can be turned off in Settings.
 - Provides a simple and user-friendly interface for downloading videos.
 - Supports downloading videos in 4K, 8K, 1080p, 720p, 480p, 360p and 240p.
 - Presets for downloading videos in different formats (e.g., high quality, low quality, audio only).

@@ -934,6 +934,12 @@ Değişiklikler yeniden başlatıldıktan sonra aktif olacaktır. (İsterseniz s
   <data name="DownloadAfterPasteSetting.Description" xml:space="preserve">
     <value>Bir URL uygulamaya yapıştırıldığında otomatik olarak indirmeye başla</value>
   </data>
+  <data name="SendCrashReportsSetting.Header" xml:space="preserve">
+    <value>Hata raporlarını gönder</value>
+  </data>
+  <data name="SendCrashReportsSetting.Description" xml:space="preserve">
+    <value>Yalnızca anonim hata ayrıntıları. Bağlantılar ve kullanıcı klasörü adları çıkarılır.</value>
+  </data>
   <data name="VideoOrPlaylistDialog" xml:space="preserve">
     <value>Video mu yoksa Oynatma Listesi mi indirilsin?</value>
   </data>

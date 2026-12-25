@@ -61,7 +61,6 @@ namespace LechYTDLP.Services
                 throw;
             }
 
-            SentrySdk.SetTag("DatabasePath", localDb);
             Debug.WriteLine($"Database path: {localDb}");
             _connectionString = $"Data Source={localDb}";
         }

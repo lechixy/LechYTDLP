@@ -48,6 +48,7 @@ public sealed partial class SettingsPage : Page
         // # Behavior
         OpenFilesInExternalPlayerSwitch.IsOn = SettingsService.OpenFilesInExternalPlayer;
         DownloadAfterPasteSwitch.IsOn = SettingsService.DownloadAfterPaste;
+        SendCrashReportsSwitch.IsOn = SettingsService.SendCrashReports;
 
         // # Customize YT-DLP
         YTDLPPathSetting.PlaceholderText = SettingsService.YTDLPPath;
@@ -235,6 +236,10 @@ public sealed partial class SettingsPage : Page
         else if (toggleSwitch.Name == "DownloadAfterPasteSwitch")
         {
             SettingsService.DownloadAfterPaste = toggleSwitch.IsOn;
+        }
+        else if (toggleSwitch.Name == "SendCrashReportsSwitch")
+        {
+            SettingsService.SendCrashReports = toggleSwitch.IsOn;
         }
     }
 
