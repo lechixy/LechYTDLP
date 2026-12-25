@@ -1,5 +1,6 @@
 ﻿using LechYTDLP.Classes;
 using LechYTDLP.Components;
+using LechYTDLP.Core;
 using LechYTDLP.Util;
 using Microsoft.Data.Sqlite;
 using Microsoft.UI.Dispatching;
@@ -194,7 +195,7 @@ namespace LechYTDLP.Services
 
         private async void TryStartNext()
         {
-            if (_currentDownloads > SettingsService.ConcurrentDownloads)
+            if (DownloadSlots.IsFull(_currentDownloads, SettingsService.ConcurrentDownloads))
                 return;
 
             if (_queue.Count == 0)
@@ -344,7 +345,7 @@ namespace LechYTDLP.Services
             // Item zaten _currentQueue'da duruyor (pause sırasında hiç çıkarılmamıştı).
             // Eşzamanlı indirme limiti doluysa gerçek bir kuyruğa gönderiyoruz,
             // değilse doğrudan pipeline'a sokuyoruz.
-            if (_currentDownloads > SettingsService.ConcurrentDownloads)
+            if (DownloadSlots.IsFull(_currentDownloads, SettingsService.ConcurrentDownloads))
             {
                 _currentQueue.Remove(item);
                 _queue.Enqueue(item);
