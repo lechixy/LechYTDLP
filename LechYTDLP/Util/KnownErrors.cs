@@ -1,5 +1,7 @@
 ﻿using LechYTDLP.Components;
+using LechYTDLP.Core;
 using LechYTDLP.Services;
+using LechYTDLP.Views;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -36,6 +38,37 @@ namespace LechYTDLP.Util
                 });
             }
         }
+
+        private static readonly Dictionary<YouTubeError, DateTime> _lastYouTubeErrors = [];
+
+        private static void ShowYouTubeError(YouTubeError error)
+        {
+            // A playlist can hit the same error on every video, so show each kind at most once a minute.
+            lock (_lastYouTubeErrors)
+            {
+                var now = DateTime.UtcNow;
+                if (_lastYouTubeErrors.TryGetValue(error, out var last) && now - last < TimeSpan.FromMinutes(1)) return;
+                _lastYouTubeErrors[error] = now;
+            }
+
+            var isBotCheck = error == YouTubeError.BotCheck;
+            App.InfoBarService.Show(new InfoBarMessage
+            {
+                Title = App.LocalizationService.Get(isBotCheck ? "YouTubeBotCheck" : "YouTubeRateLimited"),
+                Message = App.LocalizationService.Get(isBotCheck ? "YouTubeBotCheckMsg" : "YouTubeRateLimitedMsg"),
+                Severity = InfoBarSeverity.Warning,
+                ActionButton = isBotCheck
+                    ? new InfoBarButton
+                    {
+                        Content = App.LocalizationService.Get("YouTubeBotCheckButton"),
+                        ClickAction = () => App.NavigationService.Navigate<OptionsPage>()
+                    }
+                    : null,
+                DurationMs = 0,
+                IsCancelable = true
+            });
+        }
+
         public static async Task Check(Exception ex)
         {
             if (ex == null || ex.Message == null) return;
@@ -151,6 +184,12 @@ namespace LechYTDLP.Util
                         }
                     });
                 }
+            }
+            // YouTube is limiting or blocking requests from this connection.
+            else if (YouTubeErrors.Classify(ex.Message) is var youTubeError && youTubeError != YouTubeError.None)
+            {
+                LogService.Add(ex.Message, LogTag.Error);
+                ShowYouTubeError(youTubeError);
             }
             // yt-dlp might be outdated.
             // but can also be caused by other issues as well

@@ -68,6 +68,7 @@ namespace LechYTDLP.Classes
         // YT-DLP
         public bool Update { get; set; } = false;
         public string? JavaScriptRuntime { get; set; }
+        public string? PacingArgs { get; set; }
 
         // Debug, logging etc.
         public bool Verbose { get; set; } = false;
@@ -222,6 +223,9 @@ namespace LechYTDLP.Classes
 
             if (NoMTime != null)
                 args.Add("--no-mtime");
+
+            if (!string.IsNullOrEmpty(PacingArgs))
+                args.Add(PacingArgs);
 
             if (CustomYtDlpParams != null)
             {

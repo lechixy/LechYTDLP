@@ -123,6 +123,12 @@ namespace LechYTDLP.Services
                    ?? 5;
             set => Settings.Values[nameof(ConcurrentFragments)] = value;
         }
+        public static bool PaceYouTubePlaylists
+        {
+            get => (bool?)Settings.Values[nameof(PaceYouTubePlaylists)]
+                   ?? true;
+            set => Settings.Values[nameof(PaceYouTubePlaylists)] = value;
+        }
         // Account
         public static string CookiesfilePath
         {
