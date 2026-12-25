@@ -307,6 +307,8 @@
                                                  x:Uid="GithubLink"
                                                  x:Name="GithubLink"
                                                  NavigateUri="" />
+                                <HyperlinkButton x:Uid="ThirdPartyLicensesLink"
+                                                 Click="ThirdPartyLicenses_Click" />
                             </StackPanel>
                         </controls:SettingsCard>
                         <controls:SettingsCard HorizontalContentAlignment="Left"

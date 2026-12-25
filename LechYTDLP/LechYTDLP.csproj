@@ -40,6 +40,13 @@
 		</Content>
 	</ItemGroup>
 
+	<ItemGroup>
+		<!-- .txt, so Windows can always open it. -->
+		<Content Include="..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.txt">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
 	<!-- Deno has no x86 build, so only the x64 and ARM64 packages include it. -->
 	<PropertyGroup Condition="'$(Platform)' == 'x64' or '$(Platform)' == 'ARM64'">
 		<BundledDeno>Tools\$(Platform)\deno.exe</BundledDeno>
