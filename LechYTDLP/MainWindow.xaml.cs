@@ -42,6 +42,9 @@ namespace LechYTDLP
         public int InfoBadgeOpacity = 1;
         public bool IsInitTheme = true;
 
+        /// <summary>True once the window has closed. Its controls throw if they are changed after that.</summary>
+        public static bool IsClosed { get; private set; }
+
         public MainWindow()
         {
             InitializeComponent();
@@ -74,6 +77,13 @@ namespace LechYTDLP
 
             LogService.BadgeChanged += UpdateLogBadge;
             DownloadsService.OnBadgeChanged += UpdateLogBadge;
+
+            Closed += (_, _) =>
+            {
+                IsClosed = true;
+                LogService.BadgeChanged -= UpdateLogBadge;
+                DownloadsService.OnBadgeChanged -= UpdateLogBadge;
+            };
 
             // Apply backdrop and listen to events
             AppBackdropChanged(SettingsService.AppBackdrop, true);
@@ -266,6 +276,9 @@ namespace LechYTDLP
 
             dispatcher.TryEnqueue(() =>
             {
+                // This may have been queued before the window closed.
+                if (IsClosed) return;
+
                 try
                 {
                     if (whichBadge == "Log")
@@ -289,7 +302,8 @@ namespace LechYTDLP
                 }
                 catch (Exception ex)
                 {
-                    LogService.Add($"Error updating {whichBadge} badge: {ex.Message}", LogTag.Error);
+                    // Updating the badge here would fail again and repeat forever.
+                    LogService.Add($"Error updating {whichBadge} badge: {ex.Message}", LogTag.Error, UpdateBadge: false);
                     SentrySdk.CaptureException(ex);
                 }
             });
