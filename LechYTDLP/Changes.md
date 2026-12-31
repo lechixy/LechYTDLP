@@ -1,5 +1,5 @@
 ﻿---------------
-# Next version
+# v3.3.0
 
 # Features
 - Cover art and subtitles can be added to downloads: Options > Embed thumbnail, Embed subtitles
@@ -11,12 +11,19 @@
 - Search the history, show only failed downloads and retry them all
 - The taskbar button shows the download progress
 - "Report a problem" on the Logs page prepares a GitHub issue without your links, folders and user name
+- Audio downloads can include title, artist, album and date
+- The Logs page can select text across lines and copy all logs
+- The Microsoft Store version can update itself from inside the app
 - Give a star on GitHub from the main page or Settings
 
 # Fixes
 - The concurrent downloads setting was not saved
 - Light theme: dialogs, logs, download status and window buttons now use readable colors
 - Cancelling a download also stops FFmpeg
+- YouTube downloads work again when the chosen JavaScript runtime is not installed: the included Deno is used
+- Extracted MP3 files could not be opened from the history
+- The app could stay open and fill the memory after its window was closed
+- The app could crash while copying a video that no longer exists
 
 ---------------
 # v3.2.0
