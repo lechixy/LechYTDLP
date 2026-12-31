@@ -301,7 +301,10 @@ namespace LechYTDLP.Classes
             {
                 Type = DlArgsType.YTDLP,
                 CookiesPath = SettingsService.CookiesfilePath,
-                JavaScriptRuntime = JsRuntimeArg.Build(SettingsService.JavaScriptRuntime, ToolPathService.BundledDenoPath),
+                JavaScriptRuntime = JsRuntimeArg.Build(
+                    SettingsService.JavaScriptRuntime,
+                    ToolPathService.BundledDenoPath,
+                    runtime => JsRuntimeArg.IsOnPath(runtime, Environment.GetEnvironmentVariable("PATH"))),
                 Verbose = SettingsService.UseVerboseLoggingOnYTDLP,
                 NoColor = true,
                 Newline = true,
