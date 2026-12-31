@@ -307,7 +307,7 @@
     <value>Nhúng hình thu nhỏ thumbnail</value>
   </data>
   <data name="EmbedThumbnailSetting.Description" xml:space="preserve">
-    <value>Chèn hình thu nhỏ vào phương tiện truyền thông làm ảnh bìa.</value>
+    <value>Chèn hình thu nhỏ vào phương tiện truyền thông làm ảnh bìa. Video được lưu dưới dạng MP4</value>
   </data>
   <data name="EmbedSubsSetting.Header" xml:space="preserve">
     <value>Nhúng phụ đề</value>
@@ -1209,5 +1209,96 @@ Các thay đổi sẽ được áp dụng sau khi khởi động lại. (Bạn c
   </data>
   <data name="EmbedAudioMetadataSetting.Description" xml:space="preserve">
     <value>Thêm tiêu đề, nghệ sĩ, album và ngày vào các tệp âm thanh tải xuống, nếu trang web cung cấp</value>
+  </data>
+  <data name="SubtitleLanguagesSetting.Header" xml:space="preserve">
+    <value>Ngôn ngữ phụ đề</value>
+  </data>
+  <data name="SubtitleLanguagesSetting.Description" xml:space="preserve">
+    <value>Mã ngôn ngữ cách nhau bằng dấu phẩy, ví dụ: vi, en. Nhập "all" để lấy mọi ngôn ngữ</value>
+  </data>
+  <data name="RemoveSponsorsSetting.Header" xml:space="preserve">
+    <value>Cắt bỏ đoạn tài trợ</value>
+  </data>
+  <data name="RemoveSponsorsSetting.Description" xml:space="preserve">
+    <value>Xóa các đoạn tài trợ khỏi video YouTube theo thời gian do người dùng SponsorBlock (sponsor.ajay.app) báo cáo</value>
+  </data>
+  <data name="ReportIssueButton.Content" xml:space="preserve">
+    <value>Báo lỗi</value>
+  </data>
+  <data name="ReportIssueTitle" xml:space="preserve">
+    <value>Báo lỗi trên GitHub</value>
+  </data>
+  <data name="ReportIssueOpen" xml:space="preserve">
+    <value>Mở trên GitHub</value>
+  </data>
+  <data name="ReportIssueNotice" xml:space="preserve">
+    <value>Văn bản này sẽ mở trên GitHub, nơi bạn có thể mô tả sự cố trước khi gửi. Liên kết, thư mục và tên người dùng Windows đã được xóa, nhưng hãy kiểm tra xem còn thông tin riêng tư nào không.</value>
+  </data>
+  <data name="ClipCheckBox.Content" xml:space="preserve">
+    <value>Chỉ tải một phần</value>
+  </data>
+  <data name="ClipStart.Header" xml:space="preserve">
+    <value>Bắt đầu</value>
+  </data>
+  <data name="ClipEnd.Header" xml:space="preserve">
+    <value>Kết thúc</value>
+  </data>
+  <data name="ClipInvalid" xml:space="preserve">
+    <value>Hãy kiểm tra thời gian. Ví dụ: 1:20 và 2:45</value>
+  </data>
+  <data name="ClipNotice" xml:space="preserve">
+    <value>Đoạn này được chuyển đổi lại để bắt đầu đúng thời điểm nên có thể lâu hơn</value>
+  </data>
+  <data name="SelectNewVideos" xml:space="preserve">
+    <value>Chọn video mới ({0})</value>
+  </data>
+  <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
+    <value>Tìm trong lịch sử</value>
+  </data>
+  <data name="HistoryFilterAll.Content" xml:space="preserve">
+    <value>Tất cả</value>
+  </data>
+  <data name="HistoryFilterFailed.Content" xml:space="preserve">
+    <value>Thất bại</value>
+  </data>
+  <data name="HistoryNoMatch.Text" xml:space="preserve">
+    <value>Không có mục nào phù hợp trong lịch sử</value>
+  </data>
+  <data name="RetryFailed" xml:space="preserve">
+    <value>Thử lại mục thất bại ({0})</value>
+  </data>
+  <data name="DropLinks" xml:space="preserve">
+    <value>Thêm liên kết</value>
+  </data>
+  <data name="DropNoLinks" xml:space="preserve">
+    <value>Không tìm thấy liên kết</value>
+  </data>
+  <data name="DropNoLinksMsg" xml:space="preserve">
+    <value>Hãy thả tệp .txt có mỗi liên kết trên một dòng</value>
+  </data>
+  <data name="CommandLineAdded" xml:space="preserve">
+    <value>Số liên kết đã thêm từ terminal: {0}</value>
+  </data>
+  <data name="CommandLineProblem" xml:space="preserve">
+    <value>Không hiểu một phần của lệnh</value>
+  </data>
+  <data name="CommandLineHelpButton" xml:space="preserve">
+    <value>Trợ giúp</value>
+  </data>
+  <data name="CommandLineHelpTitle" xml:space="preserve">
+    <value>Thêm liên kết từ terminal</value>
+  </data>
+  <data name="CommandLineHelp" xml:space="preserve">
+    <value>lechytdlp --preset 720p link1 link2 --preset mp3 link3
+lechytdlp --preset best --file urls.txt
+
+Preset áp dụng cho các liên kết đứng sau nó. Nếu không có preset, ứng dụng dùng preset đã chọn. Đặt liên kết có ký tự &amp; trong dấu ngoặc kép.
+
+Tên ngắn: ask, best, video, audio, mp3, mp4
+
+Preset:</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Đóng</value>
   </data>
 </root>

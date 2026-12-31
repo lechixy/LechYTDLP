@@ -30,9 +30,9 @@ namespace LechYTDLP.Components
 
             VersionText.Blocks.Clear();
             var paragraph = new Paragraph();
-            paragraph.Inlines.Add(new Run { Text = result.CurrentVersion, FontWeight = FontWeights.Bold, Foreground = (Brush)Application.Current.Resources["ControlStrongFillColorDefaultBrush"] });
+            paragraph.Inlines.Add(new Run { Text = result.CurrentVersion, FontWeight = FontWeights.Bold, Foreground = Util.ThemeBrush.Get("ControlStrongFillColorDefaultBrush") });
             paragraph.Inlines.Add(new Run { Text = " > ", FontWeight = FontWeights.Bold });
-            paragraph.Inlines.Add(new Run { Text = result.NewestVersion, FontWeight = FontWeights.Bold, Foreground = (Brush)Application.Current.Resources["AccentTextFillColorPrimaryBrush"] });
+            paragraph.Inlines.Add(new Run { Text = result.NewestVersion, FontWeight = FontWeights.Bold, Foreground = Util.ThemeBrush.Get("AccentTextFillColorPrimaryBrush") });
             VersionText.Blocks.Add(paragraph);
 
             // "UpdateNoticeMsg" = "You can download it from the official GitHub releases page or update it from Microsoft Store";

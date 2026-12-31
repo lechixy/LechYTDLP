@@ -143,7 +143,7 @@ namespace LechYTDLP.Services
         public int DownloadsCount => _currentQueue.Count + _queue.Count;
         public static Action<int, string>? OnBadgeChanged;
 
-        public void Enqueue(string url, InfoType type, YtDlpData videoInfo, SelectedFormat[] selectedFormats)
+        public void Enqueue(string url, InfoType type, YtDlpData videoInfo, SelectedFormat[] selectedFormats, bool notify = true)
         {
             //if (selectedFormat == null)
             //{
@@ -181,15 +181,18 @@ namespace LechYTDLP.Services
 
             _queue.Enqueue(item);
 
-            var notification = new AppNotificationBuilder()
-            .AddText(App.LocalizationService.Get("DownloadQueued"))
-            .AddText(item.Info.Title ?? App.LocalizationService.Get("UnknownTitle"));
+            if (notify)
+            {
+                var notification = new AppNotificationBuilder()
+                .AddText(App.LocalizationService.Get("DownloadQueued"))
+                .AddText(item.Info.Title ?? App.LocalizationService.Get("UnknownTitle"));
 
-            // Direct file links and some sites have no thumbnail.
-            if (Uri.TryCreate(WebUtility.HtmlEncode(item.Info.BestThumbnailUrl), UriKind.Absolute, out var thumbnail))
-                notification.SetInlineImage(thumbnail);
+                // Direct file links and some sites have no thumbnail.
+                if (Uri.TryCreate(WebUtility.HtmlEncode(item.Info.BestThumbnailUrl), UriKind.Absolute, out var thumbnail))
+                    notification.SetInlineImage(thumbnail);
 
-            AppNotificationManager.Default.Show(notification.BuildNotification());
+                AppNotificationManager.Default.Show(notification.BuildNotification());
+            }
 
             InQueueUpdated?.Invoke();
 
@@ -241,25 +244,33 @@ namespace LechYTDLP.Services
                 catch { Debug.WriteLine($"Failed to delete {finalPathFile}"); }
             }
 
+            var clip = item.Type == InfoType.Video ? item.SelectedFormat.Clip : null;
+            var filenameTemplate = clip?.AddToTemplate(SettingsService.FilenameTemplate) ?? SettingsService.FilenameTemplate;
+
             var args = new DlArgs
             {
                 Type = DlArgsType.YTDLP,
                 Url = item.Url,
                 // A playlist is one yt-dlp run, so the first video's preset, which the Downloads page shows, applies to all.
                 SelectedFormat = item.Type == InfoType.Playlist ? item.SelectedFormats.FirstOrDefault() : item.SelectedFormat,
-                OutputPath = Path.Combine(SettingsService.DownloadPath, SettingsService.FilenameTemplate),
+                OutputPath = Path.Combine(SettingsService.DownloadPath, filenameTemplate),
                 FFmpegLocation = SettingsService.FFmpegPath,
                 PrintToFile = $"\"video:%()j\" \"{printToFilePath}\"",
                 FinalPathFile = finalPathFile,
                 Newline = true,
                 NoColor = true,
-                ProgressTemplate = "P|%(progress._percent_str)s",
-                EmbedThumbnail = SettingsService.EmbedThumbnail,
-                EmbedSubs = SettingsService.EmbedSubs
+                ProgressTemplate = "P|%(progress._percent_str)s"
             };
 
-            args.EmbedMetadata = SettingsService.EmbedAudioMetadata &&
-                AudioDownload.IsAudioOnly(args.SelectedFormat?.Preset?.Value, args.SelectedFormat?.VideoId, args.SelectedFormat?.AudioId);
+            var audioOnly = AudioDownload.IsAudioOnly(args.SelectedFormat?.Preset?.Value, args.SelectedFormat?.VideoId, args.SelectedFormat?.AudioId);
+            args.EmbedMetadata = SettingsService.EmbedAudioMetadata && audioOnly;
+            if (SettingsService.EmbedThumbnail) args.ExtraArgs.Add(EmbedArgs.Thumbnail(audioOnly));
+            if (SettingsService.EmbedSubs && !audioOnly) args.ExtraArgs.Add(EmbedArgs.Subtitles(SettingsService.SubtitleLanguages));
+            args.ExtraArgs.Add(SponsorBlockArgs.Build(
+                item.Url, SettingsService.RemoveSponsors, clip != null, Path.Combine(AppContext.BaseDirectory, "Assets", "yt-dlp-plugins")));
+            args.ExtraArgs.Add(clip?.BuildArgs());
+            // A clip is not the whole video, so the video still counts as new.
+            if (clip == null) args.ExtraArgs.Add(DownloadedVideos.BuildArgs(DownloadedVideosService.FilePath));
 
             args.PacingArgs = YouTubePacing.GetArgs(item.Url, item.Type == InfoType.Playlist, SettingsService.PaceYouTubePlaylists);
 
@@ -280,6 +291,13 @@ namespace LechYTDLP.Services
                         item.State = DownloadState.Downloading;
                         item.Progress = (int)percent;
                     }
+                    return;
+                }
+
+                if (clip != null && FFmpegProgress.GetPercent(data, clip.Length) is int clipPercent)
+                {
+                    item.State = DownloadState.Downloading;
+                    item.Progress = clipPercent;
                     return;
                 }
 
@@ -385,6 +403,17 @@ namespace LechYTDLP.Services
             item.WantedToResume = false;
             item.WantedToCancel = true;
             item.Cancel();
+        }
+
+        /// <summary>Downloads the items again with the same choices. New entries replace their old ones in the history.</summary>
+        public async Task RetryAsync(IReadOnlyList<DownloadItem> items)
+        {
+            foreach (var item in items)
+            {
+                await App.DatabaseService.DeleteByGuidIdAsync(item.Id.ToString());
+                Enqueue(item.Url, item.Type, item.Info, item.Type == InfoType.Playlist ? item.SelectedFormats : [item.SelectedFormat], notify: false);
+            }
+            HistoryQueueUpdated?.Invoke(true);
         }
 
         public async Task RemoveFromHistory(DownloadItem item)

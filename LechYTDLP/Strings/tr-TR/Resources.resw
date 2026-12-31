@@ -307,7 +307,7 @@
     <value>Küçük resmi ekle</value>
   </data>
   <data name="EmbedThumbnailSetting.Description" xml:space="preserve">
-    <value>Medyanın küçük resmini poster resmi olarak ekle</value>
+    <value>Medyanın küçük resmini poster resmi olarak ekle. Videolar MP4 olarak kaydedilir</value>
   </data>
   <data name="EmbedSubsSetting.Header" xml:space="preserve">
     <value>Altyazıları ekle</value>
@@ -1209,5 +1209,96 @@ Değişiklikler yeniden başlatıldıktan sonra aktif olacaktır. (İsterseniz s
   </data>
   <data name="EmbedAudioMetadataSetting.Description" xml:space="preserve">
     <value>Site sağlıyorsa başlık, sanatçı, albüm ve tarih gibi bilgileri ses indirmelerine ekle</value>
+  </data>
+  <data name="SubtitleLanguagesSetting.Header" xml:space="preserve">
+    <value>Altyazı dilleri</value>
+  </data>
+  <data name="SubtitleLanguagesSetting.Description" xml:space="preserve">
+    <value>Virgülle ayrılmış dil kodları, örneğin: tr, en. Tüm diller için "all" yaz</value>
+  </data>
+  <data name="RemoveSponsorsSetting.Header" xml:space="preserve">
+    <value>Sponsorlu bölümleri çıkar</value>
+  </data>
+  <data name="RemoveSponsorsSetting.Description" xml:space="preserve">
+    <value>YouTube videolarındaki sponsorlu bölümleri, SponsorBlock (sponsor.ajay.app) kullanıcılarının bildirdiği sürelere göre çıkarır</value>
+  </data>
+  <data name="ReportIssueButton.Content" xml:space="preserve">
+    <value>Hata bildir</value>
+  </data>
+  <data name="ReportIssueTitle" xml:space="preserve">
+    <value>Hatayı GitHub'da bildir</value>
+  </data>
+  <data name="ReportIssueOpen" xml:space="preserve">
+    <value>GitHub'da aç</value>
+  </data>
+  <data name="ReportIssueNotice" xml:space="preserve">
+    <value>Bu metin GitHub'da açılacak, göndermeden önce orada ne olduğunu yazabilirsin. Linkler, klasörler ve Windows kullanıcı adın çıkarıldı, yine de özel bir şey kalmadığını kontrol et.</value>
+  </data>
+  <data name="ClipCheckBox.Content" xml:space="preserve">
+    <value>Yalnızca bir bölümü indir</value>
+  </data>
+  <data name="ClipStart.Header" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="ClipEnd.Header" xml:space="preserve">
+    <value>Bitiş</value>
+  </data>
+  <data name="ClipInvalid" xml:space="preserve">
+    <value>Süreleri kontrol et. Örnek: 1:20 ve 2:45</value>
+  </data>
+  <data name="ClipNotice" xml:space="preserve">
+    <value>Bölüm tam o saniyede başlasın diye yeniden dönüştürülür, bu yüzden daha uzun sürebilir</value>
+  </data>
+  <data name="SelectNewVideos" xml:space="preserve">
+    <value>Yenileri seç ({0})</value>
+  </data>
+  <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
+    <value>Geçmişte ara</value>
+  </data>
+  <data name="HistoryFilterAll.Content" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="HistoryFilterFailed.Content" xml:space="preserve">
+    <value>Başarısızlar</value>
+  </data>
+  <data name="HistoryNoMatch.Text" xml:space="preserve">
+    <value>Geçmişte eşleşen bir şey yok</value>
+  </data>
+  <data name="RetryFailed" xml:space="preserve">
+    <value>Başarısızları yeniden dene ({0})</value>
+  </data>
+  <data name="DropLinks" xml:space="preserve">
+    <value>Linkleri ekle</value>
+  </data>
+  <data name="DropNoLinks" xml:space="preserve">
+    <value>Link bulunamadı</value>
+  </data>
+  <data name="DropNoLinksMsg" xml:space="preserve">
+    <value>Her satırında bir link olan bir .txt dosyası bırak</value>
+  </data>
+  <data name="CommandLineAdded" xml:space="preserve">
+    <value>Terminalden eklenen link sayısı: {0}</value>
+  </data>
+  <data name="CommandLineProblem" xml:space="preserve">
+    <value>Komutun bir kısmı anlaşılamadı</value>
+  </data>
+  <data name="CommandLineHelpButton" xml:space="preserve">
+    <value>Yardım</value>
+  </data>
+  <data name="CommandLineHelpTitle" xml:space="preserve">
+    <value>Terminalden link ekleme</value>
+  </data>
+  <data name="CommandLineHelp" xml:space="preserve">
+    <value>lechytdlp --preset 720p link1 link2 --preset mp3 link3
+lechytdlp --preset best --file urls.txt
+
+Preset, kendinden sonraki linklere uygulanır. Preset yazılmazsa uygulamada seçili olan kullanılır. İçinde &amp; olan linkleri tırnak içine al.
+
+Kısa adlar: ask, best, video, audio, mp3, mp4
+
+Preset'ler:</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Kapat</value>
   </data>
 </root>

@@ -62,8 +62,8 @@ namespace LechYTDLP.Classes
 
         // Options
         public bool EmbedMetadata { get; set; } = false;
-        public bool EmbedThumbnail { get; set; } = false;
-        public bool EmbedSubs { get; set; } = false;
+        /// <summary>Complete options from the classes in Core. Empty ones are left out.</summary>
+        public List<string?> ExtraArgs { get; } = [];
         public bool? NoMTime { get; set; }
 
         // YT-DLP
@@ -196,11 +196,7 @@ namespace LechYTDLP.Classes
             if (EmbedMetadata)
                 args.Add("--embed-metadata");
 
-            if (EmbedThumbnail)
-                args.Add("--embed-thumbnail");
-
-            if (EmbedSubs)
-                args.Add("--embed-subs");
+            args.AddRange(ExtraArgs.OfType<string>());
 
             if (Update)
                 args.Add("-U");
@@ -337,7 +333,7 @@ namespace LechYTDLP.Classes
                     LogService.Add($"ℹ️ {App.LocalizationService.Get("GettingVideoInfoLog")}...", LogTag.Warning);
                 else if (data.StartsWith("P|"))
                     LogService.AddOrUpdate(LogKey.Download, data);
-                else
+                else if (!FFmpegProgress.IsProgress(data))
                     LogService.Add(data);
 
                 onOutput?.Invoke(data);
@@ -442,7 +438,7 @@ namespace LechYTDLP.Classes
             Action<string> handleOutput = data =>
             {
                 HandleOutput(data);
-                if (SettingsService.SaveLogOfEachDownload && !data.StartsWith("P|")) logs.Add(data);
+                if (SettingsService.SaveLogOfEachDownload && !data.StartsWith("P|") && !FFmpegProgress.IsProgress(data)) logs.Add(data);
                 onOutput?.Invoke(data);
             };
 

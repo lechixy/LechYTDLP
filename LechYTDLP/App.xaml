@@ -17,7 +17,38 @@
             </Style>
 
             <x:Double x:Key="ContentDialogMaxWidth">750</x:Double>
-            <local:LogTagToBrushConverter x:Key="LogTagToBrushConverter" />
+
+            <!-- Code sets these styles instead of brushes. A brush from Application.Resources has the colors of the
+                 Windows theme, but a style takes them from the theme chosen in the app. -->
+            <Style x:Key="StatusTextStyle" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="Foreground"
+                        Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+            </Style>
+            <Style x:Key="StatusCautionTextStyle" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="Foreground"
+                        Value="{ThemeResource SystemFillColorCautionBrush}" />
+            </Style>
+            <Style x:Key="StatusCriticalTextStyle" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="Foreground"
+                        Value="{ThemeResource SystemFillColorCriticalBrush}" />
+            </Style>
+            <Style x:Key="AppNameTextStyle" BasedOn="{StaticResource TitleLargeTextBlockStyle}" TargetType="TextBlock">
+                <Setter Property="Foreground"
+                        Value="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+            </Style>
+
+            <!-- Background of the logs and the empty queue -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="SunkenBackgroundBrush" Color="#0D000000" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="SunkenBackgroundBrush" Color="#4D000000" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="SunkenBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
                 <!-- Other merged dictionaries here -->

@@ -14,6 +14,7 @@ using System.Net;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using static LechYTDLP.Views.SettingsPage;
 
 namespace LechYTDLP.Controllers
 {
@@ -58,6 +59,8 @@ namespace LechYTDLP.Controllers
     {
         public YtDlpData? VideoInfo { get; set; }
         public bool ForceDialog { get; set; }
+        /// <summary>Used instead of the preset chosen in the app.</summary>
+        public Setting? Preset { get; set; }
     }
 
     public class DownloadController
@@ -69,6 +72,9 @@ namespace LechYTDLP.Controllers
         public event Action? RequestsChanged;
 
         private readonly ConcurrentDictionary<Guid, SearchRequest> _requests = new();
+
+        // A long list of links would otherwise start a yt-dlp process for each one at the same time.
+        private readonly SemaphoreSlim _searchSlots = new(4);
 
         public IReadOnlyCollection<SearchRequest> ActiveRequests =>
             _requests.Values
@@ -114,16 +120,24 @@ namespace LechYTDLP.Controllers
 
                 request.CancellationToken.ThrowIfCancellationRequested();
 
-                var selectedPreset = SettingsService.SelectedPreset;
+                var selectedPreset = searchOptions?.Preset ?? SettingsService.SelectedPreset;
 
                 YtDlpData? info = searchOptions?.VideoInfo;
 
                 if (info == null)
                 {
-                    var ytdlpResult =
-                        await App.YtDlp.GetVideoInfoAsync(
+                    VideoInfoResult ytdlpResult;
+                    await _searchSlots.WaitAsync(request.CancellationToken);
+                    try
+                    {
+                        ytdlpResult = await App.YtDlp.GetVideoInfoAsync(
                             url,
                             request.CancellationToken);
+                    }
+                    finally
+                    {
+                        _searchSlots.Release();
+                    }
 
                     request.CancellationToken.ThrowIfCancellationRequested();
 
@@ -156,6 +170,7 @@ namespace LechYTDLP.Controllers
                     var result = await ShowFormatDialogAsync(
                         url,
                         info,
+                        searchOptions?.Preset,
                         request.CancellationToken);
 
                     request.CancellationToken.ThrowIfCancellationRequested();
@@ -345,6 +360,7 @@ namespace LechYTDLP.Controllers
         private async Task<FormatSelectionResult?> ShowFormatDialogAsync(
             string url,
             YtDlpData info,
+            Setting? preset,
             CancellationToken cancellationToken)
         {
             var tcs =
@@ -360,7 +376,8 @@ namespace LechYTDLP.Controllers
                     var result =
                         await App.DialogService.ShowAsync(
                             url,
-                            info);
+                            info,
+                            preset: preset);
 
                     cancellationToken.ThrowIfCancellationRequested();
 

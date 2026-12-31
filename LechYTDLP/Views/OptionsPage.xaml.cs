@@ -101,6 +101,8 @@ public sealed partial class OptionsPage : Page
         EmbedThumbnailSettingSwitch.IsOn = SettingsService.EmbedThumbnail;
         EmbedAudioMetadataSettingSwitch.IsOn = SettingsService.EmbedAudioMetadata;
         EmbedSubsSettingSwitch.IsOn = SettingsService.EmbedSubs;
+        SubtitleLanguagesTextBox.Text = SettingsService.SubtitleLanguages;
+        RemoveSponsorsSwitch.IsOn = SettingsService.RemoveSponsors;
 
         // Downloads
         ConcurrentDownloadsSettingSlider.Value = SettingsService.ConcurrentDownloads;
@@ -217,6 +219,10 @@ public sealed partial class OptionsPage : Page
             {
                 SettingsService.EmbedSubs = toggle.IsOn;
             }
+            else if (toggle == RemoveSponsorsSwitch)
+            {
+                SettingsService.RemoveSponsors = toggle.IsOn;
+            }
             else if (toggle == PaceYouTubePlaylistsSwitch)
             {
                 SettingsService.PaceYouTubePlaylists = toggle.IsOn;
@@ -284,6 +290,19 @@ public sealed partial class OptionsPage : Page
                 else
                     SettingsService.CookiesfilePath = textbox.Text;
 
+            }
+            else if (textbox.Name == "SubtitleLanguagesTextBox")
+            {
+                // The text is also set when the page opens. Saving it then would keep today's default forever.
+                if (textbox.Text == SettingsService.SubtitleLanguages) return;
+
+                if (string.IsNullOrWhiteSpace(textbox.Text))
+                {
+                    SettingsService.ResetSetting(nameof(SettingsService.SubtitleLanguages));
+                    textbox.PlaceholderText = SettingsService.SubtitleLanguages;
+                }
+                else
+                    SettingsService.SubtitleLanguages = textbox.Text;
             }
             else if (textbox.Name == "CustomParamsTextBox")
             {
@@ -374,7 +393,7 @@ public sealed partial class OptionsPage : Page
 
         if (sender is Slider slider)
         {
-            if (slider.Name == "MaxConcurrentDownloadsSlider")
+            if (slider.Name == "ConcurrentDownloadsSettingSlider")
             {
                 SettingsService.ConcurrentDownloads = (int)slider.Value;
             }

@@ -147,7 +147,7 @@
         </StackPanel>
 
         <Border BorderThickness="1"
-                BorderBrush="{StaticResource DividerStrokeColorDefaultBrush}"
+                BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
                 Background="#FFFFFFFF"
                 x:Name="FormatBorder" />
 
@@ -218,6 +218,42 @@
                        Style="{ThemeResource CaptionTextBlockStyle}"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
         </Grid>
+
+        <!--Part of the video-->
+        <StackPanel x:Name="ClipPanel"
+                    Visibility="Collapsed"
+                    Spacing="4">
+            <CheckBox x:Name="ClipCheckBox"
+                      x:Uid="ClipCheckBox"
+                      Checked="ClipChanged"
+                      Unchecked="ClipChanged" />
+            <Grid x:Name="ClipInputs"
+                  Visibility="Collapsed"
+                  ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0"
+                         x:Name="ClipStartTextBox"
+                         x:Uid="ClipStart"
+                         Width="100"
+                         PlaceholderText="0:00"
+                         TextChanged="ClipChanged" />
+                <TextBox Grid.Column="1"
+                         x:Name="ClipEndTextBox"
+                         x:Uid="ClipEnd"
+                         Width="100"
+                         TextChanged="ClipChanged" />
+                <TextBlock Grid.Column="2"
+                           x:Name="ClipInfo"
+                           VerticalAlignment="Bottom"
+                           TextWrapping="Wrap"
+                           Style="{ThemeResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </Grid>
+        </StackPanel>
 
         <!--Playlist video selection-->
         <Grid ColumnSpacing="12"
@@ -309,7 +345,7 @@
         </Grid>
 
         <Border BorderThickness="1"
-                BorderBrush="{StaticResource DividerStrokeColorDefaultBrush}"
+                BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
                 Background="#FFFFFFFF"
                 x:Name="PlaylistOptionsBorder"
                 Visibility="Collapsed" />
@@ -329,7 +365,12 @@
                     x:Name="SelectAllButton"
                     Click="Click" />
 
-            <ComboBox Grid.Column="1"
+            <Button Grid.Column="1"
+                    x:Name="SelectNewButton"
+                    Visibility="Collapsed"
+                    Click="Click" />
+
+            <ComboBox Grid.Column="2"
                       x:Name="ChangeAllPresetsComboBox"
                       DisplayMemberPath="Text"
                       PlaceholderText="Preset for all videos"

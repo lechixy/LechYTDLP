@@ -68,7 +68,7 @@ namespace LechYTDLP.Util
                     return new Border
                     {
                         Height = 1,
-                        Background = Application.Current.Resources["DividerStrokeColorDefaultBrush"] as Brush,
+                        Background = Util.ThemeBrush.Get("DividerStrokeColorDefaultBrush"),
                         Margin = new Thickness(0, 8, 0, 8),
                         HorizontalAlignment = HorizontalAlignment.Stretch
                     };
@@ -151,8 +151,8 @@ namespace LechYTDLP.Util
             var border = new Border
             {
                 BorderThickness = new Thickness(3, 0, 0, 0),
-                BorderBrush = Application.Current.Resources["AccentFillColorDefaultBrush"] as Brush,
-                Background = Application.Current.Resources["SubtleFillColorSecondaryBrush"] as Brush,
+                BorderBrush = Util.ThemeBrush.Get("AccentFillColorDefaultBrush"),
+                Background = Util.ThemeBrush.Get("SubtleFillColorSecondaryBrush"),
                 CornerRadius = new CornerRadius(0, 4, 4, 0),
                 Padding = new Thickness(12, 6, 12, 6),
                 Margin = new Thickness(0, 6, 0, 6),
@@ -199,7 +199,7 @@ namespace LechYTDLP.Util
                         Text = list.IsOrdered ? $"{index}." : "•",
                         FontSize = list.IsOrdered ? 13 : 14,
                         FontWeight = list.IsOrdered ? FontWeights.SemiBold : FontWeights.Bold,
-                        Foreground = Application.Current.Resources["AccentTextFillColorPrimaryBrush"] as Brush,
+                        Foreground = Util.ThemeBrush.Get("AccentTextFillColorPrimaryBrush"),
                         Margin = new Thickness(0, 1, 8, 0),
                         VerticalAlignment = VerticalAlignment.Top
                     };
@@ -231,8 +231,8 @@ namespace LechYTDLP.Util
         {
             var border = new Border
             {
-                Background = Application.Current.Resources["CardBackgroundFillColorDefaultBrush"] as Brush,
-                BorderBrush = Application.Current.Resources["CardStrokeColorDefaultBrush"] as Brush,
+                Background = Util.ThemeBrush.Get("CardBackgroundFillColorDefaultBrush"),
+                BorderBrush = Util.ThemeBrush.Get("CardStrokeColorDefaultBrush"),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(4),
                 Padding = new Thickness(10, 8, 10, 8),
@@ -285,7 +285,7 @@ namespace LechYTDLP.Util
                         codeSpan.Inlines.Add(new Run
                         {
                             Text = code.Content,
-                            Foreground = Application.Current.Resources["AccentTextFillColorPrimaryBrush"] as Brush
+                            Foreground = Util.ThemeBrush.Get("AccentTextFillColorPrimaryBrush")
                         });
                         targetInlines.Add(codeSpan);
                         break;

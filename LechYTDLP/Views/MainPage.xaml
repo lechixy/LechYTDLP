@@ -21,7 +21,11 @@
         </DataTemplate>
     </Page.Resources>
 
-    <Grid>
+    <!--The transparent background makes the whole page accept a drop-->
+    <Grid Background="Transparent"
+          AllowDrop="True"
+          DragOver="OnDragOver"
+          Drop="OnDrop">
         <Button x:Name="ProcessingButton"
                 Click="OnClick"
                 HorizontalAlignment="Right"
@@ -48,7 +52,7 @@
                         Spacing="8">
                 <TextBlock x:Uid="ProcessingTeachingTipTitle"
                            Style="{StaticResource SubtitleTextBlockStyle}"
-                           Foreground="{StaticResource AccentTextFillColorPrimaryBrush}" />
+                           Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
                 <ListView x:Name="ProcessingListView"
                           SelectionMode="None">
                     <ListView.ItemTemplate>
@@ -72,7 +76,7 @@
                                         x:Name="ProcessingCancelButton"
                                         Grid.Column="1"
                                         VerticalAlignment="Stretch"
-                                        Foreground="{StaticResource SystemFillColorCriticalBrush}"
+                                        Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                                         Tag="{x:Bind}">
                                     <FontIcon Glyph="&#xE711;" />
                                 </Button>
@@ -131,8 +135,7 @@
                                Grid.Column="1"
                                TextWrapping="WrapWholeWords"
                                FontWeight="Black"
-                               Style="{StaticResource TitleLargeTextBlockStyle}"
-                               Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                               Style="{StaticResource AppNameTextStyle}" />
                 </Grid>
                 <TextBlock FontFamily="Cascadia Code"
                            FontSize="12"
@@ -160,6 +163,7 @@
                          IsTabStop="True"
                          Loaded="ElementLoaded"
                          KeyDown="OnKeyDown"
+                         Paste="OnLinkPaste"
                          x:Name="LinkTextBox" />
 
                 <Button Click="OnClick"
