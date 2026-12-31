@@ -109,6 +109,21 @@ public sealed partial class SettingsPage : Page
         }
     }
 
+    private async void StarButton_Click(object sender, RoutedEventArgs e)
+    {
+        var button = (Button)sender;
+        button.IsEnabled = false;
+        try
+        {
+            await StarService.GiveAsync();
+        }
+        catch (Exception ex)
+        {
+            LogService.Add(ex.Message, LogTag.Error);
+        }
+        button.IsEnabled = true;
+    }
+
     private async void WhatsNewButton_Click(object sender, RoutedEventArgs e)
     {
         await ChangelogService.ShowChangelogAsync();

@@ -25,7 +25,21 @@
     <Grid Background="Transparent"
           AllowDrop="True"
           DragOver="OnDragOver"
+          DragLeave="OnDragLeave"
           Drop="OnDrop">
+        <Button x:Name="StarButton"
+                Click="OnClick"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="16,16,0,0">
+            <StackPanel Orientation="Horizontal"
+                        Spacing="8">
+                <FontIcon Glyph="&#xE734;"
+                          FontSize="16" />
+                <TextBlock x:Uid="StarButtonText" />
+            </StackPanel>
+        </Button>
+
         <Button x:Name="ProcessingButton"
                 Click="OnClick"
                 HorizontalAlignment="Right"
@@ -100,12 +114,12 @@
 
         <StackPanel Orientation="Vertical"
                     VerticalAlignment="Center"
-                    HorizontalAlignment="Center"
+                    MaxWidth="420"
+                    Margin="16,0"
                     Spacing="16">
 
             <StackPanel.ChildrenTransitions>
                 <EntranceThemeTransition FromVerticalOffset="50" />
-                <RepositionThemeTransition IsStaggeringEnabled="False" />
             </StackPanel.ChildrenTransitions>
 
             <Grid HorizontalAlignment="Center"
@@ -136,6 +150,16 @@
                                TextWrapping="WrapWholeWords"
                                FontWeight="Black"
                                Style="{StaticResource AppNameTextStyle}" />
+                    <!--The same text in the colors of a site. It is wiped in over the text above, see ShowSite.-->
+                    <TextBlock Text="YT-DLP"
+                               x:Name="SiteText"
+                               Grid.Column="1"
+                               Visibility="Collapsed"
+                               IsHitTestVisible="False"
+                               AutomationProperties.AccessibilityView="Raw"
+                               TextWrapping="WrapWholeWords"
+                               FontWeight="Black"
+                               Style="{StaticResource AppNameTextStyle}" />
                 </Grid>
                 <TextBlock FontFamily="Cascadia Code"
                            FontSize="12"
@@ -147,11 +171,9 @@
                            TextAlignment="Center" />
             </Grid>
 
-            <Grid MinWidth="300"
-                  ColumnSpacing="8"
-                  MaxWidth="500">
+            <Grid ColumnSpacing="8">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
@@ -159,11 +181,11 @@
                          PlaceholderText="This will change..."
                          VerticalAlignment="Stretch"
                          Grid.Column="0"
-                         Width="300"
                          IsTabStop="True"
                          Loaded="ElementLoaded"
                          KeyDown="OnKeyDown"
                          Paste="OnLinkPaste"
+                         AllowDrop="False"
                          x:Name="LinkTextBox" />
 
                 <Button Click="OnClick"
@@ -174,22 +196,122 @@
 
                 <Button Click="OnClick"
                         Grid.Column="2"
-                        HorizontalAlignment="Right"
+                        MinWidth="68"
                         Style="{StaticResource AccentButtonStyle}"
                         IsEnabled="False"
                         x:Name="DownloadButton">
-                    <SymbolIcon Symbol="Download" />
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="8">
+                        <SymbolIcon Symbol="Download" />
+                        <TextBlock x:Name="DownloadCountText"
+                                   Visibility="Collapsed" />
+                    </StackPanel>
                 </Button>
             </Grid>
 
-            <Grid MinWidth="300"
-                  MaxWidth="500">
+            <Grid>
+                <!--Shows what is in the text box when it has more than one link. The canvas takes no space, so the rest
+                    of the page stays in place. Only the preset below slides down, see MovePreset.-->
+                <Canvas x:Name="LinkSummaryArea"
+                        VerticalAlignment="Top"
+                        Height="0"
+                        SizeChanged="OnLinkSummaryAreaSizeChanged">
+                    <Border x:Name="LinkSummary"
+                            Visibility="Collapsed"
+                            SizeChanged="OnLinkSummarySizeChanged"
+                            Padding="12,8,8,8"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{ThemeResource ControlCornerRadius}">
+                        <StackPanel Spacing="4">
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="LinkSummaryTitle"
+                                               AutomationProperties.LiveSetting="Polite"
+                                               Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                    <TextBlock x:Name="LinkSummaryNote"
+                                               Style="{StaticResource CaptionTextBlockStyle}"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                               MaxLines="1"
+                                               TextTrimming="CharacterEllipsis"
+                                               TextWrapping="NoWrap" />
+                                </StackPanel>
+                                <HyperlinkButton x:Name="ClearLinksButton"
+                                                 x:Uid="Clear"
+                                                 Grid.Column="1"
+                                                 Padding="8,4"
+                                                 Click="OnClearLinks" />
+                            </Grid>
+                            <ItemsControl x:Name="LinkSummaryList"
+                                          IsTabStop="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="local:LinkRow">
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{x:Bind Name}"
+                                                       ToolTipService.ToolTip="{x:Bind Link}"
+                                                       VerticalAlignment="Center"
+                                                       MaxLines="1"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       TextWrapping="NoWrap" />
+                                            <Button Click="OnRemoveLink"
+                                                    Grid.Column="1"
+                                                    Tag="{x:Bind Link}"
+                                                    AutomationProperties.Name="{x:Bind RemoveLabel}"
+                                                    ToolTipService.ToolTip="{x:Bind RemoveLabel}"
+                                                    Background="Transparent"
+                                                    BorderThickness="0"
+                                                    Padding="8">
+                                                <FontIcon Glyph="&#xE711;"
+                                                          FontSize="12" />
+                                            </Button>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock x:Name="LinkSummaryMore"
+                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                    </Border>
+                </Canvas>
                 <ComboBox HorizontalAlignment="Stretch"
                           x:Name="PresetComboBox"
                           DisplayMemberPath="DisplayName"
                           SelectionChanged="SelectionChanged">
+                    <ComboBox.RenderTransform>
+                        <TranslateTransform x:Name="PresetTransform" />
+                    </ComboBox.RenderTransform>
                 </ComboBox>
             </Grid>
         </StackPanel>
+
+        <!--Shown while links or files are dragged over the page-->
+        <Border x:Name="DropOverlay"
+                Visibility="Collapsed"
+                IsHitTestVisible="False"
+                Margin="16"
+                Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                BorderThickness="2"
+                CornerRadius="{ThemeResource OverlayCornerRadius}"
+                Opacity="0.95">
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="12">
+                <SymbolIcon Symbol="Download"
+                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                <TextBlock x:Uid="DropLinksHere"
+                           Style="{StaticResource SubtitleTextBlockStyle}" />
+            </StackPanel>
+        </Border>
     </Grid>
 </Page>

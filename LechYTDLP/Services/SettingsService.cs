@@ -437,6 +437,26 @@ namespace LechYTDLP.Services
             set => Settings.Values[nameof(_LastUsedVersion)] = value;
         }
 
+        // Request for a star on GitHub, see StarService
+        public static int _StarDays
+        {
+            get => (int?)Settings.Values[nameof(_StarDays)]
+                   ?? 0;
+            set => Settings.Values[nameof(_StarDays)] = value;
+        }
+        public static int _StarLastDay
+        {
+            get => (int?)Settings.Values[nameof(_StarLastDay)]
+                   ?? 0;
+            set => Settings.Values[nameof(_StarLastDay)] = value;
+        }
+        public static bool _StarAsked
+        {
+            get => (bool?)Settings.Values[nameof(_StarAsked)]
+                   ?? false;
+            set => Settings.Values[nameof(_StarAsked)] = value;
+        }
+
         // It's reads version info from the yt-dlp metadata
         public static string ReadYTdlpVersionInfo()
         {
