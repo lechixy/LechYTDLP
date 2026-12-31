@@ -258,6 +258,9 @@ namespace LechYTDLP.Services
                 EmbedSubs = SettingsService.EmbedSubs
             };
 
+            args.EmbedMetadata = SettingsService.EmbedAudioMetadata &&
+                AudioDownload.IsAudioOnly(args.SelectedFormat?.Preset?.Value, args.SelectedFormat?.VideoId, args.SelectedFormat?.AudioId);
+
             args.PacingArgs = YouTubePacing.GetArgs(item.Url, item.Type == InfoType.Playlist, SettingsService.PaceYouTubePlaylists);
 
             if (item.Type == InfoType.Playlist)

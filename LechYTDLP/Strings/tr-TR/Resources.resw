@@ -1201,4 +1201,13 @@ Değişiklikler yeniden başlatıldıktan sonra aktif olacaktır. (İsterseniz s
   <data name="AppUpdateStopsDownloadsMsg" xml:space="preserve">
     <value>Tamamlanmamış indirmeleriniz var. Uygulama güncellemeyi kurmak için kapanır ve bu indirmeler durur.</value>
   </data>
+  <data name="CopyAllLogsButton.Content" xml:space="preserve">
+    <value>Tümünü kopyala</value>
+  </data>
+  <data name="EmbedAudioMetadataSetting.Header" xml:space="preserve">
+    <value>Müzik bilgilerini ekle</value>
+  </data>
+  <data name="EmbedAudioMetadataSetting.Description" xml:space="preserve">
+    <value>Site sağlıyorsa başlık, sanatçı, albüm ve tarih gibi bilgileri ses indirmelerine ekle</value>
+  </data>
 </root>

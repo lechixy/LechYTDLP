@@ -138,6 +138,13 @@
                                   Toggled="SwitchToggled" />
                 </controls:SettingsCard>
 
+                <controls:SettingsCard x:Uid="EmbedAudioMetadataSetting"
+                                       x:Name="EmbedAudioMetadataSetting"
+                                       HeaderIcon="{ui:FontIcon Glyph=&#xE8D6;}">
+                    <ToggleSwitch x:Name="EmbedAudioMetadataSettingSwitch"
+                                  Toggled="SwitchToggled" />
+                </controls:SettingsCard>
+
                 <controls:SettingsCard x:Uid="EmbedSubsSetting"
                                        IsEnabled="False"
                                        x:Name="EmbedSubsSetting"

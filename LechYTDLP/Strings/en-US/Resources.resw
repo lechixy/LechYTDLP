@@ -1201,4 +1201,13 @@ The changes will be applied after restarting. (You can do it later if you want, 
   <data name="AppUpdateStopsDownloadsMsg" xml:space="preserve">
     <value>You have unfinished downloads. The app closes to install the update, and they will stop.</value>
   </data>
+  <data name="CopyAllLogsButton.Content" xml:space="preserve">
+    <value>Copy all</value>
+  </data>
+  <data name="EmbedAudioMetadataSetting.Header" xml:space="preserve">
+    <value>Add music info</value>
+  </data>
+  <data name="EmbedAudioMetadataSetting.Description" xml:space="preserve">
+    <value>Add details such as title, artist, album and date to audio downloads, if the site provides them</value>
+  </data>
 </root>
