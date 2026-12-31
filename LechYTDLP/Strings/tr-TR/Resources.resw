@@ -1301,4 +1301,52 @@ Preset'ler:</value>
   <data name="Close" xml:space="preserve">
     <value>Kapat</value>
   </data>
+  <data name="LinksReady" xml:space="preserve">
+    <value>{0} link hazır</value>
+  </data>
+  <data name="LinksFromFile" xml:space="preserve">
+    <value>{0} dosyasından</value>
+  </data>
+  <data name="LinksSkipped" xml:space="preserve">
+    <value>{0} tekrar atlandı</value>
+  </data>
+  <data name="LinksMore" xml:space="preserve">
+    <value>+{0} link daha</value>
+  </data>
+  <data name="RemoveLink" xml:space="preserve">
+    <value>{0} linkini çıkar</value>
+  </data>
+  <data name="DropLinksHere.Text" xml:space="preserve">
+    <value>Linkleri eklemek için bırak</value>
+  </data>
+  <data name="StarButtonText.Text" xml:space="preserve">
+    <value>GitHub'da yıldızla</value>
+  </data>
+  <data name="StarDialogTitle" xml:space="preserve">
+    <value>Lech YT-DLP hoşuna gitti mi?</value>
+  </data>
+  <data name="StarDialogText.Text" xml:space="preserve">
+    <value>Ücretsiz ve açık kaynak. GitHub'da bırakacağın bir yıldız, başkalarının uygulamayı bulmasını sağlar ve bana geliştirmeye devam etme isteği verir.</value>
+  </data>
+  <data name="StarDialogNote.Text" xml:space="preserve">
+    <value>GitHub CLI'da oturumun açıksa yıldız hemen verilir. Değilse GitHub sayfası açılır.</value>
+  </data>
+  <data name="StarGive" xml:space="preserve">
+    <value>Yıldız ver</value>
+  </data>
+  <data name="StarSetting.Header" xml:space="preserve">
+    <value>Yıldız ile değerlendir</value>
+  </data>
+  <data name="StarSetting.Description" xml:space="preserve">
+    <value>GitHub'da bir yıldız bırak, bana çok destek olur.</value>
+  </data>
+  <data name="StarSettingButton.Content" xml:space="preserve">
+    <value>Yıldız ver</value>
+  </data>
+  <data name="StarThanks" xml:space="preserve">
+    <value>Teşekkürler!</value>
+  </data>
+  <data name="StarThanksMsg" xml:space="preserve">
+    <value>GitHub'da yıldızın verildi.</value>
+  </data>
 </root>

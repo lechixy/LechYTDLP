@@ -1301,4 +1301,52 @@ Presets:</value>
   <data name="Close" xml:space="preserve">
     <value>Close</value>
   </data>
+  <data name="LinksReady" xml:space="preserve">
+    <value>{0} links ready</value>
+  </data>
+  <data name="LinksFromFile" xml:space="preserve">
+    <value>from {0}</value>
+  </data>
+  <data name="LinksSkipped" xml:space="preserve">
+    <value>{0} repeated, skipped</value>
+  </data>
+  <data name="LinksMore" xml:space="preserve">
+    <value>+{0} more</value>
+  </data>
+  <data name="RemoveLink" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="DropLinksHere.Text" xml:space="preserve">
+    <value>Drop to add the links</value>
+  </data>
+  <data name="StarButtonText.Text" xml:space="preserve">
+    <value>Star on GitHub</value>
+  </data>
+  <data name="StarDialogTitle" xml:space="preserve">
+    <value>Do you like Lech YT-DLP?</value>
+  </data>
+  <data name="StarDialogText.Text" xml:space="preserve">
+    <value>It is free and open source. A star on GitHub helps other people find it and shows me that it is worth working on.</value>
+  </data>
+  <data name="StarDialogNote.Text" xml:space="preserve">
+    <value>If you are signed in to GitHub CLI, the star is given right away. If not, the GitHub page opens.</value>
+  </data>
+  <data name="StarGive" xml:space="preserve">
+    <value>Give a star</value>
+  </data>
+  <data name="StarSetting.Header" xml:space="preserve">
+    <value>Rate with a star</value>
+  </data>
+  <data name="StarSetting.Description" xml:space="preserve">
+    <value>Leave a star on GitHub, it helps me a lot.</value>
+  </data>
+  <data name="StarSettingButton.Content" xml:space="preserve">
+    <value>Give a star</value>
+  </data>
+  <data name="StarThanks" xml:space="preserve">
+    <value>Thank you!</value>
+  </data>
+  <data name="StarThanksMsg" xml:space="preserve">
+    <value>Your star was given on GitHub.</value>
+  </data>
 </root>

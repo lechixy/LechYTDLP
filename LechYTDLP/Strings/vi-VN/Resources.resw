@@ -1301,4 +1301,52 @@ Preset:</value>
   <data name="Close" xml:space="preserve">
     <value>Đóng</value>
   </data>
+  <data name="LinksReady" xml:space="preserve">
+    <value>{0} liên kết đã sẵn sàng</value>
+  </data>
+  <data name="LinksFromFile" xml:space="preserve">
+    <value>từ {0}</value>
+  </data>
+  <data name="LinksSkipped" xml:space="preserve">
+    <value>Đã bỏ qua {0} liên kết trùng lặp</value>
+  </data>
+  <data name="LinksMore" xml:space="preserve">
+    <value>+{0} liên kết khác</value>
+  </data>
+  <data name="RemoveLink" xml:space="preserve">
+    <value>Bỏ {0}</value>
+  </data>
+  <data name="DropLinksHere.Text" xml:space="preserve">
+    <value>Thả để thêm liên kết</value>
+  </data>
+  <data name="StarButtonText.Text" xml:space="preserve">
+    <value>Gắn sao trên GitHub</value>
+  </data>
+  <data name="StarDialogTitle" xml:space="preserve">
+    <value>Bạn có thích Lech YT-DLP không?</value>
+  </data>
+  <data name="StarDialogText.Text" xml:space="preserve">
+    <value>Ứng dụng miễn phí và mã nguồn mở. Một ngôi sao trên GitHub giúp người khác tìm thấy ứng dụng và cho tôi thêm động lực phát triển.</value>
+  </data>
+  <data name="StarDialogNote.Text" xml:space="preserve">
+    <value>Nếu bạn đã đăng nhập GitHub CLI, ngôi sao sẽ được gắn ngay. Nếu không, trang GitHub sẽ mở ra.</value>
+  </data>
+  <data name="StarGive" xml:space="preserve">
+    <value>Gắn sao</value>
+  </data>
+  <data name="StarSetting.Header" xml:space="preserve">
+    <value>Đánh giá bằng một ngôi sao</value>
+  </data>
+  <data name="StarSetting.Description" xml:space="preserve">
+    <value>Hãy gắn sao trên GitHub, điều đó giúp tôi rất nhiều.</value>
+  </data>
+  <data name="StarSettingButton.Content" xml:space="preserve">
+    <value>Gắn sao</value>
+  </data>
+  <data name="StarThanks" xml:space="preserve">
+    <value>Cảm ơn bạn!</value>
+  </data>
+  <data name="StarThanksMsg" xml:space="preserve">
+    <value>Đã gắn sao trên GitHub.</value>
+  </data>
 </root>

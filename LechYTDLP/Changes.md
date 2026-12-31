@@ -6,11 +6,12 @@
 - Cut out sponsored parts of YouTube videos with SponsorBlock (off by default)
 - Download only a part of a video, for example 1:20 to 2:45
 - Playlists: select only the videos you have not downloaded yet
-- Drop a .txt file with links on the main page, or paste several lines at once
+- Drop a .txt file with links on the main page, or paste several lines at once. The page lists the links before you download them
 - Add links from a terminal: `lechytdlp --preset 720p link1 link2 --preset mp3 link3`
 - Search the history, show only failed downloads and retry them all
 - The taskbar button shows the download progress
 - "Report a problem" on the Logs page prepares a GitHub issue without your links, folders and user name
+- Give a star on GitHub from the main page or Settings
 
 # Fixes
 - The concurrent downloads setting was not saved

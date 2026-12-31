@@ -147,10 +147,13 @@ namespace LechYTDLP
         private async Task CheckStartupTasksAsync()
         {
             // 1. Show changelog / what's new dialog first (if updated or first run)
-            await ChangelogService.CheckAndShowChangelogOnStartupAsync();
+            var shownChangelog = await ChangelogService.CheckAndShowChangelogOnStartupAsync();
 
             // 2. Then check for available updates
             await CheckForUpdatesOnStartupAsync();
+
+            // 3. Ask for a star once, but not right after the release notes
+            await StarService.AskOnStartupAsync(canAsk: !shownChangelog);
         }
 
         private async Task CheckForUpdatesOnStartupAsync()

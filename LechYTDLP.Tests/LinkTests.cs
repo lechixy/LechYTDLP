@@ -26,6 +26,31 @@ public class LinkTests
     public void RefusesWhatIsNotAWebLink(string? text) => Assert.False(LinkList.IsLink(text));
 
     [Fact]
+    public void CountsRepeatedLinks()
+    {
+        Assert.Equal(2, LinkList.CountRepeats("https://a.com/1", "https://a.com/1\nhttps://a.com/2 https://a.com/2\nhttps://a.com/3"));
+        Assert.Equal(0, LinkList.CountRepeats("", "# https://a.com/1\nhttps://a.com/1\nword word"));
+    }
+
+    [Theory]
+    [InlineData("https://a.com/1", "", " https://a.com/2")]
+    [InlineData("https://a.com/1 ", "", "https://a.com/2")]
+    [InlineData("", "https://a.com/1", "https://a.com/2 ")]
+    [InlineData("", "", "https://a.com/2")]
+    public void PastedLinkIsKeptApart(string before, string after, string expected) =>
+        Assert.Equal(expected, LinkList.Separate(before, "https://a.com/2", after));
+
+    [Fact]
+    public void PastedPartOfALinkIsNotChanged() =>
+        Assert.Equal("abc", LinkList.Separate("https://a.com/", "abc", "?t=1"));
+
+    [Theory]
+    [InlineData("https://www.youtube.com/watch?v=1", "youtube.com/watch?v=1")]
+    [InlineData("http://a.com/www.b", "a.com/www.b")]
+    [InlineData("ytsearch:cats", "ytsearch:cats")]
+    public void ShortNameLeavesOutTheStart(string link, string expected) => Assert.Equal(expected, LinkList.ShortName(link));
+
+    [Fact]
     public void PresetAppliesToTheLinksAfterIt()
     {
         var request = Parse("https://a.com/0", "--preset", "720p", "https://a.com/1", "https://a.com/2", "-p", "mp3", "https://a.com/3", "--preset=BESTQUALITY", "https://a.com/4");

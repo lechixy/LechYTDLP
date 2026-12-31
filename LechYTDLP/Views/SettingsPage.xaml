@@ -41,6 +41,15 @@
                 <TextBlock x:Uid="Settings"
                            Style="{StaticResource TitleLargeTextBlockStyle}" />
 
+                <!--Star on GitHub-->
+                <controls:SettingsCard x:Uid="StarSetting"
+                                       Margin="0,24,0,0"
+                                       HeaderIcon="{ui:FontIcon Glyph=&#xE734;}">
+                    <Button x:Uid="StarSettingButton"
+                            Style="{StaticResource AccentButtonStyle}"
+                            Click="StarButton_Click" />
+                </controls:SettingsCard>
+
                 <!--Customization-->
                 <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}"
                            x:Uid="Customization" />
