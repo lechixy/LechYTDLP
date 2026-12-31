@@ -42,6 +42,7 @@ namespace LechYTDLP.Classes
         public bool? DumpJson { get; set; }
         public bool? DumpSingleJson { get; set; }
         public string? PrintToFile { get; set; }
+        public string? FinalPathFile { get; set; }
 
         // File
         public string? OutputPath { get; set; }
@@ -222,6 +223,9 @@ namespace LechYTDLP.Classes
             if (PrintToFile != null)
                 args.Add($"--print-to-file {PrintToFile}");
 
+            if (FinalPathFile != null)
+                args.Add(FinalPathArg.Build(FinalPathFile));
+
             if (NoMTime != null)
                 args.Add("--no-mtime");
 
@@ -301,7 +305,10 @@ namespace LechYTDLP.Classes
             {
                 Type = DlArgsType.YTDLP,
                 CookiesPath = SettingsService.CookiesfilePath,
-                JavaScriptRuntime = JsRuntimeArg.Build(SettingsService.JavaScriptRuntime, ToolPathService.BundledDenoPath),
+                JavaScriptRuntime = JsRuntimeArg.Build(
+                    SettingsService.JavaScriptRuntime,
+                    ToolPathService.BundledDenoPath,
+                    runtime => JsRuntimeArg.IsOnPath(runtime, Environment.GetEnvironmentVariable("PATH"))),
                 Verbose = SettingsService.UseVerboseLoggingOnYTDLP,
                 NoColor = true,
                 Newline = true,
@@ -500,6 +507,21 @@ namespace LechYTDLP.Classes
 
                     // Solution: We show user to downloaded files folder
                     item.FilePath = SettingsService.DownloadPath;
+                }
+            }
+
+            // The info file is written before processing, so its extension can be wrong. This path is the finished file.
+            if (item != null && args.FinalPathFile != null && File.Exists(args.FinalPathFile))
+            {
+                try
+                {
+                    var finalPath = FinalPathArg.Parse(await File.ReadAllTextAsync(args.FinalPathFile, Encoding.UTF8, cancellationToken));
+                    if (finalPath != null) item.FilePath = finalPath;
+                    File.Delete(args.FinalPathFile);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    LogService.Add("Error reading the downloaded file's path: " + ex.Message, LogTag.Error);
                 }
             }
 

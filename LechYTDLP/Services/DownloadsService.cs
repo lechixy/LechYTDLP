@@ -233,6 +233,14 @@ namespace LechYTDLP.Services
                 catch { Debug.WriteLine($"Failed to delete {printToFilePath}"); }
             }
 
+            // A playlist opens its folder, so it doesn't need the path of a file.
+            var finalPathFile = item.Type == InfoType.Playlist ? null : Path.ChangeExtension(printToFilePath, ".path.txt");
+            if (finalPathFile != null)
+            {
+                try { File.Delete(finalPathFile); }
+                catch { Debug.WriteLine($"Failed to delete {finalPathFile}"); }
+            }
+
             var args = new DlArgs
             {
                 Type = DlArgsType.YTDLP,
@@ -242,6 +250,7 @@ namespace LechYTDLP.Services
                 OutputPath = Path.Combine(SettingsService.DownloadPath, SettingsService.FilenameTemplate),
                 FFmpegLocation = SettingsService.FFmpegPath,
                 PrintToFile = $"\"video:%()j\" \"{printToFilePath}\"",
+                FinalPathFile = finalPathFile,
                 Newline = true,
                 NoColor = true,
                 ProgressTemplate = "P|%(progress._percent_str)s",
