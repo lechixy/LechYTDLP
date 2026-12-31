@@ -328,18 +328,24 @@ namespace LechYTDLP.Views
 
                         if (flyout.Name == "CopyMedia")
                         {
-                            if (!string.IsNullOrEmpty(dataContext.FilePath))
+                            if (dataContext.Type == InfoType.Video)
                             {
-                                if (dataContext.Type == InfoType.Video)
+                                try
                                 {
-                                    var file = Windows.Storage.StorageFile.GetFileFromPathAsync(dataContext.FilePath).GetAwaiter().GetResult();
-                                    var fileList = new List<Windows.Storage.IStorageItem> { file };
-                                    package.SetStorageItems(fileList);
+                                    var file = await Windows.Storage.StorageFile.GetFileFromPathAsync(dataContext.FilePath);
+                                    package.SetStorageItems(new List<Windows.Storage.IStorageItem> { file });
                                 }
-                                else if (dataContext.Type == InfoType.Playlist)
+                                catch (Exception ex)
                                 {
-                                    package.SetText(dataContext.FilePath);
+                                    // The file may have been moved, renamed or deleted after the download.
+                                    Debug.WriteLine($"Error copying media: {ex.Message}");
+                                    KnownErrors.ShowGenericError(KnownErrors.GenericError.NoFileOrDirectory);
+                                    return;
                                 }
+                            }
+                            else if (dataContext.Type == InfoType.Playlist && !string.IsNullOrEmpty(dataContext.FilePath))
+                            {
+                                package.SetText(dataContext.FilePath);
                             }
                         }
                         else if (flyout.Name == "CopyLink") package.SetText(dataContext.Url);

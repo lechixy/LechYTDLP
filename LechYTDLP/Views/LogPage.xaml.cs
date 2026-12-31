@@ -59,6 +59,8 @@ namespace LechYTDLP.Views
 
             DispatcherQueue?.TryEnqueue(() =>
             {
+                if (MainWindow.IsClosed) return;
+
                 try
                 {
                     var existing = UiLogs.FirstOrDefault(x => x.Id == item.Id);
@@ -82,7 +84,8 @@ namespace LechYTDLP.Views
                 }
                 catch (Exception ex)
                 {
-                    LogService.Add($"Error updating log UI: {ex.Message}", LogTag.Error);
+                    // A log entry here would run this method again and repeat forever.
+                    Debug.WriteLine($"Error updating log UI: {ex.Message}");
                     SentrySdk.CaptureException(ex);
                 }
             });
