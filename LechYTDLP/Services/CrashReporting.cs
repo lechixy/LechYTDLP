@@ -38,7 +38,7 @@ namespace LechYTDLP.Services
                 TaskScheduler.UnobservedTaskException += (_, e) =>
                     Capture(e.Exception, "TaskScheduler.UnobservedTaskException");
                 app.UnhandledException += (_, e) =>
-                    Capture(e.Exception, "WinUI.UnhandledException");
+                    Capture(e.Exception, "WinUI.UnhandledException", e.Message);
             }
             catch (Exception ex)
             {
@@ -46,13 +46,16 @@ namespace LechYTDLP.Services
             }
         }
 
-        private static void Capture(Exception exception, string source)
+        private static void Capture(Exception exception, string source, string? xamlMessage = null)
         {
             try
             {
                 SentrySdk.CaptureException(exception, scope =>
                 {
                     scope.SetTag("exception.source", source);
+                    scope.SetTag("window.closed", MainWindow.IsClosed ? "yes" : "no");
+                    // Errors raised inside WinUI have no stack trace, and only this text can say what failed.
+                    if (xamlMessage != null) scope.SetExtra("XamlMessage", xamlMessage);
                     scope.SetExtra("ExceptionType", exception.GetType().FullName);
                     scope.SetExtra("Message", exception.Message);
                     scope.SetExtra("StackTrace", exception.StackTrace ?? "NULL");
