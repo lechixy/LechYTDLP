@@ -43,6 +43,9 @@ namespace LechYTDLP.Services
 
         public double? MaxWidth { get; set; }
 
+        /// <summary>Closes the dialog when this task ends, for dialogs without buttons.</summary>
+        public Task? CloseWhen { get; set; }
+
         public ContentDialogButton DefaultButton { get; set; } = ContentDialogButton.Primary;
     }
 
@@ -251,6 +254,16 @@ namespace LechYTDLP.Services
                     {
                         dialog.IsSecondaryButtonEnabled = true;
                         dialog.SecondaryButtonText = options.SecondaryButtonText;
+                    }
+
+                    if (options.CloseWhen != null)
+                    {
+                        // Hide does nothing before the dialog is open.
+                        dialog.Opened += async (openedDialog, _) =>
+                        {
+                            await options.CloseWhen;
+                            openedDialog.Hide();
+                        };
                     }
 
                     var result = await dialog.ShowAsync();

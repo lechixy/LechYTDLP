@@ -155,11 +155,16 @@ namespace LechYTDLP
                 // LechYTDLP version check
                 var appResult = await UpdateChecker.CheckForUpdateAsync(UpdateChecker.UpdateTarget.App, $"v{App.GetAppVersion()}");
 
-                if (appResult.Success && appResult.IsUpdateAvailable)
-                {
-                    var release = appResult.Release ?? await ChangelogService.GetReleaseForVersionAsync(appResult.NewestVersion);
+                // A release can be on GitHub before Microsoft Store offers it, so the Store version asks the Store.
+                var storeUpdates = StoreUpdateService.IsStoreInstall ? await StoreUpdateService.GetUpdatesAsync() : [];
+                var isNewOnGitHub = appResult.Success && appResult.IsUpdateAvailable;
 
-                    UserControl contentDialogContent;
+                if (StoreUpdateService.IsStoreInstall ? storeUpdates.Count > 0 : isNewOnGitHub)
+                {
+                    // The release notes always come from GitHub.
+                    var release = !isNewOnGitHub ? null : appResult.Release ?? await ChangelogService.GetReleaseForVersionAsync(appResult.NewestVersion);
+
+                    UserControl? contentDialogContent = null;
                     string dialogTitle;
 
                     if (release != null)
@@ -169,13 +174,14 @@ namespace LechYTDLP
                     }
                     else
                     {
-                        contentDialogContent = new UpdateDialog(appResult);
+                        if (isNewOnGitHub) contentDialogContent = new UpdateDialog(appResult);
                         dialogTitle = App.LocalizationService.Get("UpdateAvailable");
                     }
 
                     var dialog = await App.DialogService.ShowAsync(new DialogOptions
                     {
                         Title = dialogTitle,
+                        Message = App.LocalizationService.Get(UpdateChecker.AppUpdateNoticeKey),
                         Content = contentDialogContent,
                         PrimaryButtonText = App.LocalizationService.Get("Update"),
                         PrimaryButtonStyle = Application.Current.Resources["AccentButtonStyle"] as Style,
@@ -185,8 +191,14 @@ namespace LechYTDLP
                     // If user chooses to update, start the update process.
                     if (dialog != DialogResult.Primary) return;
 
-                    // Open the update URL in the default browser
-                    await Launcher.LaunchUriAsync(new Uri("https://apps.microsoft.com/detail/9n28hrk3320g?referrer=appbadge&mode=full&hl=en-GB&gl=TR"));
+                    if (StoreUpdateService.IsStoreInstall)
+                    {
+                        await StoreUpdateService.InstallAsync(storeUpdates);
+                        return;
+                    }
+
+                    // Microsoft Store can't update the GitHub version, so open its download page.
+                    await Launcher.LaunchUriAsync(new Uri("https://github.com/lechixy/LechYTDLP/releases/latest"));
                 }
 
                 // YT-DLP version check
