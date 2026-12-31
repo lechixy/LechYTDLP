@@ -99,6 +99,7 @@ public sealed partial class OptionsPage : Page
         ForceOverwritesSwitch.IsOn = SettingsService.ForceOverwrites;
         SaveLogOfEachDownloadSwitch.IsOn = SettingsService.SaveLogOfEachDownload;
         EmbedThumbnailSettingSwitch.IsOn = SettingsService.EmbedThumbnail;
+        EmbedAudioMetadataSettingSwitch.IsOn = SettingsService.EmbedAudioMetadata;
         EmbedSubsSettingSwitch.IsOn = SettingsService.EmbedSubs;
 
         // Downloads
@@ -207,6 +208,10 @@ public sealed partial class OptionsPage : Page
             else if (toggle == EmbedThumbnailSettingSwitch)
             {
                 SettingsService.EmbedThumbnail = toggle.IsOn;
+            }
+            else if (toggle == EmbedAudioMetadataSettingSwitch)
+            {
+                SettingsService.EmbedAudioMetadata = toggle.IsOn;
             }
             else if (toggle == EmbedSubsSettingSwitch)
             {

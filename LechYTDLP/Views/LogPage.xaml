@@ -3,7 +3,6 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:local="using:LechYTDLP.Views"
-      xmlns:log="using:LechYTDLP.Services"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       Unloaded="OnUnloaded"
@@ -16,12 +15,19 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBlock x:Uid="Logs"
                        Style="{StaticResource TitleLargeTextBlockStyle}"
                        Grid.Column="0"
                        Margin="0,0,0,24" />
             <Button Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource SubtleButtonStyle}"
+                    x:Name="CopyAllLogsButton"
+                    x:Uid="CopyAllLogsButton"
+                    Click="OnClick" />
+            <Button Grid.Column="2"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Center"
                     Style="{StaticResource SubtleButtonStyle}"
@@ -36,45 +42,35 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <ListView Grid.Row="0"
-                      Height="400"
-                      Padding="12"
-                      x:Name="LogListView"
-                      SelectionMode="None"
-                      Background="{StaticResource SmokeFillColorDefaultBrush}"
-                      CornerRadius="{StaticResource OverlayCornerRadius}">
-                <ListView.ItemTemplate>
-                    <DataTemplate x:DataType="log:LogItem">
-                        <Grid>
-                            <Grid.ContextFlyout>
-                                <MenuFlyout>
-                                    <MenuFlyoutItem x:Name="Copy"
-                                                    x:Uid="Copy"
-                                                    Click="OnClick" />
-                                </MenuFlyout>
-                            </Grid.ContextFlyout>
-                            <TextBlock Text="{x:Bind Message}"
-                                       TextWrapping="Wrap"
-                                       FontFamily="Consolas"
-                                       FontSize="14"
-                                       IsTextSelectionEnabled="True"
-                                       Foreground="{x:Bind Tag, Converter={StaticResource LogTagToBrushConverter}}" />
-                        </Grid>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-                <ListView.ItemContainerStyle>
-                    <Style TargetType="ListViewItem">
-                        <Setter Property="Padding"
-                                Value="0" />
-                        <Setter Property="Margin"
-                                Value="0" />
-                        <Setter Property="MinHeight"
-                                Value="0" />
-                        <Setter Property="HorizontalContentAlignment"
-                                Value="Stretch" />
-                    </Style>
-                </ListView.ItemContainerStyle>
-            </ListView>
+            <Border Grid.Row="0"
+                    Height="400"
+                    Background="{StaticResource SmokeFillColorDefaultBrush}"
+                    CornerRadius="{StaticResource OverlayCornerRadius}">
+                <!--All logs are one text, so the mouse can select across lines. RichTextBlock is too slow for long logs.-->
+                <RichEditBox x:Name="LogText"
+                             IsReadOnly="True"
+                             IsSpellCheckEnabled="False"
+                             ClipboardCopyFormat="PlainText"
+                             TextWrapping="Wrap"
+                             Padding="12"
+                             BorderThickness="0"
+                             FontFamily="Consolas"
+                             FontSize="14">
+                    <RichEditBox.Resources>
+                        <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
+                        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
+                        <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+                    </RichEditBox.Resources>
+                    <RichEditBox.ContextFlyout>
+                        <MenuFlyout>
+                            <MenuFlyoutItem x:Name="Copy"
+                                            x:Uid="Copy"
+                                            Click="OnClick" />
+                        </MenuFlyout>
+                    </RichEditBox.ContextFlyout>
+                </RichEditBox>
+            </Border>
         </Grid>
     </StackPanel>
 </Page>

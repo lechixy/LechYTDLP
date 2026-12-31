@@ -105,6 +105,12 @@ namespace LechYTDLP.Services
                    ?? false;
             set => Settings.Values[nameof(EmbedThumbnail)] = value;
         }
+        public static bool EmbedAudioMetadata
+        {
+            get => (bool?)Settings.Values[nameof(EmbedAudioMetadata)]
+                   ?? false;
+            set => Settings.Values[nameof(EmbedAudioMetadata)] = value;
+        }
         public static bool EmbedSubs
         {
             get => (bool?)Settings.Values[nameof(EmbedSubs)]

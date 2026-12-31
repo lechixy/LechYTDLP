@@ -1201,4 +1201,13 @@ Các thay đổi sẽ được áp dụng sau khi khởi động lại. (Bạn c
   <data name="AppUpdateStopsDownloadsMsg" xml:space="preserve">
     <value>Bạn có lượt tải xuống chưa hoàn tất. Ứng dụng sẽ đóng để cài đặt bản cập nhật và các lượt tải đó sẽ dừng lại.</value>
   </data>
+  <data name="CopyAllLogsButton.Content" xml:space="preserve">
+    <value>Sao chép tất cả</value>
+  </data>
+  <data name="EmbedAudioMetadataSetting.Header" xml:space="preserve">
+    <value>Thêm thông tin nhạc</value>
+  </data>
+  <data name="EmbedAudioMetadataSetting.Description" xml:space="preserve">
+    <value>Thêm tiêu đề, nghệ sĩ, album và ngày vào các tệp âm thanh tải xuống, nếu trang web cung cấp</value>
+  </data>
 </root>
