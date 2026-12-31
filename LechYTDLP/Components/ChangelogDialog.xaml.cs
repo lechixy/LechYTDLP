@@ -34,7 +34,7 @@ namespace LechYTDLP.Components
                 var updateBadge = App.LocalizationService.Get("UpdateAvailableBadge");
                 ModeBadgeText.Text = (updateBadge != "No translation") ? updateBadge : "Update Available";
 
-                var notice = App.LocalizationService.Get("UpdateNoticeMsg");
+                var notice = App.LocalizationService.Get(UpdateChecker.AppUpdateNoticeKey);
                 if (notice != "No translation")
                 {
                     UpdateNoticeInfoBar.Message = notice;

@@ -1165,4 +1165,40 @@ Değişiklikler yeniden başlatıldıktan sonra aktif olacaktır. (İsterseniz s
   <data name="UpdateAvailableBadge" xml:space="preserve">
     <value>Güncelleme Mevcut</value>
   </data>
+  <data name="AppUpdating" xml:space="preserve">
+    <value>Lech YT-DLP güncelleniyor</value>
+  </data>
+  <data name="AppUpdateNotice" xml:space="preserve">
+    <value>Güncelleme Microsoft Store'dan iner. Uygulama kurulum sırasında kapanır ve genellikle kendiliğinden yeniden açılır.</value>
+  </data>
+  <data name="AppUpdatePreparing" xml:space="preserve">
+    <value>Güncelleme hazırlanıyor...</value>
+  </data>
+  <data name="AppUpdateDownloading" xml:space="preserve">
+    <value>İndiriliyor: %{0}</value>
+  </data>
+  <data name="AppUpdateInstalling" xml:space="preserve">
+    <value>Kuruluyor...</value>
+  </data>
+  <data name="AppUpdateInstalled" xml:space="preserve">
+    <value>Güncelleme kuruldu</value>
+  </data>
+  <data name="AppUpdateInstalledMsg" xml:space="preserve">
+    <value>Yeni sürümü kullanmak için uygulamayı yeniden başlatın.</value>
+  </data>
+  <data name="AppUpdateFailed" xml:space="preserve">
+    <value>Uygulama güncellenemedi</value>
+  </data>
+  <data name="AppUpdateFailedMsg" xml:space="preserve">
+    <value>Daha sonra tekrar deneyin veya Microsoft Store sayfasından güncelleyin.</value>
+  </data>
+  <data name="AppUpdateOpenStore" xml:space="preserve">
+    <value>Microsoft Store'u aç</value>
+  </data>
+  <data name="AppUpdateStopsDownloads" xml:space="preserve">
+    <value>İndirmeler durdurulsun mu?</value>
+  </data>
+  <data name="AppUpdateStopsDownloadsMsg" xml:space="preserve">
+    <value>Tamamlanmamış indirmeleriniz var. Uygulama güncellemeyi kurmak için kapanır ve bu indirmeler durur.</value>
+  </data>
 </root>

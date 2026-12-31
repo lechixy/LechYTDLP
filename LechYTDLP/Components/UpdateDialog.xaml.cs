@@ -39,7 +39,7 @@ namespace LechYTDLP.Components
             // Turksih = "Resmi GitHub sürümler sayfasından indirebilir veya Microsoft Store'dan güncelleyebilirsiniz";
 
             UpdateNotice.Text = result.Target switch {
-                UpdateTarget.App => App.LocalizationService.Get("UpdateNoticeMsg"),
+                UpdateTarget.App => App.LocalizationService.Get(AppUpdateNoticeKey),
                 UpdateTarget.YtDlp => App.LocalizationService.Get("YTdlpUpdateNoticeMsg"),
                 _ => "A new version is available. You can update it now."
             };

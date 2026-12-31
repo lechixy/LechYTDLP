@@ -1165,4 +1165,40 @@ The changes will be applied after restarting. (You can do it later if you want, 
   <data name="UpdateAvailableBadge" xml:space="preserve">
     <value>Update Available</value>
   </data>
+  <data name="AppUpdating" xml:space="preserve">
+    <value>Updating Lech YT-DLP</value>
+  </data>
+  <data name="AppUpdateNotice" xml:space="preserve">
+    <value>The update comes from Microsoft Store. The app closes while it is installed and usually opens again by itself.</value>
+  </data>
+  <data name="AppUpdatePreparing" xml:space="preserve">
+    <value>Preparing the update...</value>
+  </data>
+  <data name="AppUpdateDownloading" xml:space="preserve">
+    <value>Downloading: {0}%</value>
+  </data>
+  <data name="AppUpdateInstalling" xml:space="preserve">
+    <value>Installing...</value>
+  </data>
+  <data name="AppUpdateInstalled" xml:space="preserve">
+    <value>Update installed</value>
+  </data>
+  <data name="AppUpdateInstalledMsg" xml:space="preserve">
+    <value>Restart the app to use the new version.</value>
+  </data>
+  <data name="AppUpdateFailed" xml:space="preserve">
+    <value>The app couldn't be updated</value>
+  </data>
+  <data name="AppUpdateFailedMsg" xml:space="preserve">
+    <value>Try again later, or update it on its Microsoft Store page.</value>
+  </data>
+  <data name="AppUpdateOpenStore" xml:space="preserve">
+    <value>Open Microsoft Store</value>
+  </data>
+  <data name="AppUpdateStopsDownloads" xml:space="preserve">
+    <value>Stop your downloads?</value>
+  </data>
+  <data name="AppUpdateStopsDownloadsMsg" xml:space="preserve">
+    <value>You have unfinished downloads. The app closes to install the update, and they will stop.</value>
+  </data>
 </root>

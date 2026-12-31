@@ -40,6 +40,9 @@ public static class UpdateChecker
         // İleride: örn. FFmpeg, vs.
     }
 
+    /// <summary>Text that says how this installation of the app is updated.</summary>
+    public static string AppUpdateNoticeKey => StoreUpdateService.IsStoreInstall ? "AppUpdateNotice" : "UpdateNoticeMsg";
+
     public static string TargetName(UpdateTarget target) => target switch
     {
         UpdateTarget.App => "Lech YT-DLP",
