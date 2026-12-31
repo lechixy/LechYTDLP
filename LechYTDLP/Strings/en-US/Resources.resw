@@ -307,7 +307,7 @@
     <value>Embed thumbnail</value>
   </data>
   <data name="EmbedThumbnailSetting.Description" xml:space="preserve">
-    <value>Embed thumbnail in the media as the cover art</value>
+    <value>Embed thumbnail in the media as the cover art. Videos are saved as MP4</value>
   </data>
   <data name="EmbedSubsSetting.Header" xml:space="preserve">
     <value>Embed subtitles</value>
@@ -1209,5 +1209,96 @@ The changes will be applied after restarting. (You can do it later if you want, 
   </data>
   <data name="EmbedAudioMetadataSetting.Description" xml:space="preserve">
     <value>Add details such as title, artist, album and date to audio downloads, if the site provides them</value>
+  </data>
+  <data name="SubtitleLanguagesSetting.Header" xml:space="preserve">
+    <value>Subtitle languages</value>
+  </data>
+  <data name="SubtitleLanguagesSetting.Description" xml:space="preserve">
+    <value>Language codes separated by commas, for example: en, tr. Write "all" for every language</value>
+  </data>
+  <data name="RemoveSponsorsSetting.Header" xml:space="preserve">
+    <value>Cut out sponsors</value>
+  </data>
+  <data name="RemoveSponsorsSetting.Description" xml:space="preserve">
+    <value>Removes sponsored parts from YouTube videos with times from SponsorBlock (sponsor.ajay.app), which its users report</value>
+  </data>
+  <data name="ReportIssueButton.Content" xml:space="preserve">
+    <value>Report a problem</value>
+  </data>
+  <data name="ReportIssueTitle" xml:space="preserve">
+    <value>Report a problem on GitHub</value>
+  </data>
+  <data name="ReportIssueOpen" xml:space="preserve">
+    <value>Open on GitHub</value>
+  </data>
+  <data name="ReportIssueNotice" xml:space="preserve">
+    <value>This text will open on GitHub, where you can add what happened before you send it. Links, folders and your Windows user name were removed, but please check that nothing private is left.</value>
+  </data>
+  <data name="ClipCheckBox.Content" xml:space="preserve">
+    <value>Download only a part</value>
+  </data>
+  <data name="ClipStart.Header" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="ClipEnd.Header" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="ClipInvalid" xml:space="preserve">
+    <value>Check the times. Example: 1:20 and 2:45</value>
+  </data>
+  <data name="ClipNotice" xml:space="preserve">
+    <value>The part is converted again to start at the exact time, so this can take longer</value>
+  </data>
+  <data name="SelectNewVideos" xml:space="preserve">
+    <value>Select new ones ({0})</value>
+  </data>
+  <data name="HistorySearchBox.PlaceholderText" xml:space="preserve">
+    <value>Search history</value>
+  </data>
+  <data name="HistoryFilterAll.Content" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="HistoryFilterFailed.Content" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="HistoryNoMatch.Text" xml:space="preserve">
+    <value>Nothing in the history matches</value>
+  </data>
+  <data name="RetryFailed" xml:space="preserve">
+    <value>Retry failed ({0})</value>
+  </data>
+  <data name="DropLinks" xml:space="preserve">
+    <value>Add links</value>
+  </data>
+  <data name="DropNoLinks" xml:space="preserve">
+    <value>No links found</value>
+  </data>
+  <data name="DropNoLinksMsg" xml:space="preserve">
+    <value>Drop a .txt file with one link per line</value>
+  </data>
+  <data name="CommandLineAdded" xml:space="preserve">
+    <value>Links added from the terminal: {0}</value>
+  </data>
+  <data name="CommandLineProblem" xml:space="preserve">
+    <value>Part of the command was not understood</value>
+  </data>
+  <data name="CommandLineHelpButton" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="CommandLineHelpTitle" xml:space="preserve">
+    <value>Adding links from a terminal</value>
+  </data>
+  <data name="CommandLineHelp" xml:space="preserve">
+    <value>lechytdlp --preset 720p link1 link2 --preset mp3 link3
+lechytdlp --preset best --file urls.txt
+
+A preset applies to the links after it. Without a preset, the one chosen in the app is used. Put links in quotes if they contain &amp;.
+
+Short names: ask, best, video, audio, mp3, mp4
+
+Presets:</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
   </data>
 </root>

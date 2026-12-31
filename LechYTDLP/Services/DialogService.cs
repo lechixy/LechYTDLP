@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
+using static LechYTDLP.Views.SettingsPage;
 
 namespace LechYTDLP.Services
 {
@@ -118,7 +119,7 @@ namespace LechYTDLP.Services
 
         #region Format Dialog
 
-        public async Task<FormatSelectionResult?> ShowAsync(string url, YtDlpData videoInfo, bool isPriority = false)
+        public async Task<FormatSelectionResult?> ShowAsync(string url, YtDlpData videoInfo, bool isPriority = false, Setting? preset = null)
         {
             var tcs = new TaskCompletionSource<FormatSelectionResult?>();
 
@@ -128,7 +129,7 @@ namespace LechYTDLP.Services
 
                 try
                 {
-                    var result = await ShowFormatDialogInternalAsync(url, videoInfo);
+                    var result = await ShowFormatDialogInternalAsync(url, videoInfo, preset);
                     tcs.TrySetResult(result);
                 }
                 catch (Exception ex)
@@ -229,6 +230,8 @@ namespace LechYTDLP.Services
                         CloseButtonText = options.CloseButtonText ?? App.LocalizationService.Get("Cancel"),
                         Style = (Style)Application.Current.Resources["DefaultContentDialogStyle"],
                         XamlRoot = xamlRoot,
+                        // A dialog follows the Windows theme by itself, not the one chosen in the app.
+                        RequestedTheme = (xamlRoot.Content as FrameworkElement)?.ActualTheme ?? ElementTheme.Default,
                         DefaultButton = options.DefaultButton
                     };
 
@@ -284,7 +287,7 @@ namespace LechYTDLP.Services
             return await tcs.Task;
         }
 
-        private async Task<FormatSelectionResult?> ShowFormatDialogInternalAsync(string url, YtDlpData videoInfo)
+        private async Task<FormatSelectionResult?> ShowFormatDialogInternalAsync(string url, YtDlpData videoInfo, Setting? preset)
         {
             var xamlRoot = await GetXamlRootAsync();
 
@@ -294,7 +297,7 @@ namespace LechYTDLP.Services
             {
                 try
                 {
-                    var content = new SelectFormat(videoInfo);
+                    var content = new SelectFormat(videoInfo, preset);
 
                     var dialog = new ContentDialog
                     {
@@ -305,6 +308,8 @@ namespace LechYTDLP.Services
                         CloseButtonText = App.LocalizationService.Get("Cancel"),
                         IsPrimaryButtonEnabled = false,
                         XamlRoot = xamlRoot,
+                        // A dialog follows the Windows theme by itself, not the one chosen in the app.
+                        RequestedTheme = (xamlRoot.Content as FrameworkElement)?.ActualTheme ?? ElementTheme.Default,
                         Style = Application.Current.Resources["DefaultContentDialogStyle"] as Style
                     };
 

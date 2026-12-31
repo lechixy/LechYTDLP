@@ -132,7 +132,6 @@
 
                 <controls:SettingsCard x:Uid="EmbedThumbnailSetting"
                                        x:Name="EmbedThumbnailSetting"
-                                       IsEnabled="False"
                                        HeaderIcon="{ui:FontIcon Glyph=&#xE8B9;}">
                     <ToggleSwitch x:Name="EmbedThumbnailSettingSwitch"
                                   Toggled="SwitchToggled" />
@@ -146,10 +145,24 @@
                 </controls:SettingsCard>
 
                 <controls:SettingsCard x:Uid="EmbedSubsSetting"
-                                       IsEnabled="False"
                                        x:Name="EmbedSubsSetting"
                                        HeaderIcon="{ui:FontIcon Glyph=&#xE7F0;}">
                     <ToggleSwitch x:Name="EmbedSubsSettingSwitch"
+                                  Toggled="SwitchToggled" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard x:Uid="SubtitleLanguagesSetting"
+                                       HeaderIcon="{ui:FontIcon Glyph=&#xE774;}"
+                                       IsEnabled="{x:Bind EmbedSubsSettingSwitch.IsOn, Mode=OneWay}">
+                    <TextBox x:Name="SubtitleLanguagesTextBox"
+                             MinWidth="120"
+                             MaxWidth="300"
+                             TextChanged="TextChanged" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard x:Uid="RemoveSponsorsSetting"
+                                       HeaderIcon="{ui:FontIcon Glyph=&#xE8C6;}">
+                    <ToggleSwitch x:Name="RemoveSponsorsSwitch"
                                   Toggled="SwitchToggled" />
                 </controls:SettingsCard>
 

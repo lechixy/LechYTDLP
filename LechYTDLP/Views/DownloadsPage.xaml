@@ -37,7 +37,7 @@
                 <!--No Queue Container-->
                 <Button x:Name="NoQueueContainer"
                         Click="OnClick"
-                        Background="{ThemeResource SmokeFillColorDefaultBrush}"
+                        Background="{ThemeResource SunkenBackgroundBrush}"
                         CornerRadius="{ThemeResource OverlayCornerRadius}"
                         HorizontalAlignment="Stretch"
                         Padding="16"
@@ -190,6 +190,39 @@
                             Click="OnClick">
                     </Button>
                 </Grid>
+
+                <Grid x:Name="HistoryToolsGrid"
+                      Visibility="Collapsed"
+                      ColumnSpacing="8"
+                      Margin="0,6,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0"
+                             x:Name="HistorySearchBox"
+                             x:Uid="HistorySearchBox"
+                             TextChanged="HistorySearchChanged" />
+                    <ComboBox Grid.Column="1"
+                              x:Name="HistoryFilterComboBox"
+                              x:Uid="HistoryFilter"
+                              SelectedIndex="0"
+                              SelectionChanged="HistoryFilterChanged">
+                        <ComboBoxItem x:Uid="HistoryFilterAll" />
+                        <ComboBoxItem x:Uid="HistoryFilterFailed" />
+                    </ComboBox>
+                    <Button Grid.Column="2"
+                            x:Name="RetryFailedButton"
+                            Visibility="Collapsed"
+                            Click="OnClick" />
+                </Grid>
+
+                <TextBlock x:Name="HistoryNoMatchText"
+                           x:Uid="HistoryNoMatch"
+                           Visibility="Collapsed"
+                           Margin="0,12,0,0"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
 
                 <ProgressBar x:Name="HistoryProgressBar"
                              Visibility="Collapsed"

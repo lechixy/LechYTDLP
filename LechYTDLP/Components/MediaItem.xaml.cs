@@ -104,6 +104,8 @@ namespace LechYTDLP.Components
                 {
                     metadataItem.Add(SettingsService.Presets.FirstOrDefault(p => p.Value == item.SelectedFormat.Preset.Value)?.DisplayName ?? App.LocalizationService.Get("UnknownPreset"));
                 }
+
+                if (item.SelectedFormat.Clip is { } clip) metadataItem.Add(clip.ToString());
             }
             else if (item.Type == Classes.InfoType.Playlist)
             {
@@ -135,21 +137,21 @@ namespace LechYTDLP.Components
 
             if (item.State == DownloadState.Paused || item.State == DownloadState.TestingFormat || item.State == DownloadState.PartiallyCompleted)
             {
-                QueueMediaItemStatus.Foreground = Application.Current.Resources["SystemFillColorCautionBrush"] as Brush;
+                QueueMediaItemStatus.Style = Application.Current.Resources["StatusCautionTextStyle"] as Style;
 
                 // Hide "Retry" button for other statuses
                 QueueMediaItemRetryButton.Visibility = Visibility.Collapsed;
             }
             else if (item.State == DownloadState.Failed || item.State == DownloadState.Cancelled)
             {
-                QueueMediaItemStatus.Foreground = Application.Current.Resources["SystemFillColorCriticalBrush"] as Brush;
+                QueueMediaItemStatus.Style = Application.Current.Resources["StatusCriticalTextStyle"] as Style;
 
                 // Show "Retry" button for failed downloads
                 QueueMediaItemRetryButton.Visibility = Visibility.Visible;
             }
             else
             {
-                QueueMediaItemStatus.Foreground = Application.Current.Resources["AccentTextFillColorPrimaryBrush"] as Brush;
+                QueueMediaItemStatus.Style = Application.Current.Resources["StatusTextStyle"] as Style;
 
                 // Hide "Retry" button for other statuses
                 QueueMediaItemRetryButton.Visibility = Visibility.Collapsed;

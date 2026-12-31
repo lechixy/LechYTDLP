@@ -11,6 +11,8 @@
 		<UseWinUI>true</UseWinUI>
 		<WinUISDKReferences>false</WinUISDKReferences>
 		<EnableMsixTooling>true</EnableMsixTooling>
+		<!-- For the generated Windows calls (LibraryImport, GeneratedComInterface), which also work in the trimmed Release build. -->
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<Nullable>enable</Nullable>
 		<!-- Files in Tools are added one by one below. -->
 		<DefaultItemExcludes>$(DefaultItemExcludes);Tools\**</DefaultItemExcludes>
@@ -43,6 +45,13 @@
 	<ItemGroup>
 		<!-- .txt, so Windows can always open it. -->
 		<Content Include="..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.txt">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<!-- yt-dlp plugin that makes cutting sponsors work without ffprobe. -->
+	<ItemGroup>
+		<Content Include="Assets\yt-dlp-plugins\**\*.py">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</Content>
 	</ItemGroup>

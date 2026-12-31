@@ -16,6 +16,7 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBlock x:Uid="Logs"
                        Style="{StaticResource TitleLargeTextBlockStyle}"
@@ -24,10 +25,16 @@
             <Button Grid.Column="1"
                     VerticalAlignment="Center"
                     Style="{StaticResource SubtleButtonStyle}"
+                    x:Name="ReportIssueButton"
+                    x:Uid="ReportIssueButton"
+                    Click="OnClick" />
+            <Button Grid.Column="2"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource SubtleButtonStyle}"
                     x:Name="CopyAllLogsButton"
                     x:Uid="CopyAllLogsButton"
                     Click="OnClick" />
-            <Button Grid.Column="2"
+            <Button Grid.Column="3"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Center"
                     Style="{StaticResource SubtleButtonStyle}"
@@ -44,7 +51,7 @@
 
             <Border Grid.Row="0"
                     Height="400"
-                    Background="{StaticResource SmokeFillColorDefaultBrush}"
+                    Background="{ThemeResource SunkenBackgroundBrush}"
                     CornerRadius="{StaticResource OverlayCornerRadius}">
                 <!--All logs are one text, so the mouse can select across lines. RichTextBlock is too slow for long logs.-->
                 <RichEditBox x:Name="LogText"

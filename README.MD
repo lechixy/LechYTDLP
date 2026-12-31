@@ -41,7 +41,9 @@
 - Download videos with custom file names and folder structures.
 - Built-in update checker to keep the application up-to-date with the latest version of YT-DLP.
 - Built-in log viewer to view the download progress and any errors that may occur during the download process.
-- Supports downloading videos with subtitles and metadata.
+- Supports downloading videos with subtitles, cover art and metadata.
+- Download only a part of a video, or cut out sponsors with SponsorBlock.
+- Add links from a terminal: `lechytdlp --preset 720p link1 link2 --preset mp3 link3` (`lechytdlp --help` lists the presets).
 - Supports downloading videos with custom command-line arguments for advanced users.
 - <b> Ready to use, no installation required.</b>
 

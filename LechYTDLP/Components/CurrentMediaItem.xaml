@@ -102,8 +102,7 @@
 
                     <TextBlock Grid.Column="0"
                                x:Name="CurrentVideoStatus"
-                               Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                               Style="{ThemeResource CaptionTextBlockStyle}"
+                               Style="{StaticResource StatusTextStyle}"
                                VerticalAlignment="Bottom"
                                TextWrapping="NoWrap" />
 

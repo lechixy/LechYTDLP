@@ -1,4 +1,23 @@
 ﻿---------------
+# Next version
+
+# Features
+- Cover art and subtitles can be added to downloads: Options > Embed thumbnail, Embed subtitles
+- Cut out sponsored parts of YouTube videos with SponsorBlock (off by default)
+- Download only a part of a video, for example 1:20 to 2:45
+- Playlists: select only the videos you have not downloaded yet
+- Drop a .txt file with links on the main page, or paste several lines at once
+- Add links from a terminal: `lechytdlp --preset 720p link1 link2 --preset mp3 link3`
+- Search the history, show only failed downloads and retry them all
+- The taskbar button shows the download progress
+- "Report a problem" on the Logs page prepares a GitHub issue without your links, folders and user name
+
+# Fixes
+- The concurrent downloads setting was not saved
+- Light theme: dialogs, logs, download status and window buttons now use readable colors
+- Cancelling a download also stops FFmpeg
+
+---------------
 # v3.2.0
 This update is about reliability, especially for YouTube.
 

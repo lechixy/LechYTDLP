@@ -97,8 +97,7 @@ namespace LechYTDLP.Components
         {
             var info = item.Info;
 
-            CurrentVideoStatus.Style = Application.Current.Resources["CaptionTextBlockStyle"] as Style;
-            CurrentVideoStatus.Foreground = Application.Current.Resources["AccentTextFillColorPrimaryBrush"] as SolidColorBrush;
+            CurrentVideoStatus.Style = Application.Current.Resources["StatusTextStyle"] as Style;
 
             if (item.State == DownloadState.Downloading)
             {
@@ -111,12 +110,12 @@ namespace LechYTDLP.Components
             else if (item.State == DownloadState.TestingFormat)
             {
                 CurrentVideoProgress.ShowPaused = true;
-                CurrentVideoStatus.Foreground = Application.Current.Resources["SystemFillColorCautionBrush"] as SolidColorBrush;
+                CurrentVideoStatus.Style = Application.Current.Resources["StatusCautionTextStyle"] as Style;
             }
             else if (item.State == DownloadState.Paused || (CurrentVideoProgress.ShowPaused && item.State == DownloadState.Queued))
             {
                 CurrentVideoProgress.ShowPaused = true;
-                CurrentVideoStatus.Foreground = Application.Current.Resources["SystemFillColorCautionBrush"] as SolidColorBrush;
+                CurrentVideoStatus.Style = Application.Current.Resources["StatusCautionTextStyle"] as Style;
 
                 PauseOrResumeButton.IsEnabled = true;
                 PauseOrResumeButton.Content = new SymbolIcon { Symbol = Symbol.Play };

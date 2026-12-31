@@ -94,8 +94,7 @@
 
                         <!-- Status -->
                         <TextBlock x:Name="QueueMediaItemStatus"
-                                   Style="{ThemeResource CaptionTextBlockStyle}"
-                                   Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                   Style="{StaticResource StatusTextStyle}"
                                    TextTrimming="CharacterEllipsis"
                                    MaxLines="1"
                                    TextWrapping="NoWrap" />

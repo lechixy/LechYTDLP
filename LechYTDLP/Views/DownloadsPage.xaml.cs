@@ -1,8 +1,10 @@
 ﻿using LechYTDLP.Classes;
 using LechYTDLP.Components;
 using LechYTDLP.Controllers;
+using LechYTDLP.Core;
 using LechYTDLP.Services;
 using LechYTDLP.Util;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -35,11 +37,21 @@ namespace LechYTDLP.Views
         public ObservableCollection<DownloadItem> QueueCollection { get; } = [];
         public ObservableCollection<DownloadItem> HistoryCollection { get; } = [];
 
+        // The whole history, oldest first. HistoryCollection has only what the search and the filter show.
+        private List<DownloadItem> _history = [];
+        private readonly DispatcherQueueTimer _searchTimer;
+
         public DownloadsPage()
         {
             this.InitializeComponent();
 
             Unloaded += DownloadsPage_Unloaded;
+
+            // Waits until typing pauses, because a long history takes a moment to show.
+            _searchTimer = DispatcherQueue.CreateTimer();
+            _searchTimer.Interval = TimeSpan.FromMilliseconds(250);
+            _searchTimer.IsRepeating = false;
+            _searchTimer.Tick += (_, _) => ShowHistory();
 
             if (App.DownloadService != null)
             {
@@ -219,6 +231,7 @@ namespace LechYTDLP.Views
 
                     // Show list view again
                     HistoryListView.Visibility = Visibility.Visible;
+                    HistoryToolsGrid.Visibility = Visibility.Visible;
                 }
                 else
                 {
@@ -228,33 +241,72 @@ namespace LechYTDLP.Views
 
                     // Hide list view if no history
                     HistoryListView.Visibility = Visibility.Collapsed;
+                    HistoryToolsGrid.Visibility = Visibility.Collapsed;
                 }
 
-                var existingIds = HistoryCollection.Select(x => x.Id).ToHashSet();
-                var newIds = snapshot.Select(x => x.Id).ToHashSet();
-
-                // Add new ones
-                foreach (var item in snapshot)
-                {
-                    if (!existingIds.Contains(item.Id))
-                    {
-                        HistoryCollection.Insert(0, item);
-                    }
-                }
-
-                // Remove removed ones
-                for (int i = HistoryCollection.Count - 1; i >= 0; i--)
-                {
-                    if (!newIds.Contains(HistoryCollection[i].Id))
-                    {
-                        HistoryCollection.RemoveAt(i);
-                    }
-                }
-
+                _history = snapshot;
+                ShowHistory();
             }
             catch (Exception ex)
             {
                 Debug.WriteLine($"History Queue Error: {ex.Message}");
+            }
+        }
+
+        private static bool IsFailed(DownloadItem item) => item.State == DownloadState.Failed;
+
+        /// <summary>Shows the history items that match the search and the filter, newest first.</summary>
+        private void ShowHistory()
+        {
+            var search = HistorySearchBox.Text;
+            var matches = Enumerable.Reverse(_history)
+                .Where(item => HistorySearch.Matches(search, item.Info?.Title, item.Info?.Uploader, item.Url))
+                .ToList();
+
+            var failedCount = matches.Count(IsFailed);
+            RetryFailedButton.Content = App.LocalizationService.Get("RetryFailed", failedCount);
+            RetryFailedButton.Visibility = failedCount > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+            var shown = HistoryFilterComboBox.SelectedIndex == 1 ? matches.Where(IsFailed).ToList() : matches;
+            HistoryNoMatchText.Visibility = shown.Count == 0 && _history.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+            // Items that stay are not touched, so the list doesn't flicker or lose its position.
+            var shownIds = shown.Select(item => item.Id).ToHashSet();
+            for (int i = HistoryCollection.Count - 1; i >= 0; i--)
+            {
+                if (!shownIds.Contains(HistoryCollection[i].Id)) HistoryCollection.RemoveAt(i);
+            }
+            for (int i = 0; i < shown.Count; i++)
+            {
+                if (i >= HistoryCollection.Count || HistoryCollection[i].Id != shown[i].Id) HistoryCollection.Insert(i, shown[i]);
+            }
+        }
+
+        private void HistorySearchChanged(object sender, TextChangedEventArgs e) => _searchTimer.Start();
+
+        private void HistoryFilterChanged(object sender, SelectionChangedEventArgs e)
+        {
+            // The first selection happens while the page is being created.
+            if (HistoryNoMatchText != null) ShowHistory();
+        }
+
+        private async Task RetryFailedAsync()
+        {
+            RetryFailedButton.IsEnabled = false;
+            try
+            {
+                var search = HistorySearchBox.Text;
+                await App.DownloadService.RetryAsync(
+                    _history.Where(item => IsFailed(item) && HistorySearch.Matches(search, item.Info?.Title, item.Info?.Uploader, item.Url)).ToList());
+            }
+            catch (Exception ex)
+            {
+                LogService.Add($"Error retrying downloads: {ex.Message}", LogTag.Error);
+                SentrySdk.CaptureException(ex);
+            }
+            finally
+            {
+                RetryFailedButton.IsEnabled = true;
             }
         }
 
@@ -420,6 +472,10 @@ namespace LechYTDLP.Views
                 {
                     await ClearHistoryButton_Click();
                 }
+                else if (btn.Name == "RetryFailedButton")
+                {
+                    await RetryFailedAsync();
+                }
                 else if (btn.Name == "NoQueueContainer")
                 {
                     App.NavigationService.Navigate<MainPage>();
@@ -442,6 +498,7 @@ namespace LechYTDLP.Views
 
         private void DownloadsPage_Unloaded(object sender, RoutedEventArgs e)
         {
+            _searchTimer.Stop();
             App.DownloadService.CurrentQueueUpdated -= CurrentUpdated;
             App.DownloadService.InQueueUpdated -= InUpdated;
             App.DownloadService.HistoryQueueUpdated -= HistoryUpdated;

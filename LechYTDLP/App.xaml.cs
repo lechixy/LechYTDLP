@@ -220,6 +220,15 @@ namespace LechYTDLP
             // First log <3
             LogService.Add(LocalizationService.Get("FirstLog"), LogTag.Lechixy, false);
 
+            // Links from a terminal, both for this start and while the app is open
+            Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().Activated += (_, _) => UIThreadDispatcherQueue.TryEnqueue(() =>
+            {
+                if (LechYTDLP.MainWindow.IsClosed) return;
+                Window.Activate();
+                CommandLineService.ProcessPending();
+            });
+            CommandLineService.ProcessPending();
+
             // Listen for download requests from the browser extension
             ApiServer.DownloadRequested += (data) => BrowserAddedMediaHandler(data);
 
@@ -329,23 +338,5 @@ namespace LechYTDLP
         }
     }
 
-    public partial class LogTagToBrushConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, string language)
-        {
-            return value switch
-            {
-                LogTag.Lechixy => new SolidColorBrush(Colors.Aqua),
-                LogTag.YTDLP => new SolidColorBrush(Colors.MediumVioletRed),
-                LogTag.Warning => new SolidColorBrush(Colors.Gold),
-                LogTag.Error => new SolidColorBrush(Colors.IndianRed),
-                LogTag.ApiServer => new SolidColorBrush(Colors.MediumPurple),
-                LogTag.App => new SolidColorBrush(Colors.BlueViolet),
-                _ => new SolidColorBrush(Colors.LightGray)
-            };
-        }
-        public object ConvertBack(object value, Type targetType, object parameter, string language)
-            => throw new NotImplementedException();
-    }
 
 }

@@ -6,8 +6,11 @@ namespace LechYTDLP
     public static class Program
     {
         [STAThread]
-        private static void Main()
+        private static void Main(string[] args)
         {
+            WinRT.ComWrappersSupport.InitializeComWrappers();
+            if (Services.CommandLineService.TryHandOver(args)) return;
+
             XamlGeneratedProgram.XamlGeneratedMain();
 
             // The UI has shut down. If .NET's normal exit now releases a leftover page or other WinUI object,

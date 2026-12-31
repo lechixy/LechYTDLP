@@ -1,6 +1,7 @@
 ﻿using LechYTDLP.Classes;
 using LechYTDLP.Components;
 using LechYTDLP.Controllers;
+using LechYTDLP.Core;
 using LechYTDLP.Services;
 using LechYTDLP.Util;
 using Microsoft.UI.Dispatching;
@@ -15,13 +16,16 @@ using Sentry;
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Threading.Tasks;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.ApplicationModel.Resources;
 using Windows.Foundation;
+using Windows.Storage;
 using Windows.System;
 using Windows.UI;
 using static LechYTDLP.Views.SettingsPage;
@@ -297,10 +301,90 @@ public sealed partial class MainPage : Page
 
         LinkTextBox.Text = string.Empty;
 
-        foreach (var singleUrl in url.Split(' '))
+        foreach (var singleUrl in LinkList.Split(url))
         {
-            _ = App.DownloadController.SearchAsync(singleUrl.Trim());
+            _ = App.DownloadController.SearchAsync(singleUrl);
         }
+    }
+
+    // The text box has one line and would drop everything after the first line break.
+    private static string ToOneLine(string text) => string.Join(' ', LinkList.Split(text));
+
+    private async void OnLinkPaste(object sender, TextControlPasteEventArgs e)
+    {
+        try
+        {
+            var package = Clipboard.GetContent();
+            if (!package.Contains(StandardDataFormats.Text)) return;
+
+            e.Handled = true;
+            var text = await package.GetTextAsync();
+            LinkTextBox.SelectedText = ToOneLine(text);
+            LinkTextBox.Select(LinkTextBox.SelectionStart + LinkTextBox.SelectionLength, 0);
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine("Error pasting text: " + ex.Message);
+        }
+    }
+
+    private void OnDragOver(object sender, DragEventArgs e)
+    {
+        if (!e.DataView.Contains(StandardDataFormats.StorageItems) && !e.DataView.Contains(StandardDataFormats.Text)) return;
+
+        e.AcceptedOperation = DataPackageOperation.Copy;
+        e.DragUIOverride.Caption = App.LocalizationService.Get("DropLinks");
+    }
+
+    private async void OnDrop(object sender, DragEventArgs e)
+    {
+        var deferral = e.GetDeferral();
+        try
+        {
+            var text = new StringBuilder();
+            if (e.DataView.Contains(StandardDataFormats.StorageItems))
+            {
+                foreach (var file in (await e.DataView.GetStorageItemsAsync()).OfType<StorageFile>())
+                {
+                    // A list of links is small. Other files, such as a video, are not read.
+                    if (file.FileType.Equals(".txt", StringComparison.OrdinalIgnoreCase) && new FileInfo(file.Path).Length < 1_000_000)
+                        text.AppendLine(await File.ReadAllTextAsync(file.Path));
+                }
+            }
+            else
+            {
+                text.Append(await e.DataView.GetTextAsync());
+            }
+
+            AddLinks(LinkList.Parse(text.ToString()));
+        }
+        catch (Exception ex)
+        {
+            LogService.Add($"Error reading the dropped links: {ex.Message}", LogTag.Error);
+        }
+        finally
+        {
+            deferral.Complete();
+        }
+    }
+
+    /// <summary>Puts the links into the text box, or starts them if the user chose that for pasted links.</summary>
+    private void AddLinks(string[] links)
+    {
+        if (links.Length == 0)
+        {
+            App.InfoBarService.Show(new InfoBarMessage
+            {
+                Title = App.LocalizationService.Get("DropNoLinks"),
+                Message = App.LocalizationService.Get("DropNoLinksMsg"),
+                Severity = InfoBarSeverity.Warning
+            });
+            return;
+        }
+
+        LinkTextBox.Text = string.Join(' ', LinkList.Split(LinkTextBox.Text).Union(links));
+        LinkTextBox.Focus(FocusState.Programmatic);
+        if (SettingsService.DownloadAfterPaste) StartSearch();
     }
 
     private async Task PasteAndSearchAsync()
@@ -314,19 +398,9 @@ public sealed partial class MainPage : Page
 
             var text = await package.GetTextAsync();
 
-            LinkTextBox.Text = text;
+            LinkTextBox.Text = ToOneLine(text);
 
-            if (SettingsService.DownloadAfterPaste)
-            {
-                var url = LinkTextBox.Text.Trim();
-
-                if (!string.IsNullOrWhiteSpace(url))
-                {
-                    LinkTextBox.Text = string.Empty;
-
-                    _ = App.DownloadController.SearchAsync(url);
-                }
-            }
+            if (SettingsService.DownloadAfterPaste) StartSearch();
         }
         catch (Exception ex)
         {
@@ -349,7 +423,8 @@ public sealed partial class MainPage : Page
         {
             YTDLPText.Foreground = Util.Main.GetAppGradient("instagram");
         }
-        else YTDLPText.Foreground = App.Current.Resources["AccentTextFillColorPrimaryBrush"] as SolidColorBrush;
+        // Goes back to the color of the style.
+        else YTDLPText.ClearValue(TextBlock.ForegroundProperty);
     }
 
     private void TextChanged(object sender, TextChangedEventArgs e)

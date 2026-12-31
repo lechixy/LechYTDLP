@@ -82,7 +82,8 @@ namespace LechYTDLP.Classes
                 {
                     if (!process.HasExited)
                     {
-                        process.Kill();
+                        // FFmpeg runs as a child of yt-dlp and would keep working on a cancelled clip.
+                        process.Kill(entireProcessTree: true);
                     }
                 }
                 catch (Win32Exception ex)
@@ -90,6 +91,10 @@ namespace LechYTDLP.Classes
                     Debug.WriteLine($"Kill Win32 Error:");
                     Debug.WriteLine($"Message: {ex.Message}");
                     Debug.WriteLine($"NativeErrorCode: {ex.NativeErrorCode}");
+                }
+                catch (AggregateException ex)
+                {
+                    Debug.WriteLine($"Some child processes could not be stopped: {ex.Message}");
                 }
                 catch (InvalidOperationException)
                 {

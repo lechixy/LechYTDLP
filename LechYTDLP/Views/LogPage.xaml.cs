@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.WinUI;
+using LechYTDLP.Core;
 using LechYTDLP.Services;
 using Microsoft.UI;
 using Microsoft.UI.Dispatching;
@@ -18,8 +19,11 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using Color = Windows.UI.Color;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
@@ -40,7 +44,9 @@ namespace LechYTDLP.Views
         private readonly HashSet<Guid> _shownLogs = [];
         private readonly List<LogItem> _pendingLogs = [];
         private readonly DispatcherQueueTimer _addTimer;
-        private readonly LogTagToBrushConverter _brushes = new();
+
+        /// <summary>The theme that the shown logs have their colors from.</summary>
+        private ElementTheme? _writtenTheme;
 
         /// <summary>The line that "Copy" uses when no text is selected.</summary>
         private string _contextLine = string.Empty;
@@ -65,6 +71,35 @@ namespace LechYTDLP.Views
 
             UpdateScrollButton();
             Loaded += (_, _) => AddPendingLogs();
+            LogText.ActualThemeChanged += (_, _) => ReloadLogs();
+        }
+
+        private static Color GetColor(LogTag tag, bool isLight) => tag switch
+        {
+            LogTag.Lechixy => isLight ? Color.FromArgb(255, 0, 105, 120) : Colors.Aqua,
+            LogTag.YTDLP => isLight ? Color.FromArgb(255, 168, 17, 111) : Colors.MediumVioletRed,
+            LogTag.Warning => isLight ? Color.FromArgb(255, 122, 82, 0) : Colors.Gold,
+            LogTag.Error => isLight ? Color.FromArgb(255, 179, 38, 30) : Colors.IndianRed,
+            LogTag.ApiServer => isLight ? Color.FromArgb(255, 106, 63, 181) : Colors.MediumPurple,
+            LogTag.App => isLight ? Color.FromArgb(255, 116, 32, 200) : Colors.BlueViolet,
+            _ => isLight ? Color.FromArgb(255, 58, 58, 58) : Colors.LightGray
+        };
+
+        /// <summary>Writes all logs again, because the text keeps the colors of the old theme.</summary>
+        private void ReloadLogs()
+        {
+            // The theme also changes while the page opens. No log is written at that point.
+            if (MainWindow.IsClosed || _writtenTheme == null || _writtenTheme == LogText.ActualTheme) return;
+
+            LogText.IsReadOnly = false;
+            LogText.Document.SetText(TextSetOptions.None, string.Empty);
+            LogText.IsReadOnly = true;
+
+            _shownLogs.Clear();
+            _pendingLogs.Clear();
+            foreach (var log in LogService.GetAll().TakeLast(MaxShownLogs))
+                AddLog(log);
+            AddPendingLogs();
         }
 
         private void UpdateScrollButton() =>
@@ -86,6 +121,7 @@ namespace LechYTDLP.Views
         {
             if (MainWindow.IsClosed || _pendingLogs.Count == 0) return;
 
+            _writtenTheme = LogText.ActualTheme;
             try
             {
                 var document = LogText.Document;
@@ -102,7 +138,7 @@ namespace LechYTDLP.Views
                         var lines = _pendingLogs[start..end].Select(log => log.Message.ReplaceLineEndings("\r") + "\r");
                         var range = document.GetRange(int.MaxValue - 1, int.MaxValue - 1);
                         range.SetText(TextSetOptions.None, string.Concat(lines));
-                        range.CharacterFormat.ForegroundColor = ((SolidColorBrush)_brushes.Convert(tag, typeof(Brush), null!, string.Empty)).Color;
+                        range.CharacterFormat.ForegroundColor = GetColor(tag, LogText.ActualTheme == ElementTheme.Light);
                     }
                 }
                 finally
@@ -197,6 +233,58 @@ namespace LechYTDLP.Views
             });
         }
 
+        /// <summary>Shows the report, and opens it on GitHub only if the user agrees.</summary>
+        private static async Task ReportIssueAsync()
+        {
+            try
+            {
+                var repository = Util.Main.GetLink(Util.Links.GitHubRepository);
+                (string, string)[] environment =
+                [
+                    ("LechYTDLP version", App.GetAppVersion()),
+                    ("Install source", StoreUpdateService.IsStoreInstall ? "Microsoft Store" : "GitHub Releases"),
+                    ("Windows version and architecture", $"{Environment.OSVersion.Version} {RuntimeInformation.OSArchitecture} (app: {RuntimeInformation.ProcessArchitecture})"),
+                    ("yt-dlp version", SettingsService._LastKnownYTdlpToolVersion)
+                ];
+                var logs = LogService.GetAll()
+                    .TakeLast(200)
+                    .SelectMany(log => log.Message.Split('\n', StringSplitOptions.TrimEntries))
+                    .Select(line => IssueReport.ScrubLog(line, Environment.UserName))
+                    .ToList();
+                var body = IssueReport.FitBody(repository, environment, logs);
+
+                var content = new StackPanel { Spacing = 8 };
+                content.Children.Add(new TextBlock { Text = App.LocalizationService.Get("ReportIssueNotice"), TextWrapping = TextWrapping.Wrap });
+                content.Children.Add(new TextBox
+                {
+                    // Without this first, the text box keeps only the first line of the text.
+                    AcceptsReturn = true,
+                    Text = body.Replace('\n', '\r'),
+                    IsReadOnly = true,
+                    TextWrapping = TextWrapping.Wrap,
+                    FontFamily = new FontFamily("Consolas"),
+                    FontSize = 12,
+                    Height = 280
+                });
+
+                var result = await App.DialogService.ShowAsync(new DialogOptions
+                {
+                    Title = App.LocalizationService.Get("ReportIssueTitle"),
+                    Content = new UserControl { Content = content },
+                    PrimaryButtonText = App.LocalizationService.Get("ReportIssueOpen"),
+                    PrimaryButtonStyle = Application.Current.Resources["AccentButtonStyle"] as Style
+                });
+                if (result != DialogResult.Primary) return;
+
+                await Windows.System.Launcher.LaunchUriAsync(new Uri(IssueReport.BuildUrl(repository, body)));
+            }
+            catch (Exception ex)
+            {
+                LogService.Add($"Error preparing the report: {ex.Message}", LogTag.Error);
+                SentrySdk.CaptureException(ex);
+            }
+        }
+
         private void OnClick(object sender, RoutedEventArgs e)
         {
             if (sender is Button button)
@@ -211,6 +299,10 @@ namespace LechYTDLP.Views
                 else if (button.Name == "CopyAllLogsButton")
                 {
                     CopyAllLogs();
+                }
+                else if (button.Name == "ReportIssueButton")
+                {
+                    _ = ReportIssueAsync();
                 }
             }
             else if (sender is MenuFlyoutItem { Name: "Copy" })

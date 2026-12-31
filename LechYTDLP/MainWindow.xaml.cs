@@ -2,6 +2,7 @@ using CommunityToolkit.WinUI.Animations;
 using LechYTDLP.Classes;
 using LechYTDLP.Components;
 using LechYTDLP.Controllers;
+using LechYTDLP.Core;
 using LechYTDLP.Services;
 using LechYTDLP.Views;
 using Microsoft.UI;
@@ -45,6 +46,8 @@ namespace LechYTDLP
         /// <summary>True once the window has closed. Its controls throw if they are changed after that.</summary>
         public static bool IsClosed { get; private set; }
 
+        private readonly TaskbarProgressService? _taskbarProgress;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -74,6 +77,8 @@ namespace LechYTDLP
 
             App.InfoBarService.Register(GlobalInfoBar);
             // App.NavigationService.Navigate<MainPage>();
+
+            _taskbarProgress = TaskbarProgressService.Start(hWnd, DispatcherQueue);
 
             LogService.BadgeChanged += UpdateLogBadge;
             DownloadsService.OnBadgeChanged += UpdateLogBadge;
@@ -111,7 +116,8 @@ namespace LechYTDLP
             }
 
             // CTRL + V → özel yapıştır (mesela link parse et)
-            if (ctrl && e.Key == VirtualKey.V)
+            // Text pasted into another text box, such as a search, is not a link to download.
+            if (ctrl && e.Key == VirtualKey.V && e.OriginalSource is not TextBox { Name: not "LinkTextBox" })
             {
                 HandlePaste();
                 e.Handled = true;
@@ -128,7 +134,8 @@ namespace LechYTDLP
 
                 if (SettingsService.DownloadAfterPaste)
                 {
-                    await App.DownloadController.SearchAsync(text);
+                    var links = LinkList.Parse(text);
+                    foreach (var link in links.Length > 0 ? links : [text]) await App.DownloadController.SearchAsync(link);
                 }
                 else
                 {
@@ -360,6 +367,14 @@ namespace LechYTDLP
                         "dark" => ElementTheme.Dark,
                         "system" => ElementTheme.Default,
                         _ => ElementTheme.Default
+                    };
+
+                    // Windows draws the minimize, maximize and close buttons, so they need the theme too.
+                    AppWindow.TitleBar.PreferredTheme = newThemeValue switch
+                    {
+                        ElementTheme.Light => TitleBarTheme.Light,
+                        ElementTheme.Dark => TitleBarTheme.Dark,
+                        _ => TitleBarTheme.UseDefaultAppMode
                     };
 
                     bool isChanged = root.RequestedTheme != newThemeValue;

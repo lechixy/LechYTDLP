@@ -117,6 +117,24 @@ namespace LechYTDLP.Services
                    ?? false;
             set => Settings.Values[nameof(EmbedSubs)] = value;
         }
+        public static string SubtitleLanguages
+        {
+            get
+            {
+                if (Settings.Values[nameof(SubtitleLanguages)] is string languages) return languages;
+
+                var appLanguage = AppLanguage.Value == "system" ? CultureInfo.CurrentUICulture.Name : AppLanguage.Value;
+                var code = appLanguage.Split('-')[0];
+                return code is "" or "en" ? "en" : $"{code}, en";
+            }
+            set => Settings.Values[nameof(SubtitleLanguages)] = value;
+        }
+        public static bool RemoveSponsors
+        {
+            get => (bool?)Settings.Values[nameof(RemoveSponsors)]
+                   ?? false;
+            set => Settings.Values[nameof(RemoveSponsors)] = value;
+        }
         // Downloads
         public static int ConcurrentDownloads
         {

@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.WinUI;
 using LechYTDLP.Classes;
+using LechYTDLP.Core;
 using LechYTDLP.Services;
 using LechYTDLP.Util;
 using LechYTDLP.Views;
@@ -19,6 +20,8 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Text.Json.Serialization;
+using System.Threading.Tasks;
 using static LechYTDLP.Views.SettingsPage;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -43,6 +46,11 @@ namespace LechYTDLP.Components
         public string? Codec { get; set; }
         public string? Audio { get; set; }
         public string? AudioId { get; set; }
+        // Seconds. Both are empty when the whole video is downloaded.
+        public double? ClipStart { get; set; }
+        public double? ClipEnd { get; set; }
+        [JsonIgnore]
+        public ClipRange? Clip => ClipStart is double start && ClipEnd is double end ? new ClipRange(start, end) : null;
 
         public enum FormatType
         {
@@ -137,7 +145,11 @@ namespace LechYTDLP.Components
         private bool _ListViewInit = false;
         private bool _AllPresetWorking = false;
 
-        public SelectFormat(YtDlpData info)
+        // Playlist videos that were not downloaded before
+        private List<PlaylistVideoInfo> _newVideos = [];
+
+        /// <param name="preset">Preset chosen in advance for the videos of a playlist.</param>
+        public SelectFormat(YtDlpData info, Setting? preset = null)
         {
             InitializeComponent();
 
@@ -181,11 +193,11 @@ namespace LechYTDLP.Components
 
                 for (int i = 0; i < SettingsService.Presets.Count; i++)
                 {
-                    var preset = SettingsService.Presets[i];
+                    var videoPreset = SettingsService.Presets[i];
                     Presets.Add(new ComboOption
                     {
-                        FormatId = preset.Value,
-                        Text = preset.DisplayName
+                        FormatId = videoPreset.Value,
+                        Text = videoPreset.DisplayName
                     });
                 }
 
@@ -199,6 +211,13 @@ namespace LechYTDLP.Components
                     FormatId = "no",
                     Text = App.LocalizationService.Get("DontIncludeAudio")
                 });
+                // A live stream has no duration to cut from.
+                if (info.Duration > 0)
+                {
+                    ClipPanel.Visibility = Visibility.Visible;
+                    ClipEndTextBox.PlaceholderText = ClipRange.Format(info.Duration.Value);
+                }
+
                 PresetSelect.SelectedIndex = 0;
                 ResolutionSelect.SelectedIndex = 0;
                 AudioSelect.SelectedIndex = 0;
@@ -278,17 +297,69 @@ namespace LechYTDLP.Components
 
                 for (int i = 0; i < SettingsService.Presets.Count; i++)
                 {
-                    var preset = SettingsService.Presets[i];
-                    if (preset.Value == "illchoose") continue;
+                    var playlistPreset = SettingsService.Presets[i];
+                    if (playlistPreset.Value == "illchoose") continue;
 
                     Presets.Add(new ComboOption
                     {
-                        FormatId = preset.Value,
-                        Text = preset.DisplayName
+                        FormatId = playlistPreset.Value,
+                        Text = playlistPreset.DisplayName
                     });
                 }
+
+                if (preset != null) ChangeAllPresetsComboBox.SelectedItem = Presets.FirstOrDefault(p => p.FormatId == preset.Value);
+
+                Loaded += async (_, _) => await FindNewVideosAsync();
             }
 
+        }
+
+        private async Task FindNewVideosAsync()
+        {
+            try
+            {
+                var downloaded = await Task.Run(DownloadedVideosService.LoadAsync);
+                _newVideos = videoData.Entries!.Where(video => !downloaded.Contains(video.IeKey, video.Id)).ToList();
+
+                // If all videos are new, "Select all" does the same.
+                if (_newVideos.Count == videoData.Entries!.Length) return;
+
+                SelectNewButton.Content = App.LocalizationService.Get("SelectNewVideos", _newVideos.Count);
+                SelectNewButton.IsEnabled = _newVideos.Count > 0;
+                SelectNewButton.Visibility = Visibility.Visible;
+            }
+            catch (Exception ex)
+            {
+                LogService.Add($"Error finding new videos: {ex.Message}", LogTag.Error);
+            }
+        }
+
+        private void ClipChanged(object sender, RoutedEventArgs e) => CheckIsReadyToSave();
+
+        /// <summary>Reads the clip times. Returns false if they are wrong.</summary>
+        private bool UpdateClip()
+        {
+            // This can run before the page has created these controls.
+            if (ClipInputs == null || ClipInfo == null) return true;
+
+            var enabled = ClipCheckBox.IsChecked == true;
+            ClipInputs.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
+            SelectedFormat.ClipStart = null;
+            SelectedFormat.ClipEnd = null;
+            if (!enabled) return true;
+
+            var duration = videoData.Duration ?? 0;
+            var clip = ClipRange.Parse(ClipStartTextBox.Text, ClipEndTextBox.Text, duration);
+            ClipInfo.Text = App.LocalizationService.Get(clip == null ? "ClipInvalid" : "ClipNotice");
+            if (clip == null) return false;
+
+            // The whole video needs no cutting.
+            if (clip.Length < duration)
+            {
+                SelectedFormat.ClipStart = clip.Start;
+                SelectedFormat.ClipEnd = clip.End;
+            }
+            return true;
         }
 
         private void PlaylistVideoPresetChanged(object? sender, EventArgs e)
@@ -546,7 +617,7 @@ namespace LechYTDLP.Components
                     audio?.FormatId is string audioText &&
                     !audioText.Contains("no", StringComparison.OrdinalIgnoreCase);
 
-                bool isReady = presetValid || videoValid || audioValid;
+                bool isReady = UpdateClip() && (presetValid || videoValid || audioValid);
 
                 if (isReady)
                 {
@@ -620,7 +691,13 @@ namespace LechYTDLP.Components
         {
             if (sender is Button button)
             {
-                if (button.Name == "SelectAllButton")
+                if (button.Name == "SelectNewButton")
+                {
+                    PlaylistVideoSelection.DeselectAll();
+                    foreach (var video in _newVideos) PlaylistVideoSelection.SelectedItems.Add(video);
+                    SelectAllButton.Content = App.LocalizationService.Get("SelectAll");
+                }
+                else if (button.Name == "SelectAllButton")
                 {
                     if (PlaylistVideoSelection.SelectedItems.Count != PlaylistVideoSelection.Items.Count)
                     {
