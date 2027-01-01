@@ -1,6 +1,7 @@
 using CommunityToolkit.WinUI;
 using LechYTDLP.Classes;
 using LechYTDLP.Components;
+using LechYTDLP.Util;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
@@ -215,7 +216,7 @@ namespace LechYTDLP.Services
 
             var tcs = new TaskCompletionSource<DialogResult>();
 
-            _window.DispatcherQueue.TryEnqueue(async () =>
+            _window.DispatcherQueue.Post(async () =>
             {
                 try
                 {
@@ -293,7 +294,7 @@ namespace LechYTDLP.Services
 
             var tcs = new TaskCompletionSource<FormatSelectionResult?>();
 
-            _window.DispatcherQueue.TryEnqueue(async () =>
+            _window.DispatcherQueue.Post(async () =>
             {
                 try
                 {

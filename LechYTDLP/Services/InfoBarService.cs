@@ -1,4 +1,5 @@
 ﻿using Microsoft.UI.Dispatching;
+using LechYTDLP.Util;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -65,7 +66,7 @@ namespace LechYTDLP.Services
             if (_dispatcher == null)
                 return;
 
-            _dispatcher.TryEnqueue(() =>
+            _dispatcher.Post(() =>
             {
                 try
                 {

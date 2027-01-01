@@ -119,7 +119,7 @@
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.11" />
 		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2705" />
 		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.4.0" />
-		<PackageReference Include="Sentry" Version="6.9.0" />
+		<PackageReference Include="Sentry" Version="7.1.1" />
 	</ItemGroup>
 	<ItemGroup>
 	  <Content Update="Assets\filename_dumpdata.json">

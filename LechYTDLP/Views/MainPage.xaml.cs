@@ -122,7 +122,7 @@ public sealed partial class MainPage : Page
 
         UpdateGlobalInfoBar();
 
-        DispatcherQueue.TryEnqueue(() =>
+        DispatcherQueue.Post(() =>
         {
             try
             {
@@ -139,7 +139,7 @@ public sealed partial class MainPage : Page
     private void OnSearchStarted(
         SearchRequest request)
     {
-        DispatcherQueue.TryEnqueue(() =>
+        DispatcherQueue.Post(() =>
         {
             try
             {
@@ -163,7 +163,7 @@ public sealed partial class MainPage : Page
     private void OnSearchFinished(
         SearchRequest request)
     {
-        DispatcherQueue.TryEnqueue(() =>
+        DispatcherQueue.Post(() =>
         {
             try
             {
@@ -183,7 +183,7 @@ public sealed partial class MainPage : Page
     private void OnSearchCanceled(
         SearchRequest request)
     {
-        DispatcherQueue.TryEnqueue(() =>
+        DispatcherQueue.Post(() =>
         {
             try
             {
@@ -210,7 +210,7 @@ public sealed partial class MainPage : Page
         Debug.WriteLine(
             exception);
 
-        DispatcherQueue.TryEnqueue(() =>
+        DispatcherQueue.Post(() =>
         {
             try
             {
@@ -228,7 +228,7 @@ public sealed partial class MainPage : Page
 
     private void OnRequestsChanged()
     {
-        DispatcherQueue.TryEnqueue(() =>
+        DispatcherQueue.Post(() =>
         {
             try
             {

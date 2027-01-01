@@ -1,4 +1,5 @@
 using LechYTDLP.Core;
+using LechYTDLP.Util;
 using Microsoft.UI.Dispatching;
 using System;
 using System.Diagnostics;
@@ -22,7 +23,7 @@ namespace LechYTDLP.Services
             _timer = dispatcher.CreateTimer();
             _timer.Interval = TimeSpan.FromMilliseconds(500);
             _timer.Tick += (_, _) => Update();
-            App.DownloadService.CurrentQueueUpdated += () => dispatcher.TryEnqueue(() =>
+            App.DownloadService.CurrentQueueUpdated += () => dispatcher.Post(() =>
             {
                 if (!MainWindow.IsClosed) _timer.Start();
             });

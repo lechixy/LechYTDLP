@@ -1,5 +1,6 @@
 using LechYTDLP.Classes;
 using LechYTDLP.Services;
+using LechYTDLP.Util;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -305,7 +306,7 @@ public sealed partial class SettingsPage : Page
         else if (btn.Name == "PickFFmpegButton")
             PickFile(SettingType.PathFFMPEG);
         else if (btn.Name == "CheckDependsButton")
-            DispatcherQueue.TryEnqueue(() =>
+            DispatcherQueue.Post(() =>
             {
                 try
                 {
@@ -319,7 +320,7 @@ public sealed partial class SettingsPage : Page
             });
         else if (btn.Name == "CheckYTdlpUpdateButton")
         {
-            DispatcherQueue.TryEnqueue(async () =>
+            DispatcherQueue.Post(async () =>
             {
                 try
                 {

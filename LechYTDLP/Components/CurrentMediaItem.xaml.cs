@@ -73,7 +73,7 @@ namespace LechYTDLP.Components
             if (sender is not DownloadItem item)
                 return;
 
-            DispatcherQueue.TryEnqueue(() =>
+            DispatcherQueue.Post(() =>
             {
                 try
                 {
