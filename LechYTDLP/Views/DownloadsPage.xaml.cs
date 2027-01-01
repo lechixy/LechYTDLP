@@ -76,7 +76,7 @@ namespace LechYTDLP.Views
             // burda da çağırıyoruz ki sayfa açıldığında güncel veriler gelsin
             UpdateCurrentQueue();
             UpdateInQueue();
-            DispatcherQueue.TryEnqueue(async () =>
+            DispatcherQueue.Post(async () =>
             {
                 try
                 {
@@ -92,7 +92,7 @@ namespace LechYTDLP.Views
 
         private void CurrentUpdated()
         {
-            DispatcherQueue.TryEnqueue(() =>
+            DispatcherQueue.Post(() =>
             {
                 try
                 {
@@ -108,7 +108,7 @@ namespace LechYTDLP.Views
 
         private void InUpdated()
         {
-            DispatcherQueue.TryEnqueue(() =>
+            DispatcherQueue.Post(() =>
             {
                 try
                 {
@@ -124,7 +124,7 @@ namespace LechYTDLP.Views
 
         private void HistoryUpdated(bool getHistoryFromDatabase)
         {
-            DispatcherQueue.TryEnqueue(() =>
+            DispatcherQueue.Post(() =>
             {
                 try
                 {

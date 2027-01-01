@@ -4,6 +4,7 @@ using LechYTDLP.Components;
 using LechYTDLP.Controllers;
 using LechYTDLP.Core;
 using LechYTDLP.Services;
+using LechYTDLP.Util;
 using LechYTDLP.Views;
 using Microsoft.UI;
 using Microsoft.UI.Composition.SystemBackdrops;
@@ -296,7 +297,7 @@ namespace LechYTDLP
             if (dispatcher == null)
                 return;
 
-            dispatcher.TryEnqueue(() =>
+            dispatcher.Post(() =>
             {
                 // This may have been queued before the window closed.
                 if (IsClosed) return;
@@ -358,7 +359,7 @@ namespace LechYTDLP
 
         public void AppThemeChanged(Setting newTheme)
         {
-            DispatcherQueue.TryEnqueue(() =>
+            DispatcherQueue.Post(() =>
             {
                 try
                 {
@@ -413,7 +414,7 @@ namespace LechYTDLP
         }
         public void AppBackdropChanged(Setting newBackdrop, bool _isInitializingTheme = false)
         {
-            DispatcherQueue.TryEnqueue(() =>
+            DispatcherQueue.Post(() =>
             {
                 try
                 {

@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.WinUI;
 using LechYTDLP.Core;
 using LechYTDLP.Services;
+using LechYTDLP.Util;
 using Microsoft.UI;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Text;
@@ -170,7 +171,7 @@ namespace LechYTDLP.Views
         {
             if (item == null) return;
 
-            DispatcherQueue?.TryEnqueue(() =>
+            DispatcherQueue?.Post(() =>
             {
                 if (!MainWindow.IsClosed) AddLog(item);
             });

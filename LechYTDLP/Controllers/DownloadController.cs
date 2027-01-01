@@ -296,7 +296,7 @@ namespace LechYTDLP.Controllers
                     new TaskCompletionSource<string>(
                         TaskCreationOptions.RunContinuationsAsynchronously);
 
-                App.UIThreadDispatcherQueue.TryEnqueue(async () =>
+                App.UIThreadDispatcherQueue.Post(async () =>
                 {
                     try
                     {
@@ -367,7 +367,7 @@ namespace LechYTDLP.Controllers
                 new TaskCompletionSource<FormatSelectionResult?>(
                     TaskCreationOptions.RunContinuationsAsynchronously);
 
-            App.UIThreadDispatcherQueue.TryEnqueue(async () =>
+            App.UIThreadDispatcherQueue.Post(async () =>
             {
                 try
                 {

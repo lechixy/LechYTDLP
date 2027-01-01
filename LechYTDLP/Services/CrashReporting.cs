@@ -1,6 +1,7 @@
 ﻿using LechYTDLP.Core;
 using Microsoft.UI.Xaml;
 using Sentry;
+using Sentry.Protocol;
 using System;
 using System.Diagnostics;
 using System.Linq;
@@ -21,11 +22,22 @@ namespace LechYTDLP.Services
                 {
                     options.Dsn = dsn;
                     options.Release = $"lechytdlp@{App.GetAppVersion(true)}";
-                    options.Debug = false;
+                    options.Environment = "production";
+                    // A desktop app has one user, so all threads share the same breadcrumbs and tags.
+                    options.IsGlobalModeEnabled = true;
+
+                    // Only errors are sent: no sessions, traces, logs or metrics.
                     options.AutoSessionTracking = false;
-                    options.EnableLogs = false;
                     options.SendDefaultPii = false;
                     options.TracesSampleRate = 0;
+                    options.SetBeforeSendLog(_ => null);
+                    options.SetBeforeSendMetric(_ => null);
+
+                    // The handlers below replace these. With both, the SDK reports first, without the tags.
+                    options.DisableAppDomainUnhandledExceptionCapture();
+                    options.DisableUnobservedTaskExceptionCapture();
+                    options.DisableWinUiUnhandledExceptionIntegration();
+
                     options.SetBeforeSend((sentryEvent, _) => TryScrubEvent(sentryEvent));
                     options.SetBeforeBreadcrumb((breadcrumb, _) => ScrubBreadcrumb(breadcrumb));
                 });
@@ -33,12 +45,12 @@ namespace LechYTDLP.Services
                 AppDomain.CurrentDomain.UnhandledException += (_, e) =>
                 {
                     if (e.ExceptionObject is Exception ex)
-                        Capture(ex, "AppDomain.UnhandledException");
+                        Capture(ex, "AppDomain.UnhandledException", crashed: true);
                 };
                 TaskScheduler.UnobservedTaskException += (_, e) =>
-                    Capture(e.Exception, "TaskScheduler.UnobservedTaskException");
+                    Capture(e.Exception, "TaskScheduler.UnobservedTaskException", crashed: false);
                 app.UnhandledException += (_, e) =>
-                    Capture(e.Exception, "WinUI.UnhandledException", e.Message);
+                    Capture(e.Exception, "WinUI.UnhandledException", crashed: true, e.Message);
             }
             catch (Exception ex)
             {
@@ -46,10 +58,14 @@ namespace LechYTDLP.Services
             }
         }
 
-        private static void Capture(Exception exception, string source, string? xamlMessage = null)
+        public static void Capture(Exception exception, string source, bool crashed, string? xamlMessage = null)
         {
             try
             {
+                // Without these, Sentry shows a crash as a handled error.
+                exception.Data[Mechanism.HandledKey] = !crashed;
+                exception.Data[Mechanism.MechanismKey] = source;
+
                 SentrySdk.CaptureException(exception, scope =>
                 {
                     scope.SetTag("exception.source", source);

@@ -1,6 +1,7 @@
 ﻿using LechYTDLP.Components;
 using LechYTDLP.Core;
 using LechYTDLP.Services;
+using LechYTDLP.Util;
 using LechYTDLP.Views;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
@@ -159,7 +160,7 @@ namespace LechYTDLP.Util
                 {
                     SettingsService._shownJsDialog = true;
 
-                    App.UIThreadDispatcherQueue.TryEnqueue(async () =>
+                    App.UIThreadDispatcherQueue.Post(async () =>
                     {
                         try
                         {

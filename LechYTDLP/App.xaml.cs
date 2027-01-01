@@ -1,6 +1,7 @@
 using LechYTDLP.Classes;
 using LechYTDLP.Controllers;
 using LechYTDLP.Services;
+using LechYTDLP.Util;
 using Microsoft.Extensions.Configuration;
 using Microsoft.UI;
 using Microsoft.UI.Dispatching;
@@ -123,13 +124,14 @@ namespace LechYTDLP
         /// </summary>
         public App()
         {
-            InitializeComponent();
-            ServiceContainer.Configure();
-
 #if !DEBUG
+            // First, so errors while the app starts are reported too.
             if (IsSentryEnabled && !string.IsNullOrEmpty(DefaultSentryDsn))
                 CrashReporting.Init(DefaultSentryDsn, this);
 #endif
+
+            InitializeComponent();
+            ServiceContainer.Configure();
         }
 
 
@@ -221,7 +223,7 @@ namespace LechYTDLP
             LogService.Add(LocalizationService.Get("FirstLog"), LogTag.Lechixy, false);
 
             // Links from a terminal, both for this start and while the app is open
-            Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().Activated += (_, _) => UIThreadDispatcherQueue.TryEnqueue(() =>
+            Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().Activated += (_, _) => UIThreadDispatcherQueue.Post(() =>
             {
                 if (LechYTDLP.MainWindow.IsClosed) return;
                 Window.Activate();
